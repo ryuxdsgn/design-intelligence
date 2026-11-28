@@ -935,7 +935,17 @@ test("an unread required module is read before the gate, and FAILS if it stays u
   assert.match(router, /Before filling the gate, read each module the task's row requires that this run has not read/);
   assert.match(router, /a required module still unread FAILS the areas it serves/);
   assert.doesNotMatch(router, /did not read leaves the areas it serves NOT VERIFIED/);
-  assert.match(router, /A small change \(a copy fix, one component, one state\) reads its entry point's file/);
+  assert.match(router, /A small change \(a copy fix, one component or state changed in place; a new form, screen, or illustration, or a fix across a page, is not small\) reads its entry point's file/);
+});
+
+test("the entry point's file is read first on every task, and size is no reason to skip a file (routing eval R06, R09, 2026-11-29)", () => {
+  const router = renderFiles()["SKILL.md"];
+  assert.match(router, /read its file first, every time \(a small task too; its size is no reason to skip it\)/);
+  assert.match(router, /Read once, never skip: a file's size is no reason to leave out a file the task needs/);
+  assert.doesNotMatch(router, /everything read stays in every later step/);
+  // R03 missed frontend in 4 of 4 evals, R12 imagery and interaction in 3 of 4
+  assert.match(router, /plus `knowledge\/frontend\.md` when it writes code/);
+  assert.match(router, /`knowledge\/interaction\.md` and `knowledge\/imagery\.md` when it adds motion or animation/);
 });
 
 test("component catalog: one short file per component, each listed in design-system.md and holding every section", () => {
