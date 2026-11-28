@@ -20,7 +20,7 @@ Understand → Frame → Explore → Evaluate and select → Build and critique 
 ## Start with what you are doing
 
 Tell RYUX what you are doing; RYUX decides what it needs to know (no task named: offer three concrete tasks for this project as choices,
-from DESIGN.md and the repo's screens). Pick the entry point, read its file, then only the knowledge modules the task needs (task table below), each read whole (a search of its headings is not reading it); paths are relative to this skill's folder.
+from DESIGN.md and the repo's screens). Pick the entry point and read its file first, every time (a small task too; its size is no reason to skip it), then only the knowledge modules the task needs (task table below), each read whole (a search of its headings is not reading it); paths are relative to this skill's folder.
 
 | Entry point | When | Read |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ One workflow, six stages; each entry point runs the stages it needs.
    context in DESIGN.md, then the product docs (Product docs paths, else PRD.md, docs/prd*,
    docs/product*, README), and name what you read. Separate facts, assumptions, and unknowns
    (RX-PR-02); ask and record direction as in capabilities/design.md, stage 1. DESIGN.md is
-   direction, not evidence; context from elsewhere (another project, file pages the task does not name, an earlier run) is not direction at all. Read the entry point's file and only the modules the task table lists, each once, with the file-reading tool and one file per call: several files in one shell command can overflow into a saved file and be read twice, and everything read stays in every later step.
+   direction, not evidence; context from elsewhere (another project, file pages the task does not name, an earlier run) is not direction at all. Read the entry point's file and only the modules the task table lists, each once, with the file-reading tool and one file per call: several files in one shell command can overflow into a saved file and be read twice. Read once, never skip: a file's size is no reason to leave out a file the task needs.
 2. **Frame**: the user's task, the flow, what must be seen first, the primary action, and three to
    five success criteria from the brief, written before any alternative exists.
 3. **Explore**: on a new or complex surface, two or three alternatives that differ in hypothesis and
@@ -119,13 +119,13 @@ Optional sources (the ryux MCP, Figma, a browser, screenshots, other reference l
 
 ## Task table: which knowledge to read
 
-A small change (a copy fix, one component, one state) reads its entry point's file and only the module it touches, plus unslop for visual work; any other task reads its row, plus `knowledge/content.md` whenever it writes interface copy (a screen with words counts), `knowledge/imagery.md` when it has photos, illustration, 3D, motion, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and `knowledge/illustration.md` when it draws illustration, a mascot, or custom icons:
+A small change (a copy fix, one component or state changed in place; a new form, screen, or illustration, or a fix across a page, is not small) reads its entry point's file and only the module it touches, plus unslop for visual work; any other task reads its row, plus `knowledge/frontend.md` when it writes code, `knowledge/content.md` whenever it writes interface copy (a screen with words counts), `knowledge/interaction.md` and `knowledge/imagery.md` when it adds motion or animation, `knowledge/imagery.md` when it has photos, illustration, 3D, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and `knowledge/illustration.md` when it draws illustration, a mascot, or custom icons:
 
 | Task | Read |
 | --- | --- |
 | UI implementation | `knowledge/product.md`, `knowledge/ux.md`, `knowledge/ui.md`, `knowledge/design-system.md`, `knowledge/frontend.md`, `capabilities/qa.md`, `knowledge/accessibility.md`, `knowledge/unslop.md` |
 | Form implementation | `knowledge/product.md`, `knowledge/ux.md`, `knowledge/forms.md`, `knowledge/interaction.md`, `knowledge/accessibility.md`, `knowledge/edge-cases.md`, `knowledge/content.md`, `knowledge/ui.md`, `knowledge/unslop.md` |
-| Mobile UI | `knowledge/ux.md`, `knowledge/ui.md`, `knowledge/content.md`, `knowledge/responsive.md`, `knowledge/accessibility.md`, `knowledge/unslop.md` |
+| Mobile UI, or a layout that breaks on a phone | `knowledge/ux.md`, `knowledge/ui.md`, `knowledge/content.md`, `knowledge/responsive.md`, `knowledge/accessibility.md`, `knowledge/unslop.md` |
 | Checkout or payment | `knowledge/product.md`, `knowledge/interaction.md`, `knowledge/forms.md`, `knowledge/content.md`, `knowledge/edge-cases.md`, `knowledge/ui.md`, `knowledge/accessibility.md`, `knowledge/unslop.md` |
 | Data-heavy view (list, table, dashboard) | `knowledge/ux.md`, `knowledge/edge-cases.md`, `knowledge/responsive.md`, `knowledge/design-system.md`, `knowledge/frontend.md`, `knowledge/ui.md`, `knowledge/accessibility.md`, `knowledge/unslop.md` |
 | Frontend logic or utilities (formatting, state, data shown to users) | `knowledge/frontend.md`, `knowledge/content.md`, `knowledge/edge-cases.md` |

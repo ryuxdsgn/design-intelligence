@@ -2277,7 +2277,7 @@ export const CANVAS_READS: string[] = [
 export const ACTIVATION: { task: string; skills: SkillId[]; also?: string[] }[] = [
   { task: "UI implementation", skills: ["product", "ux", "ui", "design-system", "frontend", "visual-qa", "accessibility", "unslop"] },
   { task: "Form implementation", skills: ["product", "ux", "forms", "interaction", "accessibility", "edge-cases", "content", "ui", "unslop"] },
-  { task: "Mobile UI", skills: ["ux", "ui", "content", "responsive", "accessibility", "unslop"] },
+  { task: "Mobile UI, or a layout that breaks on a phone", skills: ["ux", "ui", "content", "responsive", "accessibility", "unslop"] },
   { task: "Checkout or payment", skills: ["product", "interaction", "forms", "content", "edge-cases", "ui", "accessibility", "unslop"] },
   { task: "Data-heavy view (list, table, dashboard)", skills: ["ux", "edge-cases", "responsive", "design-system", "frontend", "ui", "accessibility", "unslop"] },
   { task: "Frontend logic or utilities (formatting, state, data shown to users)", skills: ["frontend", "content", "edge-cases"] },

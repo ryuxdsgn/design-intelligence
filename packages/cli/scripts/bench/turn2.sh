@@ -16,8 +16,15 @@ cd $DIR
 G=$HOME/.claude/skills; ASIDE=$(mktemp -d)/skills
 restore() { [[ -e $G ]] && mv $G $ASIDE.recreated; mv $ASIDE $G; }
 if [[ -d $G ]]; then mv $G $ASIDE; trap restore EXIT; trap "exit 1" INT TERM HUP; fi
+# Same default as run.sh: every plugin enabled in the user's settings is turned off.
+DEFAULT_SETTINGS=$(python3 -I -c "
+import json, pathlib
+p = pathlib.Path.home() / '.claude/settings.json'
+on = json.loads(p.read_text()).get('enabledPlugins', {}) if p.exists() else {}
+off = {k: False for k in on} | {'design@synced': False, 'product-management@synced': False}
+print(json.dumps({'enabledPlugins': off, 'permissions': {'deny': ['Skill(design)', 'Skill(design-sync)']}}))")
 FLAGS=(--model ${BENCH_MODEL:-claude-opus-5-5} --permission-mode auto
-  --settings ${BENCH_SETTINGS:-'{"enabledPlugins":{"design@synced":false,"product-management@synced":false},"permissions":{"deny":["Skill(design)","Skill(design-sync)"]}}'}
+  --settings ${BENCH_SETTINGS:-$DEFAULT_SETTINGS}
   --output-format stream-json --verbose)
 # BENCH_CONNECTORS=1 keeps the claude.ai connectors (for a design-tool benchmark); deny the ones not
 # under test in BENCH_SETTINGS. Default: no MCP servers at all.

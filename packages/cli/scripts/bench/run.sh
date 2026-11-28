@@ -4,7 +4,7 @@
 # A = no skill: every skill and command is turned off for the session.
 # B = with RYUX: the local build (packages/cli/dist) is installed into the run folder, after the optional
 #     DESIGN.md is copied in (B only; A never gets it).
-# Both: no MCP servers, synced plugins off (BENCH_SETTINGS), the whole ~/.claude/skills moved aside so no
+# Both: no MCP servers, every enabled plugin off (BENCH_SETTINGS overrides), the whole ~/.claude/skills moved aside so no
 # global skill loads, same model and permission mode. Runs are sequential: parallel Opus runs hit the
 # session limit, and a parallel run could find the skills folder already moved.
 set -e
@@ -32,8 +32,16 @@ fi
 G=$HOME/.claude/skills; ASIDE=$(mktemp -d)/skills
 restore() { [[ -e $G ]] && mv $G $ASIDE.recreated; mv $ASIDE $G; }
 if [[ -d $G ]]; then mv $G $ASIDE; trap restore EXIT; trap "exit 1" INT TERM HUP; fi
+# Plugins load from settings, not from ~/.claude/skills: by default every plugin enabled in the user's settings is
+# turned off (a global RYUX plugin, superpowers, or any other would otherwise load beside the arm under test).
+DEFAULT_SETTINGS=$(python3 -I -c "
+import json, pathlib
+p = pathlib.Path.home() / '.claude/settings.json'
+on = json.loads(p.read_text()).get('enabledPlugins', {}) if p.exists() else {}
+off = {k: False for k in on} | {'design@synced': False, 'product-management@synced': False}
+print(json.dumps({'enabledPlugins': off, 'permissions': {'deny': ['Skill(design)', 'Skill(design-sync)']}}))")
 FLAGS=(--model ${BENCH_MODEL:-claude-opus-5-5} --permission-mode auto
-  --settings ${BENCH_SETTINGS:-'{"enabledPlugins":{"design@synced":false,"product-management@synced":false},"permissions":{"deny":["Skill(design)","Skill(design-sync)"]}}'}
+  --settings ${BENCH_SETTINGS:-$DEFAULT_SETTINGS}
   --output-format stream-json --verbose)
 # BENCH_CONNECTORS=1 keeps the claude.ai connectors (for a design-tool benchmark); deny the ones not
 # under test in BENCH_SETTINGS. Default: no MCP servers at all.

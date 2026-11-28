@@ -124,7 +124,7 @@ ${hardGatesBrief()}
 
 ## Task table: which knowledge to read
 
-A small change (a copy fix, one component, one state) reads its entry point's file and only the module it touches, plus unslop for visual work; any other task reads its row, plus \`knowledge/content.md\` whenever it writes interface copy (a screen with words counts), \`knowledge/imagery.md\` when it has photos, illustration, 3D, motion, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and \`knowledge/illustration.md\` when it draws illustration, a mascot, or custom icons:
+A small change (a copy fix, one component or state changed in place; a new form, screen, or illustration, or a fix across a page, is not small) reads its entry point's file and only the module it touches, plus unslop for visual work; any other task reads its row, plus \`knowledge/frontend.md\` when it writes code, \`knowledge/content.md\` whenever it writes interface copy (a screen with words counts), \`knowledge/interaction.md\` and \`knowledge/imagery.md\` when it adds motion or animation, \`knowledge/imagery.md\` when it has photos, illustration, 3D, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and \`knowledge/illustration.md\` when it draws illustration, a mascot, or custom icons:
 
 ${activationTable()}
 
