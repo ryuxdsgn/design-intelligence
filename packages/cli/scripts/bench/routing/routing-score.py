@@ -71,7 +71,8 @@ def opened(events, skim=False):
 
 def gate_list(text, label):
     """Module names after a gate label ("modules read", "required not read"), up to the next field."""
-    m = re.search(label + r"[:\s]+(.*?)(?:[;,]\s*required not read|·|\n|$)", text, re.I)
+    # the next field starts after ";", ",", or "|" (agents write "modules read a, b | required not read: c")
+    m = re.search(label + r"[:\s]+(.*?)(?:[;,|]\s*required not read|·|\||\n|$)", text, re.I)
     if not m:
         return None
     names = re.findall(r"[a-z]+(?:-[a-z]+)*", m.group(1).lower())
