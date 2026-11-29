@@ -91,7 +91,6 @@ pub fn js(pattern: &str, flags: &str) -> JsRe {
     let re = if fancy {
         let src = format!("{prefix}{}", translate(pattern, m, d, ascii_fold, false));
         // JavaScript has no backtracking limit; fancy-regex stops at a million steps by default.
-        // JavaScript has no backtracking limit; fancy-regex stops at a million steps by default.
         let full = fancy_regex::RegexBuilder::new(&src).backtrack_limit(usize::MAX).build().unwrap_or_else(|e| panic!("regex /{pattern}/{flags}: {e}\n{src}"));
         let skel = drop_lookarounds(&fast);
         let skeleton = regex::Regex::new(&skel).unwrap_or_else(|e| panic!("skeleton of /{pattern}/{flags}: {e}\n{skel}"));

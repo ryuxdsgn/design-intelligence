@@ -70,7 +70,7 @@ impl<'a> Visit<'a> for Finder<'_> {
 /// gives what the parser could still read.
 pub fn drag_without_keyboard(raw: &str, ext: &str) -> Vec<Drag> {
     let alloc = Allocator::default();
-    let kind = if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() };
+    let kind = component_kind(ext);
     let ret = Parser::new(&alloc, raw, kind).parse();
     let mut f = Finder { src: raw, found: Vec::new() };
     f.visit_program(&ret.program);
@@ -354,7 +354,7 @@ pub fn styled_controls(raw: &str, ext: &str) -> Vec<Control> {
 
 fn controls(raw: &str, ext: &str, all: bool) -> Vec<Control> {
     let alloc = Allocator::default();
-    let kind = if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() };
+    let kind = component_kind(ext);
     let ret = Parser::new(&alloc, raw, kind).parse();
     let mut f = Controls { src: raw, found: Vec::new(), all, around: Vec::new(), dead: Vec::new() };
     f.visit_program(&ret.program);
@@ -366,7 +366,7 @@ fn controls(raw: &str, ext: &str, all: bool) -> Vec<Control> {
 /// label, asChild trigger, or click handler around it.
 pub fn dead_buttons(raw: &str, ext: &str) -> Vec<usize> {
     let alloc = Allocator::default();
-    let kind = if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() };
+    let kind = component_kind(ext);
     let ret = Parser::new(&alloc, raw, kind).parse();
     let mut f = Controls { src: raw, found: Vec::new(), all: false, around: Vec::new(), dead: Vec::new() };
     f.visit_program(&ret.program);
@@ -389,7 +389,7 @@ pub fn prop_counts(raw: &str, ext: &str) -> std::collections::HashMap<String, us
         }
     }
     let alloc = Allocator::default();
-    let kind = if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() };
+    let kind = component_kind(ext);
     let ret = Parser::new(&alloc, raw, kind).parse();
     let mut p = Props(Default::default());
     p.visit_program(&ret.program);
@@ -415,14 +415,15 @@ pub fn signatures(path: &str, raw: &str) -> Vec<Signature> {
     thread_local! {
         static DEFAULT: regex::Regex = regex::Regex::new(r#"\bdefault\s*:\s*["'`]([^"'`]*)["'`]"#).unwrap();
         static MARK: regex::Regex = regex::Regex::new(&format!(r"^(?:bg|border)-{COLOUR_VALUE}$")).unwrap();
+        // compiled once: the hook reads every file of the app as a peer, so a compile per file and kind adds up
+        static DEFINES: Vec<regex::Regex> = KINDS.iter().map(|(component, _)| regex::Regex::new(&format!(r"\bexport\s+(?:default\s+)?(?:const|function)\s+{component}\b|\bconst\s+{component}\s*=\s*(?:React\.)?forwardRef")).unwrap()).collect();
     }
     let file = path.rsplit('/').next().unwrap_or(path).to_lowercase();
     let ext = if file.ends_with(".tsx") { "tsx" } else { "jsx" };
     let mut own: Option<Vec<Control>> = None;
     let mut out = Vec::new();
-    for (component, tag) in KINDS {
-        let defines = regex::Regex::new(&format!(r"\bexport\s+(?:default\s+)?(?:const|function)\s+{component}\b|\bconst\s+{component}\s*=\s*(?:React\.)?forwardRef")).unwrap();
-        if !(file.starts_with(&format!("{}.", tag)) || defines.is_match(raw)) {
+    for (i, (component, tag)) in KINDS.into_iter().enumerate() {
+        if !(file.starts_with(&format!("{}.", tag)) || DEFINES.with(|d| d[i].is_match(raw))) {
             continue;
         }
         let bg_only = tag == "button";
@@ -532,6 +533,11 @@ impl<'a> Visit<'a> for Smells<'_> {
         }
         walk::walk_call_expression(self, c);
     }
+}
+
+/// How oxc reads a component file: TSX for .tsx, else JSX.
+fn component_kind(ext: &str) -> SourceType {
+    if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() }
 }
 
 /// The code checks over a script or component: an empty catch (RX-FE-05), `any` in TypeScript, console.log left

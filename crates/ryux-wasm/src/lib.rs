@@ -1,33 +1,47 @@
 //! The CLI's entry to ryux-core: each check takes a JSON string and returns one.
 
 use wasm_bindgen::prelude::*;
+use ryux_core::Json;
+use ryux_core::scan::{self as sc, Source};
+
+/// The answer to input that is not JSON.
+fn err(e: impl std::fmt::Display) -> String {
+    format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}")))
+}
+
+/// Parse the input and run one check on it.
+fn with(input: &str, f: impl FnOnce(&Json) -> String) -> String {
+    ryux_core::parse(input).map_or_else(err, |v| f(&v))
+}
+
+/// `[{ path, raw }]` under `key`, read as the checks read sources.
+fn read_sources(v: &Json, key: &str) -> Vec<Source> {
+    v[key].as_array().map_or(Vec::new(), |a| a.iter().map(|x| sc::to_source(x["path"].as_str().unwrap_or(""), x["raw"].as_str().unwrap_or(""))).collect())
+}
+
+/// The scan options `scan` and `syntaxScan` share.
+fn opts(v: &Json, context: Vec<Source>) -> sc::ScanOptions {
+    let skip = v["skip"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default();
+    sc::ScanOptions { folder: v["folder"].as_bool().unwrap_or(false), skip, design: ryux_core::drift::Direction::from_json(&v["design"]), components: v["components"].as_str().map(String::from), context }
+}
 
 /// The canvas audit over a recorded canvas (see fixtures/checks/audit.json for the shape).
 #[wasm_bindgen]
 pub fn audit(input: &str) -> String {
-    match serde_json_parse(input) {
-        Ok(v) => ryux_core::audit(&v).to_string(),
-        Err(e) => format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    }
+    with(input, |v| ryux_core::audit(v).to_string())
 }
 
 /// Three direction draws for a project (crates/ryux-core/src/directions.rs): `{ project, tags, lock, allow, redraw }`.
 #[wasm_bindgen]
 pub fn directions(input: &str) -> String {
-    match serde_json_parse(input) {
-        Ok(v) => ryux_core::directions::directions(&v).to_string(),
-        Err(e) => format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    }
+    with(input, |v| ryux_core::directions::directions(v).to_string())
 }
 
 /// The rendered checks over the in-page extract (packages/cli/src/cli/page-probe.ts): `{ findings, ignored }`, or
 /// `{ ask }` when the page must act first (fixtures/checks/probe.json).
 #[wasm_bindgen]
 pub fn probe(input: &str) -> String {
-    match serde_json_parse(input) {
-        Ok(v) => ryux_core::probe(&v).to_string(),
-        Err(e) => format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    }
+    with(input, |v| ryux_core::probe(v).to_string())
 }
 
 /// What the rendered checks look for, as data: `[{rule, level}]`, the rows of RENDER_CHECKS in packages/cli/src/checks.ts
@@ -35,10 +49,6 @@ pub fn probe(input: &str) -> String {
 #[wasm_bindgen(js_name = renderChecks)]
 pub fn render_checks() -> String {
     ryux_core::probe::catalogue().to_string()
-}
-
-fn serde_json_parse(s: &str) -> Result<ryux_core::Json, String> {
-    ryux_core::parse(s)
 }
 
 /// readDirection: the direction block of a DESIGN.md, or null.
@@ -53,7 +63,7 @@ pub fn drift(input: &str) -> String {
     use ryux_core::drift::{self as d, Direction};
     let v = match ryux_core::parse(input) {
         Ok(v) => v,
-        Err(e) => return format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
+        Err(e) => return err(e),
     };
     let Some(dir) = Direction::from_json(&v["design"]) else { return "{\"error\":\"no design\"}".into() };
     let (text, ext) = (v["text"].as_str().unwrap_or(""), v["ext"].as_str().unwrap_or(""));
@@ -78,15 +88,13 @@ pub fn drift(input: &str) -> String {
 /// again.
 #[wasm_bindgen]
 pub fn scan(input: &str) -> String {
-    use ryux_core::{drift::Direction, scan as s};
+    use ryux_core::scan as s;
     let v = match ryux_core::parse(input) {
         Ok(v) => v,
-        Err(e) => return format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
+        Err(e) => return err(e),
     };
-    let read = |k: &str| -> Vec<s::Source> { v[k].as_array().map_or(Vec::new(), |a| a.iter().map(|x| s::to_source(x["path"].as_str().unwrap_or(""), x["raw"].as_str().unwrap_or(""))).collect()) };
-    let sources = read("sources");
-    let skip = v["skip"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default();
-    let context = read("context");
+    let sources = read_sources(&v, "sources");
+    let context = read_sources(&v, "context");
     let wants = v["wants"].as_bool().unwrap_or(false).then(|| {
         let known: std::collections::HashSet<String> = sources.iter().chain(context.iter()).map(|x| s::norm(&x.path)).collect();
         let mut w = s::references(&sources, false);
@@ -94,7 +102,7 @@ pub fn scan(input: &str) -> String {
         w.retain(|p| !known.contains(p));
         w
     });
-    let opts = s::ScanOptions { folder: v["folder"].as_bool().unwrap_or(false), skip, design: Direction::from_json(&v["design"]), components: v["components"].as_str().map(String::from), context };
+    let opts = opts(&v, context);
     let findings = ryux_core::Json::Array(s::scan_sources(&sources, opts));
     match wants {
         None => findings.to_string(),
@@ -110,7 +118,7 @@ pub fn unused(input: &str) -> String {
     use ryux_core::{drift, scan::to_source};
     let v = match ryux_core::parse(input) {
         Ok(v) => v,
-        Err(e) => return format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
+        Err(e) => return err(e),
     };
     let Some(dir) = drift::Direction::from_json(&v["design"]) else { return "{\"error\":\"no design\"}".into() };
     let texts: Vec<String> = match v["texts"].as_array() {
@@ -144,68 +152,38 @@ pub fn source(path: &str, raw: &str) -> String {
 /// The JSX and TSX syntax checks (oxc), with the input of `scan`.
 #[wasm_bindgen(js_name = syntaxScan)]
 pub fn syntax_scan(input: &str) -> String {
-    use ryux_core::{drift::Direction, scan as s};
-    let v = match ryux_core::parse(input) {
-        Ok(v) => v,
-        Err(e) => return format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    };
-    let sources: Vec<s::Source> = v["sources"].as_array().map_or(Vec::new(), |a| a.iter().map(|x| s::to_source(x["path"].as_str().unwrap_or(""), x["raw"].as_str().unwrap_or(""))).collect());
-    let skip = v["skip"].as_array().map(|a| a.iter().filter_map(|x| x.as_str().map(String::from)).collect()).unwrap_or_default();
-    let context: Vec<s::Source> = v["context"].as_array().map_or(Vec::new(), |a| a.iter().map(|x| s::to_source(x["path"].as_str().unwrap_or(""), x["raw"].as_str().unwrap_or(""))).collect());
-    let opts = s::ScanOptions { folder: v["folder"].as_bool().unwrap_or(false), skip, design: Direction::from_json(&v["design"]), components: v["components"].as_str().map(String::from), context };
-    ryux_core::Json::Array(s::scan_syntax(&sources, opts)).to_string()
+    with(input, |v| Json::Array(sc::scan_syntax(&read_sources(v, "sources"), opts(v, read_sources(v, "context")))).to_string())
 }
 
 /// What a component made from copies has to carry (RX-DS-01): `{ sources: [{ path, raw }] }` → `{ groups }`.
 #[wasm_bindgen(js_name = componentInventory)]
 pub fn component_inventory(input: &str) -> String {
-    use ryux_core::scan as s;
-    let v = match ryux_core::parse(input) {
-        Ok(v) => v,
-        Err(e) => return format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    };
-    let sources: Vec<s::Source> = v["sources"].as_array().map_or(Vec::new(), |a| a.iter().map(|x| s::to_source(x["path"].as_str().unwrap_or(""), x["raw"].as_str().unwrap_or(""))).collect());
-    s::inventory(&sources).to_string()
+    with(input, |v| sc::inventory(&read_sources(v, "sources")).to_string())
 }
 
 /// The refactor against the inventory taken before it: `{ before, sources }` → `{ ok, groups }`.
 #[wasm_bindgen(js_name = componentVerify)]
 pub fn component_verify(input: &str) -> String {
-    use ryux_core::scan as s;
-    let v = match ryux_core::parse(input) {
-        Ok(v) => v,
-        Err(e) => return format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    };
-    let sources: Vec<s::Source> = v["sources"].as_array().map_or(Vec::new(), |a| a.iter().map(|x| s::to_source(x["path"].as_str().unwrap_or(""), x["raw"].as_str().unwrap_or(""))).collect());
-    s::verify(&v["before"], &sources).to_string()
+    with(input, |v| sc::verify(&v["before"], &read_sources(v, "sources")).to_string())
 }
 
 /// The synthesis check: does a research synthesis stand on its raw data (quotes word for word, counts, participants)?
 /// `{ synthesis, files }` in, `{ ok, participants, themes, findings }` out.
 #[wasm_bindgen(js_name = synthCheck)]
 pub fn synth_check(input: &str) -> String {
-    match serde_json_parse(input) {
-        Ok(v) => ryux_core::synth_check(&v).to_string(),
-        Err(e) => format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    }
+    with(input, |v| ryux_core::synth_check(v).to_string())
 }
 
 /// The report check: does a RYUX report's one-line gate count the same areas as its detail block?
 /// `{ text, areas }` in, `{ ok, gate, detail, message }` out (fixtures/checks/report.json).
 #[wasm_bindgen(js_name = reportCheck)]
 pub fn report_check(input: &str) -> String {
-    match serde_json_parse(input) {
-        Ok(v) => ryux_core::report_check(&v).to_string(),
-        Err(e) => format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    }
+    with(input, |v| ryux_core::report_check(v).to_string())
 }
 
 /// The read gate: has a RYUX run read each required file whole before it writes to a design canvas?
 /// `{ skillLoaded, write, required, reads }` in, `{ ok, missing, message }` out (fixtures/checks/readgate.json).
 #[wasm_bindgen(js_name = readGate)]
 pub fn read_gate(input: &str) -> String {
-    match serde_json_parse(input) {
-        Ok(v) => ryux_core::read_gate(&v).to_string(),
-        Err(e) => format!("{{\"error\":{}}}", ryux_core::js::quote(&format!("invalid input: {e}"))),
-    }
+    with(input, |v| ryux_core::read_gate(v).to_string())
 }

@@ -477,28 +477,18 @@ pub fn unused_files(sources: &[Source]) -> HashSet<String> {
     if roots.is_empty() {
         return HashSet::new();
     }
+    // the same candidates references() uses, so both agree on which file an import names
     let resolve = |from: &str, spec: &str| -> Option<&str> {
-        let bases: Vec<String> = if spec.starts_with('.') {
-            let dir = from.rsplit_once('/').map_or("", |d| d.0);
-            let mut parts: Vec<&str> = if dir.is_empty() { Vec::new() } else { dir.split('/').collect() };
-            for seg in spec.split('/') {
-                match seg {
-                    "." | "" => {}
-                    ".." => { parts.pop(); }
-                    s => parts.push(s),
-                }
-            }
-            vec![parts.join("/")]
+        let tries = if spec.starts_with('.') {
+            candidates(&dir_of(from), spec)
         } else if let Some(rest) = spec.strip_prefix("@/").or_else(|| spec.strip_prefix("~/")) {
             // the alias points at src/ or at the app's own root (create-next-app's "@/*": ["./*"]), in its package
             let pkg = package_of(from);
-            let at = |d: &str| [pkg.as_str(), d, rest].iter().filter(|x| !x.is_empty()).copied().collect::<Vec<_>>().join("/");
-            vec![at("src"), at("")]
+            [candidates(&join(&pkg, "src"), rest), candidates(&pkg, rest)].concat()
         } else {
             return None;
         };
-        let tries = ["", ".tsx", ".ts", ".jsx", ".js", "/index.tsx", "/index.ts", "/index.jsx", "/index.js"];
-        bases.iter().flat_map(|b| tries.iter().map(move |t| format!("{b}{t}"))).find_map(|c| set.get(c.as_str()).copied())
+        tries.iter().find_map(|c| set.get(c.as_str()).copied())
     };
     let imports = re(r#"(?:from|import|require\(|import\()\s*['"]([^'"]+)['"]"#, "g");
     let mut seen: HashSet<&str> = roots.iter().copied().collect();
@@ -2681,6 +2671,9 @@ mod tests {
         assert!(unused_files(&next).is_empty(), "{:?}", unused_files(&next));
         let mono = [to_source("apps/web/src/main.tsx", "import B from \"@/b\";"), to_source("apps/web/src/b.tsx", ""), to_source("apps/web/src/old.tsx", "")];
         assert_eq!(unused_files(&mono), HashSet::from(["apps/web/src/old.tsx".to_string()]));
+        // an .mjs module imported without its extension is found, as references() finds it
+        let mjs = [to_source("src/main.tsx", "import { f } from \"./lib/f\";"), to_source("src/lib/f.mjs", "export const f = 1;")];
+        assert!(unused_files(&mjs).is_empty(), "{:?}", unused_files(&mjs));
     }
 
     #[test]

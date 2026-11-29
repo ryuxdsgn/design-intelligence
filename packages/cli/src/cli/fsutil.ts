@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, relative } from "node:path";
 import { MARK_END, MARK_START } from "../product.js";
@@ -65,3 +65,12 @@ export async function removePath(path: string): Promise<boolean> {
 }
 
 export { existsSync };
+
+/** All of stdin, or "" when there is none (a hook run by hand). */
+export function readStdin(): string {
+  try {
+    return readFileSync(0, "utf8");
+  } catch {
+    return "";
+  }
+}
