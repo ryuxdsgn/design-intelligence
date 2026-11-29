@@ -97,14 +97,12 @@ export async function figmaRestCanvas(input: string, pageName: string, token: st
   const pages: Raw[] = (file.document && file.document.children) || [];
   let page = pageName ? pages.find((p) => p.name === pageName) : ref.node ? pages.find((p) => p.id === ref.node) : pages.length === 1 ? pages[0] : null;
   if (!page && ref.node && !pageName) {
-    // a frame's link: find the page that holds it
-    const hit = await get(`/files/${ref.key}/nodes?ids=${encodeURIComponent(ref.node)}&depth=1`, token);
-    const doc = hit.nodes && hit.nodes[ref.node];
-    if (doc) for (const p of pages) {
-      const probe = await get(`/files/${ref.key}/nodes?ids=${encodeURIComponent(p.id)}&depth=1`, token);
-      const kids: Raw[] = (probe.nodes[p.id] && probe.nodes[p.id].document.children) || [];
-      if (kids.some((k) => k.id === ref.node)) { page = p; break; }
-    }
+    // a frame's link: one request returns the document cut down to the path from the root to that node,
+    // so the page that holds it is found at any depth (inside a section or a group too)
+    const hit = await get(`/files/${ref.key}?ids=${encodeURIComponent(ref.node)}`, token);
+    const holds = (n: Raw): boolean => n.id === ref.node || (n.children || []).some(holds);
+    const found: Raw | undefined = ((hit.document && hit.document.children) || []).find(holds);
+    if (found) page = pages.find((p) => p.id === found.id) ?? null;
   }
   if (!page) throw new Error(`name the page with --page; pages: ${pages.map((p) => p.name).join(", ")}`);
   const res = await get(`/files/${ref.key}/nodes?ids=${encodeURIComponent(page.id)}`, token);

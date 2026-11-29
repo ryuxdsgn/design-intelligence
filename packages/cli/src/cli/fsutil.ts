@@ -31,7 +31,7 @@ export async function upsertBlock(path: string, body: string, marks: Marks = RUL
   const existing = existsSync(path) ? await readFile(path, "utf8") : "";
   let next: string;
   if (blockRe(marks).test(existing)) {
-    next = existing.replace(blockRe(marks), block);
+    next = existing.replace(blockRe(marks), () => block); // a function, so a $ in the block stays as typed
   } else {
     const base = existing.trimEnd();
     next = base ? `${base}\n\n${block}\n` : `${block}\n`;

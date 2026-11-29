@@ -382,3 +382,25 @@ test("directions draws three for a project, the same each time, and a reference 
   assert.equal(run(dir, "directions").code, 2);
   rmSync(dir, { recursive: true, force: true });
 });
+
+test("setup keeps a $ in an answer as typed when it rewrites the block (Ponytail audit, 2026-11-29)", () => {
+  const dir = project();
+  assert.equal(run(dir, "setup", "--audience", "Plans at $, $$, and $$$; $& and $' stay").code, 0);
+  assert.equal(run(dir, "setup", "--market", "Indonesia, id-ID, IDR").code, 0);
+  const design = readFileSync(join(dir, "DESIGN.md"), "utf8");
+  assert.match(design, /: Plans at \$, \$\$, and \$\$\$; \$& and \$' stay\n/);
+  assert.equal(design.match(/ryux-context:start/g).length, 1);
+  rmSync(dir, { recursive: true, force: true });
+});
+
+test("init --save-dev still adds the project context when the package manager fails (Ponytail audit, 2026-11-29)", () => {
+  const dir = project();
+  const bin = join(dir, ".bin-test");
+  mkdirSync(bin, { recursive: true });
+  writeFileSync(join(bin, "npm"), "#!/bin/sh\nexit 1\n", { mode: 0o755 });
+  const r = runEnv(dir, { ...process.env, NO_COLOR: "1", RYUX_NO_UPDATE_CHECK: "1", PATH: `${bin}:${process.env.PATH}` }, "init", "--agent", "claude", "--save-dev");
+  assert.equal(r.code, 1, "the failed package install is still reported");
+  assert.match(r.out, /failed/);
+  assert.match(readFileSync(join(dir, "DESIGN.md"), "utf8"), /ryux-context:start/);
+  rmSync(dir, { recursive: true, force: true });
+});

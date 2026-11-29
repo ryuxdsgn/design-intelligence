@@ -240,7 +240,8 @@ function cancel(): void {
   p.cancel("Cancelled.");
 }
 
-async function runInstall(flags: Flags): Promise<void> {
+/** Returns false when nothing was installed (bad flags, no terminal, cancelled); a failed --save-dev still installed the skill. */
+async function runInstall(flags: Flags): Promise<boolean> {
   const scope = scopeOf(flags);
   const flagAgents = list(flags.agent);
   const nonInteractive = Boolean(flagAgents);
@@ -257,13 +258,13 @@ async function runInstall(flags: Flags): Promise<void> {
     if (!agents.length) {
       console.error(`Invalid agent.\nAgents: ${AGENT_IDS.join(",")},all`);
       process.exitCode = 2;
-      return;
+      return false;
     }
   } else {
     if (!process.stdin.isTTY) {
       console.error(`Interactive mode needs a terminal. Use flags, e.g.: ${CLI_CMD} install --agent claude,cursor`);
       process.exitCode = 1;
-      return;
+      return false;
     }
     p.intro(pc.bgCyan(pc.black(" RYUX ")));
     p.log.message(KEY_LEGEND);
@@ -277,7 +278,7 @@ async function runInstall(flags: Flags): Promise<void> {
       initialValues: detected.length ? detected : ["claude"],
       required: true,
     });
-    if (p.isCancel(a)) return cancel();
+    if (p.isCancel(a)) { cancel(); return false; }
     agents = a as string[];
     showMcp = false;
   }
@@ -292,7 +293,7 @@ async function runInstall(flags: Flags): Promise<void> {
   if (!nonInteractive && hookable.length) {
     const files = hookable.map((a) => hookFile(a, scope.global)).join(", ");
     const h = await p.confirm({ message: `Run ryux scan on each file the agent edits? (adds a hook to ${files})`, initialValue: false });
-    if (p.isCancel(h)) return cancel();
+    if (p.isCancel(h)) { cancel(); return false; }
     hook = h;
   }
   if (hook && !hookable.length) {
@@ -304,7 +305,7 @@ async function runInstall(flags: Flags): Promise<void> {
   let dev = Boolean(flags["save-dev"]) && !scope.global;
   if (!nonInteractive && !scope.global && !("skip" in saveDevPlan(scope.root))) {
     const d = await p.confirm({ message: `Add the RYUX CLI to this project's devDependencies? Agents then run ryux scan from the project instead of downloading it, which their permission check can refuse.`, initialValue: false });
-    if (p.isCancel(d)) return cancel();
+    if (p.isCancel(d)) { cancel(); return false; }
     dev = d;
   }
 
@@ -317,7 +318,7 @@ async function runInstall(flags: Flags): Promise<void> {
       plan.push("skip" in d ? d.skip : `add ${PKG}@${VERSION} to devDependencies (${d.cmd} ${d.args.join(" ")})`);
     }
     console.log(`Dry run: nothing was written. ${CLI_CMD} ${flags.init ? "init" : "install"} would:\n${plan.map((l) => `  ${l}`).join("\n")}`);
-    return;
+    return true;
   }
   const written = await install(agents, scope);
   for (const a of hooks) written.push(await installHook(scope.root, a, scope.global));
@@ -331,20 +332,21 @@ async function runInstall(flags: Flags): Promise<void> {
     if (nonInteractive) console.log(`\nMCP: ${MCP_STATUS}`);
     else p.note(MCP_STATUS, "ryux MCP");
   }
-  if (nonInteractive) return;
+  if (nonInteractive) return true;
   let answers: Record<string, string> = {};
   if (!scope.global) {
     const s = await p.confirm({ message: "Set up project context now? Every question can be skipped.", initialValue: true });
-    if (p.isCancel(s)) return cancel();
+    if (p.isCancel(s)) { cancel(); return true; } // the skill is installed by now
     if (s) {
       const a = await setupInteractive(scope.root);
-      if (!a) return cancel();
+      if (!a) { cancel(); return true; }
       answers = a;
     } else p.log.info(`Set it up later with: ${CLI_CMD} setup`);
   }
   p.note(suggestionsText(answers), "Try");
   p.log.info(AGENT_DESIGN_HINT);
   p.outro("RYUX is ready.");
+  return true;
 }
 
 async function runUpdate(flags: Flags): Promise<void> {
@@ -462,8 +464,9 @@ async function readBundle(skillDir: string): Promise<Record<string, string>> {
   for (const entry of await readdir(skillDir, { recursive: true, withFileTypes: true })) {
     if (!entry.isFile()) continue;
     const full = join(entry.parentPath, entry.name);
-    if (inBin(full.slice(skillDir.length + 1).split(sep).join("/"))) continue;
-    files[full.slice(skillDir.length + 1)] = await readFile(full, "utf8");
+    const key = full.slice(skillDir.length + 1).split(sep).join("/"); // "/" on Windows too, as the bundle names files
+    if (inBin(key)) continue;
+    files[key] = await readFile(full, "utf8");
   }
   return files;
 }
@@ -1068,8 +1071,7 @@ async function runInit(flags: Flags): Promise<void> {
   const scope = scopeOf(flags);
   const path = join(scope.root, CONTEXT_FILE);
   const had = hasBlock(await readIfExists(path), CONTEXT_MARKS);
-  await runInstall({ ...flags, init: true });
-  if (process.exitCode) return;
+  if (!(await runInstall({ ...flags, init: true }))) return;
   if (flags["dry-run"]) {
     console.log(`  ${had ? `keep the project context in ${CONTEXT_FILE} as you wrote it` : `add the project context block to ${CONTEXT_FILE}`}`);
     return;
@@ -1213,7 +1215,7 @@ async function main(): Promise<void> {
     case "remove":
       return runRemove(flags);
     case "install":
-      return runInstall(flags);
+      return void (await runInstall(flags));
     default:
       console.error(`Unknown command: ${cmd}\n`);
       help();
