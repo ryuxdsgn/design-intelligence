@@ -201,8 +201,6 @@ fn landmark(tag: &str, role: Option<&str>) -> bool {
         || role.is_some_and(|r| matches!(r.trim(), "region" | "complementary" | "navigation" | "main" | "form" | "search"))
 }
 
-/// The fields a named landmark holds (type, name) are all radio buttons, or all checkboxes, of one name: then its
-/// name is that group's name.
 /// A class list that takes a field off screen: Tailwind's hidden (display none) or invisible (visibility hidden),
 /// with no variant (md:, peer-checked:, …) that shows it again. A variant hidden (md:hidden) hides it at one size only.
 fn off_screen_class(c: &str) -> bool {
@@ -211,6 +209,8 @@ fn off_screen_class(c: &str) -> bool {
     words.iter().any(|w| matches!(*w, "hidden" | "invisible")) && !words.iter().any(shows)
 }
 
+/// The fields a named landmark holds (type, name) are all radio buttons, or all checkboxes, of one name: then its
+/// name is that group's name.
 fn one_group(fields: &[(Option<String>, Option<String>)]) -> bool {
     !fields.is_empty()
         && fields.iter().all(|f| matches!(f.0.as_deref(), Some("radio" | "checkbox")) && f.0 == fields[0].0 && f.1.is_some() && f.1 == fields[0].1)
@@ -818,7 +818,7 @@ mod jsx {
                     }
                 }
             }
-            if self.out.no_lang.is_none() && name == "html" && !a.has("lang") && !a.spread {
+            if self.out.no_lang.is_none() && name == "html" && !a.has("lang") {
                 self.out.no_lang = Some(at);
             }
             if self.out.disabled.is_none() && name == "button" && matches!(a.get("disabled"), Some(Value::Bool(true)) | Some(Value::Str(_)))

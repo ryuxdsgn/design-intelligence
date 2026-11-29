@@ -32,6 +32,18 @@ struct Res {
     heavy: Regex,
     letters: Regex,
     ellipsis: Regex,
+    // the flow checks' patterns, compiled once
+    time: Regex,
+    only_time: Regex,
+    digit: Regex,
+    money: Regex,
+    fee: Regex,
+    total: Regex,
+    starts_time: Regex,
+    pay: Regex,
+    confirmed: Regex,
+    taken: Regex,
+    frame_prefix: Regex,
 }
 
 impl Res {
@@ -56,6 +68,17 @@ impl Res {
             heavy: re(r"bold|black|heavy|semi"),
             letters: Regex::new(r"\p{L}{2}").unwrap(),
             ellipsis: Regex::new(r"(…|\.\.\.)$").unwrap(),
+            time: Regex::new(r"(?:^|[^\d.:])((?:[01]?\d|2[0-3])[.:][0-5]\d)(?:$|[^\d])").unwrap(),
+            only_time: Regex::new(r"^\s*(?:[01]?\d|2[0-3])[.:][0-5]\d\s*$").unwrap(),
+            digit: Regex::new(r"\d").unwrap(),
+            money: Regex::new(r"(?i)Rp\s?(\d{1,3}(?:\.\d{3})+|\d{4,})").unwrap(),
+            fee: Regex::new(r"(?i)biaya|ongkos|ongkir|transport|admin|\bfee|layanan|kunjungan|pajak|ppn|asuransi|service|delivery|\btax|surcharge|penanganan|platform").unwrap(),
+            total: Regex::new(r"(?i)total|jumlah|subtotal|tagihan|grand").unwrap(),
+            starts_time: Regex::new(r"^\s*(?:[01]?\d|2[0-3])[.:][0-5]\d\b").unwrap(),
+            pay: Regex::new(r"(?i)gopay|\bovo\b|\bdana\b|shopeepay|qris|virtual account|\bva\b|transfer|kartu (?:kredit|debit)|tunai|\bcash\b|paylater|metode (?:bayar|pembayaran)|payment method|bayar\b.{0,40}\b(?:setelah|di tempat|saat|nanti|langsung|via|ke terapis)|pay (?:after|on|at|later)").unwrap(),
+            confirmed: Regex::new(r"(?i)terkonfirmasi|dikonfirmasi|berhasil|sukses|lunas|terjadwal|dipesan|confirmed|success|booked|order placed").unwrap(),
+            taken: Regex::new(r"(?i)\b(penuh|terisi|habis|sold out|full|booked)\b").unwrap(),
+            frame_prefix: Regex::new(r"^[\d\s._-]+").unwrap(),
         }
     }
 }
@@ -242,12 +265,12 @@ pub(crate) fn contrast(p: f64, q: f64) -> f64 {
 fn ratio(a: Rgb, b: Rgb) -> f64 {
     contrast(luminance(a, 0.03928), luminance(b, 0.03928))
 }
-/// `top` with opacity `a` over `under`.
 /// A failing ratio to two places, cut rather than rounded when rounding would reach the need (4.495 is "4.49", not "4.50").
 pub(crate) fn ratio_text(r: f64, need: f64) -> String {
     let shown = to_fixed(r, 2);
     if shown.parse::<f64>().is_ok_and(|v| v >= need) { to_fixed((r * 100.0).floor() / 100.0, 2) } else { shown }
 }
+/// `top` with opacity `a` over `under`.
 pub(crate) fn over(top: Rgb, a: f64, under: Rgb) -> Rgb {
     Rgb { r: top.r * a + under.r * (1.0 - a), g: top.g * a + under.g * (1.0 - a), b: top.b * a + under.b * (1.0 - a) }
 }
@@ -327,8 +350,8 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
         return;
     }
     let white = Rgb { r: 1.0, g: 1.0, b: 1.0 };
-    let time = Regex::new(r"(?:^|[^\d.:])((?:[01]?\d|2[0-3])[.:][0-5]\d)(?:$|[^\d])").unwrap();
-    let only_time = Regex::new(r"^\s*(?:[01]?\d|2[0-3])[.:][0-5]\d\s*$").unwrap();
+    let time = &r.time;
+    let only_time = &r.only_time;
     let back = re(r"^\s*(?:kembali ke|back to|ke)\s+(.{2,30}?)\s*$");
     let navbar = re(r"tab ?bar|bottom ?nav|nav ?bar|navigation|navigasi");
     let button = re(r"\b(button|btn|cta)\b");
@@ -412,7 +435,7 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
     }
     tabs.sort();
     tabs.dedup();
-    let frames: Vec<String> = info.iter().map(|s| Regex::new(r"^[\d\s._-]+").unwrap().replace(&s.name.to_lowercase(), "").to_string()).collect();
+    let frames: Vec<String> = info.iter().map(|s| r.frame_prefix.replace(&s.name.to_lowercase(), "").to_string()).collect();
     if have_bar {
         for s in &info {
             for (n, _) in &s.layers {
@@ -488,7 +511,7 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
     let picked_re = re(r"dipilih|terpilih|selected|aktif|active|current");
     let today_re = re(r"hari ini|today");
     let tomorrow_re = re(r"besok|tomorrow");
-    let digit = Regex::new(r"\d").unwrap();
+    let digit = &r.digit;
     for (i, a) in info.iter().enumerate() {
         let fa = t.bx(screens[i]);
         let mut seen: Vec<String> = Vec::new();
@@ -534,9 +557,9 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
     // A cost first shown after the commitment (RX-UX-15): on the flow's last screen, an amount labelled as a fee (its
     // own words, or the text beside it on its row) that no earlier screen shows. Owner blind rating 2026-11-23: a visit
     // fee of Rp15.000 that appeared only on the confirmation, in two of three runs without RYUX.
-    let money = Regex::new(r"(?i)Rp\s?(\d{1,3}(?:\.\d{3})+|\d{4,})").unwrap();
-    let fee = Regex::new(r"(?i)biaya|ongkos|ongkir|transport|admin|\bfee|layanan|kunjungan|pajak|ppn|asuransi|service|delivery|\btax|surcharge|penanganan|platform").unwrap();
-    let total = Regex::new(r"(?i)total|jumlah|subtotal|tagihan|grand").unwrap();
+    let money = &r.money;
+    let fee = &r.fee;
+    let total = &r.total;
     // reading order: rows from the top (a screen less than half a screen below the row's first is on that row), then
     // left to right, so in a flow laid out as a grid the last screen is the last of the bottom row
     let mut by_y: Vec<usize> = (0..info.len()).collect();
@@ -586,7 +609,7 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
     // The chosen hour missing from the bar that commits (RX-IX-17): a screen with three or more hour chips, one named as
     // picked, and a full-width bar pinned to the bottom that holds the price or the button but not that hour. Owner blind
     // rating 2026-11-24 (Rawat r4): "footer tidak menampilkan jam terpilih" on three of nine runs, praised where it did.
-    let starts_time = Regex::new(r"^\s*(?:[01]?\d|2[0-3])[.:][0-5]\d\b").unwrap();
+    let starts_time = &r.starts_time;
     for (i, a) in info.iter().enumerate() {
         let fa = t.bx(screens[i]);
         let shown_text = |k: usize| t.find_shown(k, &mut |x| t.ty(x) == "TEXT").iter().map(|&x| t.chars(x).trim().to_string()).filter(|x| !x.is_empty()).collect::<Vec<_>>();
@@ -617,8 +640,8 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
     // A confirmation that never says how the person pays (RX-IX-05): the flow shows a price, and its last screen confirms
     // the order but names no payment method. Owner blind rating 2026-11-24 (Rawat r4): "konfirmasi tanpa metode bayar"
     // on two runs; "Lunas via GoPay" and "Bayar setelah sesi" praised.
-    let pay = Regex::new(r"(?i)gopay|\bovo\b|\bdana\b|shopeepay|qris|virtual account|\bva\b|transfer|kartu (?:kredit|debit)|tunai|\bcash\b|paylater|metode (?:bayar|pembayaran)|payment method|bayar\b.{0,40}\b(?:setelah|di tempat|saat|nanti|langsung|via|ke terapis)|pay (?:after|on|at|later)").unwrap();
-    let confirmed = Regex::new(r"(?i)terkonfirmasi|dikonfirmasi|berhasil|sukses|lunas|terjadwal|dipesan|confirmed|success|booked|order placed").unwrap();
+    let pay = &r.pay;
+    let confirmed = &r.confirmed;
     let texts = |s: &Screen| s.layers.iter().filter(|(n, _)| t.ty(*n) == "TEXT").map(|(n, _)| t.chars(*n)).collect::<Vec<_>>();
     let priced = info.iter().any(|s| texts(s).iter().any(|x| money.is_match(x)));
     let last_texts = texts(last);
@@ -629,7 +652,7 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
 
     // Two words for one state across the flow (RX-CD-05): a taken slot called "Penuh" on one chip and "Terisi" on
     // another. Owner blind rating 2026-11-24 (Rawat r4): "istilah campur Terisi vs Penuh".
-    let taken = Regex::new(r"(?i)\b(penuh|terisi|habis|sold out|full|booked)\b").unwrap();
+    let taken = &r.taken;
     let mut words: Vec<(String, String, usize)> = Vec::new();
     for &k in &order {
         for (n, anc) in &info[k].layers {
@@ -653,10 +676,6 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
 
 }
 
-/// The error colour on the action accent's hue (RX-UI-04): the main buttons share one chromatic fill, and a layer named or
-/// labelled as an error, a failure, or a destructive action is drawn in another colour of nearly the same hue, so the
-/// colour that says "go" also says "failed". Owner blind ratings 2026-11-24 and 2026-11-25 (Klipin R3 and R5): a
-/// red-orange accent on the CTA, the selected state, and the active step, beside a red for errors and cancel.
 /// Screens on cream (RX-UI-26): the paper look generated pages fall back to. Five of five H2 diversity runs
 /// (2026-11-25) put the page on cream, two against a draw that said a saturated colour field.
 fn cream_check(t: &Tree, screens: &[usize], o: &mut Out) {
@@ -680,6 +699,10 @@ fn is_cream(c: Rgb) -> bool {
     (25.0..=70.0).contains(&h)
 }
 
+/// The error colour on the action accent's hue (RX-UI-04): the main buttons share one chromatic fill, and a layer named or
+/// labelled as an error, a failure, or a destructive action is drawn in another colour of nearly the same hue, so the
+/// colour that says "go" also says "failed". Owner blind ratings 2026-11-24 and 2026-11-25 (Klipin R3 and R5): a
+/// red-orange accent on the CTA, the selected state, and the active step, beside a red for errors and cancel.
 fn accent_error_check(t: &Tree, screens: &[usize], o: &mut Out) {
     let chroma = |c: Rgb| c.r.max(c.g).max(c.b) - c.r.min(c.g).min(c.b);
     let hue = |c: Rgb| {
@@ -847,7 +870,7 @@ pub fn audit(input: &Value) -> Value {
         }
         let text_of = |n: usize| -> String {
             if t.kids[n].is_some() {
-                let parts: Vec<String> = t.find_shown(n, &mut |x| t.ty(x) == "TEXT" && t.visible(x)).iter().map(|&x| string(t.get(x, "characters"))).collect();
+                let parts: Vec<String> = t.find_shown(n, &mut |x| t.ty(x) == "TEXT").iter().map(|&x| string(t.get(x, "characters"))).collect();
                 trim(&parts.join(" ")).to_string()
             } else {
                 let c = t.get(n, "characters");
@@ -1013,7 +1036,7 @@ pub fn audit(input: &Value) -> Value {
             let sibs = sc.anc.last().and_then(|&p| t.kids[p].clone()).unwrap_or_default();
             if let Some(pos) = sibs.iter().position(|&x| x == sc.n) {
                 for &s in &sibs[pos + 1..] {
-                    if let Some(i) = nodes.iter().position(|x| x.n == s) {
+                    if let Some(&i) = order.get(&s) {
                         after.push(i);
                     }
                 }
@@ -1243,9 +1266,9 @@ pub fn audit(input: &Value) -> Value {
         let cy = |n: usize| { let b = t.bx(n); b.y + b.h / 2.0 };
         let label = |n: usize| -> Option<usize> {
             if t.kids[n].is_none() { return None; }
-            t.find_shown(n, &mut |x| t.ty(x) == "TEXT" && t.visible(x) && !trim(&string(t.get(x, "characters"))).is_empty()).first().copied()
+            t.find_shown(n, &mut |x| t.ty(x) == "TEXT" && !trim(&string(t.get(x, "characters"))).is_empty()).first().copied()
         };
-        let icon = |n: usize| t.kids[n].is_some() && !t.find_shown(n, &mut |x| t.visible(x) && (matches!(t.ty(x), "VECTOR" | "BOOLEAN_OPERATION") || r.icon.is_match(&t.name(x)))).is_empty();
+        let icon = |n: usize| t.kids[n].is_some() && !t.find_shown(n, &mut |x| (matches!(t.ty(x), "VECTOR" | "BOOLEAN_OPERATION") || r.icon.is_match(&t.name(x)))).is_empty();
         let spread = |xs: &[f64]| xs.iter().copied().fold(f64::NEG_INFINITY, max_js) - xs.iter().copied().fold(f64::INFINITY, min_js);
         for (_, row) in &rows {
             let line: Vec<usize> = row.iter().copied().filter(|&n| row.iter().any(|&o2| o2 != n && (cy(o2) - cy(n)).abs() < 8.0)).collect();
