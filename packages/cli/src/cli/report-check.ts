@@ -2,15 +2,8 @@
 // Reads a file or stdin. `--hook` is Claude Code's Stop hook: it reads the last assistant reply from the transcript
 // and holds the stop (exit 2, reason on stderr) once on a mismatch; anything it cannot read lets the agent stop.
 import { readFileSync } from "node:fs";
+import { readStdin } from "./fsutil.js";
 import { reportCheck } from "../engine.js";
-
-const readStdin = (): string => {
-  try {
-    return readFileSync(0, "utf8");
-  } catch {
-    return "";
-  }
-};
 
 /** The text of the last assistant message in a Claude Code transcript (JSONL). */
 export function lastAssistantText(jsonl: string): string {

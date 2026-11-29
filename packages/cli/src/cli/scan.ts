@@ -92,11 +92,7 @@ async function scanPaths(paths: string[], skip: Set<string>, design?: Direction,
       await walk(p, files);
     } else if (scannable(p)) files.push(p);
   }
-  const sources: RawSource[] = [];
-  for (const f of files) {
-    if (statSync(f).size > MAX_BYTES) continue;
-    sources.push({ path: relative(process.cwd(), f) || f, raw: await readFile(f, "utf8") });
-  }
+  const sources = await readSources(files);
   return { files: sources.length, findings: scanReading(sources, { folder, skip, design, peers, components }, readOne), sources };
 }
 
@@ -104,6 +100,11 @@ async function scanPaths(paths: string[], skip: Set<string>, design?: Direction,
 export async function readTree(dir: string): Promise<RawSource[]> {
   const files: string[] = [];
   await walk(dir, files);
+  return readSources(files);
+}
+
+/** The files as sources, named from the working directory; a file over MAX_BYTES is left out. */
+async function readSources(files: string[]): Promise<RawSource[]> {
   const out: RawSource[] = [];
   for (const f of files) if (statSync(f).size <= MAX_BYTES) out.push({ path: relative(process.cwd(), f) || f, raw: await readFile(f, "utf8") });
   return out;

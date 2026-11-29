@@ -91,7 +91,8 @@ export const HOOK_AGENTS = Object.keys(HOOK_SPECS) as HookAgent[];
 
 // Pinned to this version so every edit runs the same detectors; `update` moves the pin.
 const command = (agent: HookAgent): string => `${CLI_CMD.replace("npx ", "npx -y ")}@${VERSION} scan --hook${HOOK_SPECS[agent].format}`;
-const isOurs = (c: unknown): boolean => typeof c === "string" && c.includes("@ryuxdsgn/design-intelligence") && c.includes("scan --hook");
+const isRyux = (sub: string) => (c: unknown): boolean => typeof c === "string" && c.includes("@ryuxdsgn/design-intelligence") && c.includes(sub);
+const isOurs = isRyux("scan --hook");
 
 interface HookEntry {
   matcher?: string;
@@ -112,7 +113,28 @@ async function read(root: string, agent: HookAgent): Promise<Settings | null> {
   }
 }
 
-const ours = (s: Settings, agent: HookAgent): HookEntry[] => (s.hooks?.[HOOK_SPECS[agent].event] ?? []).filter((e) => commands(e).some(isOurs));
+/** The RYUX entries under one hook event: those whose command runs `sub`. */
+const entriesOf = (s: Settings, event: string, sub: string): HookEntry[] => (s.hooks?.[event] ?? []).filter((e) => commands(e).some(isRyux(sub)));
+const ours = (s: Settings, agent: HookAgent): HookEntry[] => entriesOf(s, HOOK_SPECS[agent].event, "scan --hook");
+
+/** Put `entry` in place of the RYUX entries for `sub`, unless one of them is already `current`. */
+function addEntry(s: Settings, event: string, sub: string, entry: HookEntry, current: (e: HookEntry) => boolean): void {
+  const existing = entriesOf(s, event, sub);
+  if (existing.some(current)) return;
+  const kept = (s.hooks?.[event] ?? []).filter((e) => !existing.includes(e));
+  s.hooks = { ...s.hooks, [event]: [...kept, entry] };
+}
+
+/** Remove the RYUX entries for `sub`, and the lists they leave empty. True when something was removed. */
+function dropEntries(s: Settings, event: string, sub: string): boolean {
+  const mine = entriesOf(s, event, sub);
+  if (!mine.length) return false;
+  const kept = s.hooks![event]!.filter((e) => !mine.includes(e));
+  if (kept.length) s.hooks![event] = kept;
+  else delete s.hooks![event];
+  if (!Object.keys(s.hooks!).length) delete s.hooks;
+  return true;
+}
 
 export async function hasHook(root: string, agent: HookAgent, global = false): Promise<boolean> {
   if (agent === "opencode") return isOurs((await readIfExists(join(root, hookFile(agent, global))))?.match(/const COMMAND = (".*");/)?.[1]);
@@ -159,49 +181,19 @@ export async function installHook(root: string, agent: HookAgent, global = false
   return `${spec.file} (scan hook ${existing.length ? "updated" : "added"})`;
 }
 
-// Claude Code only: a Stop hook that checks the report before the agent stops (report-check --hook).
-const reportCommand = (): string => `${CLI_CMD.replace("npx ", "npx -y ")}@${VERSION} report-check --hook`;
-const isReport = (c: unknown): boolean => typeof c === "string" && c.includes("@ryuxdsgn/design-intelligence") && c.includes("report-check --hook");
-const reportEntries = (s: Settings): HookEntry[] => (s.hooks?.Stop ?? []).filter((e) => commands(e).some(isReport));
+// Claude Code only: a Stop hook that checks the report before the agent stops (report-check --hook), and a
+// PreToolUse hook that holds a canvas write until the run has read the design rules (read-gate).
+export const READ_GATE_MATCHER = "mcp__.*__use_figma|mcp__pencil__execute|mcp__figcraft__.*";
+const pinned = (sub: string): string => `${CLI_CMD.replace("npx ", "npx -y ")}@${VERSION} ${sub}`;
 
 function addReportHook(s: Settings): void {
-  const existing = reportEntries(s);
-  if (existing.some((e) => commands(e).includes(reportCommand()))) return;
-  const kept = (s.hooks?.Stop ?? []).filter((e) => !existing.includes(e));
-  s.hooks = { ...s.hooks, Stop: [...kept, { hooks: [{ type: "command", command: reportCommand() }] }] };
+  const cmd = pinned("report-check --hook");
+  addEntry(s, "Stop", "report-check --hook", { hooks: [{ type: "command", command: cmd }] }, (e) => commands(e).includes(cmd));
 }
-
-// Claude Code only: a PreToolUse hook that holds a canvas write until the run has read the design rules (read-gate).
-export const READ_GATE_MATCHER = "mcp__.*__use_figma|mcp__pencil__execute|mcp__figcraft__.*";
-const gateCommand = (): string => `${CLI_CMD.replace("npx ", "npx -y ")}@${VERSION} read-gate --hook`;
-const isGate = (c: unknown): boolean => typeof c === "string" && c.includes("@ryuxdsgn/design-intelligence") && c.includes("read-gate --hook");
-const gateEntries = (s: Settings): HookEntry[] => (s.hooks?.PreToolUse ?? []).filter((e) => commands(e).some(isGate));
 
 function addGateHook(s: Settings): void {
-  const existing = gateEntries(s);
-  if (existing.some((e) => commands(e).includes(gateCommand()) && e.matcher === READ_GATE_MATCHER)) return;
-  const kept = (s.hooks?.PreToolUse ?? []).filter((e) => !existing.includes(e));
-  s.hooks = { ...s.hooks, PreToolUse: [...kept, { matcher: READ_GATE_MATCHER, hooks: [{ type: "command", command: gateCommand() }] }] };
-}
-
-function dropGateHook(s: Settings): boolean {
-  const mine = gateEntries(s);
-  if (!mine.length) return false;
-  const kept = s.hooks!.PreToolUse!.filter((e) => !mine.includes(e));
-  if (kept.length) s.hooks!.PreToolUse = kept;
-  else delete s.hooks!.PreToolUse;
-  if (!Object.keys(s.hooks!).length) delete s.hooks;
-  return true;
-}
-
-function dropReportHook(s: Settings): boolean {
-  const mine = reportEntries(s);
-  if (!mine.length) return false;
-  const kept = s.hooks!.Stop!.filter((e) => !mine.includes(e));
-  if (kept.length) s.hooks!.Stop = kept;
-  else delete s.hooks!.Stop;
-  if (!Object.keys(s.hooks!).length) delete s.hooks;
-  return true;
+  const cmd = pinned("read-gate --hook");
+  addEntry(s, "PreToolUse", "read-gate --hook", { matcher: READ_GATE_MATCHER, hooks: [{ type: "command", command: cmd }] }, (e) => commands(e).includes(cmd) && e.matcher === READ_GATE_MATCHER);
 }
 
 /** Remove the RYUX entry and any hook lists it leaves empty. True when something was removed. */
@@ -210,16 +202,9 @@ export async function removeHook(root: string, agent: HookAgent, global = false)
   if (agent === "opencode") return (await hasHook(root, agent, global)) && removePath(join(root, hookFile(agent, global)));
   const s = await read(root, agent);
   if (!s) return false;
-  const gate = agent === "claude" && dropGateHook(s);
-  const report = (agent === "claude" && dropReportHook(s)) || gate;
-  if (!ours(s, agent).length) {
-    if (report) await writeFileEnsured(join(root, spec.file), `${JSON.stringify(s, null, 2)}\n`);
-    return report;
-  }
-  const kept = s.hooks![spec.event]!.filter((e) => !ours(s, agent).includes(e));
-  if (kept.length) s.hooks![spec.event] = kept;
-  else delete s.hooks![spec.event];
-  if (!Object.keys(s.hooks!).length) delete s.hooks;
-  await writeFileEnsured(join(root, spec.file), `${JSON.stringify(s, null, 2)}\n`);
-  return true;
+  const gate = agent === "claude" && dropEntries(s, "PreToolUse", "read-gate --hook");
+  const report = agent === "claude" && dropEntries(s, "Stop", "report-check --hook");
+  const scan = dropEntries(s, spec.event, "scan --hook");
+  if (gate || report || scan) await writeFileEnsured(join(root, spec.file), `${JSON.stringify(s, null, 2)}\n`);
+  return gate || report || scan;
 }

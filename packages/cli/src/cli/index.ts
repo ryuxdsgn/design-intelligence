@@ -719,6 +719,13 @@ const CONTEXT_MARKS: [string, string] = [CONTEXT_START, CONTEXT_END];
 const fieldLine = (label: string, text: string): string => `- **${label}**:${text ? ` ${text}` : ""}`;
 const fieldRe = (label: string): RegExp => new RegExp(`^- \\*\\*${label}\\*\\*:.*$`, "m");
 
+/** Replace a field's line; a field the block lacks goes after `after` when that field is there, else at the end. */
+function setField(body: string, label: string, line: string, after?: string): string {
+  if (fieldRe(label).test(body)) return body.replace(fieldRe(label), () => line);
+  if (after && fieldRe(after).test(body)) return body.replace(fieldRe(after), (m) => `${m}\n${line}`);
+  return `${body}\n${line}`;
+}
+
 function contextBlock(root: string): string {
   const { name, system } = detectContext(root);
   const initial: Record<string, string> = {
@@ -761,15 +768,8 @@ async function writeContext(root: string, answers: Record<string, string>): Prom
   for (const f of ASKED_FIELDS) {
     const value = answers[f.label]?.trim();
     if (!value) continue;
-    const line = fieldLine(f.label, value);
-    if (fieldRe(f.label).test(body)) {
-      body = body.replace(fieldRe(f.label), () => line);
-      continue;
-    }
-    // A field added in a later version (e.g. Current work): place it after the field before it.
-    const prev = CONTEXT_FIELDS[CONTEXT_FIELDS.indexOf(f) - 1];
-    const anchor = prev && body.match(fieldRe(prev.label));
-    body = anchor ? body.replace(fieldRe(prev.label), (m) => `${m}\n${line}`) : `${body}\n${line}`;
+    // A field added in a later version (e.g. Current work) goes after the field before it.
+    body = setField(body, f.label, fieldLine(f.label, value), CONTEXT_FIELDS[CONTEXT_FIELDS.indexOf(f) - 1]?.label);
   }
   await upsertBlock(path, body, CONTEXT_MARKS);
   return body;
@@ -786,11 +786,7 @@ async function writeComponents(root: string, choice: string): Promise<string> {
   const path = join(root, CONTEXT_FILE);
   let body = contextBody(await readIfExists(path)) ?? contextBlock(root);
   const line = fieldLine("Components", `${choice} (the user's choice, ${new Date().toISOString().slice(0, 10)})`);
-  if (fieldRe("Components").test(body)) body = body.replace(fieldRe("Components"), () => line);
-  else {
-    const anchor = body.match(fieldRe("Brand and design system"));
-    body = anchor ? body.replace(fieldRe("Brand and design system"), (m) => `${m}\n${line}`) : `${body}\n${line}`;
-  }
+  body = setField(body, "Components", line, "Brand and design system");
   await upsertBlock(path, body, CONTEXT_MARKS);
   return line;
 }

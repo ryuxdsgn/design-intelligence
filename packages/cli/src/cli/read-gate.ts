@@ -3,6 +3,7 @@
 // the call is held (exit 2, the files to read on stderr) and the agent reads them first. A session that never loaded
 // RYUX, a read-only canvas call, or anything it cannot read lets the call through. The judgement runs in ryux-core.
 import { readFileSync } from "node:fs";
+import { readStdin } from "./fsutil.js";
 import { join } from "node:path";
 import { readGate, type ReadGateInput } from "../engine.js";
 import { CANVAS_READS } from "../intelligence/content.js";
@@ -73,14 +74,6 @@ export function readsFromTranscript(jsonl: string, tool: string, toolInput: Reco
   for (const r of CANVAS_READS) if (folder && !reads.some((x) => x.path === r)) reads.push({ path: r, lines: lineCount(join(folder, r)), ranges: [] });
   return { skillLoaded: loaded && Boolean(folder), write: canvasWrite(tool, toolInput), required: CANVAS_READS, reads };
 }
-
-const readStdin = (): string => {
-  try {
-    return readFileSync(0, "utf8");
-  } catch {
-    return "";
-  }
-};
 
 export function runReadGate(argv: string[]): void {
   if (!argv.includes("--hook")) {

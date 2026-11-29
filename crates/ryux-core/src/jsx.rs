@@ -70,7 +70,7 @@ impl<'a> Visit<'a> for Finder<'_> {
 /// gives what the parser could still read.
 pub fn drag_without_keyboard(raw: &str, ext: &str) -> Vec<Drag> {
     let alloc = Allocator::default();
-    let kind = if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() };
+    let kind = component_kind(ext);
     let ret = Parser::new(&alloc, raw, kind).parse();
     let mut f = Finder { src: raw, found: Vec::new() };
     f.visit_program(&ret.program);
@@ -354,7 +354,7 @@ pub fn styled_controls(raw: &str, ext: &str) -> Vec<Control> {
 
 fn controls(raw: &str, ext: &str, all: bool) -> Vec<Control> {
     let alloc = Allocator::default();
-    let kind = if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() };
+    let kind = component_kind(ext);
     let ret = Parser::new(&alloc, raw, kind).parse();
     let mut f = Controls { src: raw, found: Vec::new(), all, around: Vec::new(), dead: Vec::new() };
     f.visit_program(&ret.program);
@@ -366,7 +366,7 @@ fn controls(raw: &str, ext: &str, all: bool) -> Vec<Control> {
 /// label, asChild trigger, or click handler around it.
 pub fn dead_buttons(raw: &str, ext: &str) -> Vec<usize> {
     let alloc = Allocator::default();
-    let kind = if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() };
+    let kind = component_kind(ext);
     let ret = Parser::new(&alloc, raw, kind).parse();
     let mut f = Controls { src: raw, found: Vec::new(), all: false, around: Vec::new(), dead: Vec::new() };
     f.visit_program(&ret.program);
@@ -389,7 +389,7 @@ pub fn prop_counts(raw: &str, ext: &str) -> std::collections::HashMap<String, us
         }
     }
     let alloc = Allocator::default();
-    let kind = if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() };
+    let kind = component_kind(ext);
     let ret = Parser::new(&alloc, raw, kind).parse();
     let mut p = Props(Default::default());
     p.visit_program(&ret.program);
@@ -532,6 +532,11 @@ impl<'a> Visit<'a> for Smells<'_> {
         }
         walk::walk_call_expression(self, c);
     }
+}
+
+/// How oxc reads a component file: TSX for .tsx, else JSX.
+fn component_kind(ext: &str) -> SourceType {
+    if ext == "tsx" { SourceType::tsx() } else { SourceType::jsx() }
 }
 
 /// The code checks over a script or component: an empty catch (RX-FE-05), `any` in TypeScript, console.log left
