@@ -494,6 +494,16 @@ test("REST: a Figma page read over the REST API is judged by the same audit, wit
   }
 });
 
+test("across screens: in a flow laid out in rows, the last screen is the last of the bottom row (Ponytail audit, 2026-11-29)", async () => {
+  // five screens, three on the top row and two below: the fee shows first on 05, the real last screen
+  const at = (name, x, y, kids = []) => node("FRAME", name, [x, y, 390, 844], { fills: [white], clipsContent: true }, kids.map(([label, amount, ty]) => [text("Label", label, [x + 16, y + ty, 200, 20]), text("Amount", amount, [x + 290, y + ty, 84, 20])]).flat());
+  const price = [["Tarif per sesi", "Rp185.000", 300]];
+  const frames = [at("01-cari", 0, 0, price), at("02-profil", 440, 0, price), at("03-jadwal", 880, 0, price), at("04-bayar", 0, 940, price),
+    at("05-terkonfirmasi", 440, 940, [["Biaya sesi", "Rp185.000", 300], ["Biaya kunjungan", "Rp15.000", 330], ["Total bayar", "Rp200.000", 360]])];
+  const r = await audit(frames);
+  assert.deepEqual(r.findings.filter((f) => f.rule === "RX-UX-15").map((f) => f.frame), ["05-terkonfirmasi"]);
+});
+
 test("text behind a modal's scrim is covered on purpose, not cut; text in the dialog still is", async () => {
   const dark = { type: "SOLID", color: { r: 0, g: 0, b: 0 }, opacity: 0.5 };
   const list = (n) => node("FRAME", "Konten", [0, 0, 390, 844], {}, [text("Judul kartu", "Kartu di belakang", [16, 700, 200, 20])]);

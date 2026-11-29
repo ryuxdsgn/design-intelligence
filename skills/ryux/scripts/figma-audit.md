@@ -579,7 +579,20 @@ const figmaAudit = async function figmaAudit(figma, pageName) {
         const MONEY = /Rp\s?(\d{1,3}(?:\.\d{3})+|\d{4,})/gi;
         const FEE = /biaya|ongkos|ongkir|transport|admin|\bfee|layanan|kunjungan|pajak|ppn|asuransi|service|delivery|\btax|surcharge|penanganan|platform/i;
         const TOTAL = /total|jumlah|subtotal|tagihan|grand/i;
-        const order = info.map((_, k) => k).sort((a, b) => { const p = box(screens[a]), q = box(screens[b]); return p.x - q.x || p.y - q.y; });
+        // reading order: rows from the top (a screen less than half a screen below the row's first is on that row), then
+        // left to right, so in a flow laid out as a grid the last screen is the last of the bottom row
+        const row = [];
+        let r = 0, top = -Infinity, half = 0;
+        for (const k of info.map((_, k) => k).sort((a, b) => box(screens[a]).y - box(screens[b]).y)) {
+            const b = box(screens[k]);
+            if (b.y - top >= half) {
+                r += 1;
+                top = b.y;
+                half = b.height / 2;
+            }
+            row[k] = r;
+        }
+        const order = info.map((_, k) => k).sort((a, b) => row[a] - row[b] || box(screens[a]).x - box(screens[b]).x);
         const amounts = (s) => s.layers.filter((e) => e.n.type === "TEXT").flatMap((e) => [...e.n.characters.matchAll(MONEY)].map((m) => ({ n: e.n, value: Number(m[1].replace(/\./g, "")), shown: m[0] })));
         const last = info[order[order.length - 1]];
         const earlier = order.slice(0, -1).flatMap((k) => amounts(info[k]).map((a) => a.value));

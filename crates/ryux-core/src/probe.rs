@@ -1571,17 +1571,20 @@ impl<'a> Page<'a> {
         let mut parents: Vec<_> = kids.iter().filter(|(_, k)| (3..=14).contains(&k.len())).collect();
         parents.sort_by_key(|(p, _)| **p);
         let picker = parents.into_iter().find_map(|(_, ks)| {
-            let said: Vec<String> = ks.iter().map(|&k| self.texts.iter().filter(|t| self.contains(k, t.e)).map(|t| t.x.trim()).collect::<Vec<_>>().join(" ")).collect();
-            let boxy = ks.iter().zip(&said).all(|(&k, t)| {
+            // the shape first: it is cheap and few rows pass it, so the texts (a pass over every text on the page per
+            // box) are gathered only for those; a long page has thousands of rows
+            let (t0, h0) = (self.els[ks[0]].r.y, self.els[ks[0]].r.h);
+            let shaped = ks.iter().all(|&k| {
                 let r = self.els[k].r;
-                !t.is_empty() && len16(t) <= 24 && (24.0..=72.0).contains(&r.h) && r.w <= 160.0 && self.n(k, "borderTopLeftRadius") >= 4.0
+                (24.0..=72.0).contains(&r.h) && r.w <= 160.0 && self.n(k, "borderTopLeftRadius") >= 4.0
                     && (self.n(k, "borderTopWidth") >= 1.0 || self.rgba(self.s(k, "backgroundColor")).is_some_and(|c| c[3] > 0.0))
+                    && (r.y - t0).abs() < 4.0 && (r.h - h0).abs() <= 4.0
             });
-            if !boxy {
+            if !shaped {
                 return None;
             }
-            let (t0, h0) = (self.els[ks[0]].r.y, self.els[ks[0]].r.h);
-            if ks.iter().any(|&k| (self.els[k].r.y - t0).abs() >= 4.0 || (self.els[k].r.h - h0).abs() > 4.0) {
+            let said: Vec<String> = ks.iter().map(|&k| self.texts.iter().filter(|t| self.contains(k, t.e)).map(|t| t.x.trim()).collect::<Vec<_>>().join(" ")).collect();
+            if said.iter().any(|t| t.is_empty() || len16(t) > 24) {
                 return None;
             }
             let mut fills: Vec<(&str, usize)> = Vec::new();
