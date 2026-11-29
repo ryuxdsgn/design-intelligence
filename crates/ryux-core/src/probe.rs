@@ -1449,6 +1449,50 @@ impl<'a> Page<'a> {
             }
         }
 
+        // Eyebrows by habit (RX-AS-05): a short line in capitals, much smaller than the heading, set above most section
+        // headings, or one that only says the heading again ("HOW IT WORKS" over "How it works"). An eyebrow with a job
+        // stays quiet: a number (a step, a chapter, a date) or a status. Owner, rating RX-UI-04 sheet 16 (2026-11-27):
+        // eyebrows often read as slop, and are fine when they have a real job.
+        let mut sections = 0usize;
+        let mut brows: Vec<(usize, String)> = Vec::new();
+        let mut restated: Option<(usize, String, String)> = None;
+        for &h in visible.iter().filter(|&&i| matches!(self.els[i].tag, "H1" | "H2")) {
+            let section = self.els[h].tag == "H2";
+            sections += usize::from(section);
+            let mut prev = self.prev_sibling(h);
+            while let Some(p) = prev.filter(|p| !self.shown[*p]) {
+                prev = self.prev_sibling(p);
+            }
+            let Some(p) = prev else { continue };
+            let text = self.text_of(p, "pt");
+            let letters: Vec<char> = text.chars().filter(|c| c.is_alphabetic()).collect();
+            let capitals = self.s(p, "textTransform") == "uppercase"
+                || self.texts.iter().any(|t| self.contains(p, t.e) && self.s(t.e, "textTransform") == "uppercase")
+                || (letters.len() >= 3 && letters.iter().all(|c| !c.is_lowercase()));
+            let small = self.n(p, "fontSize") <= self.n(h, "fontSize") * 0.6;
+            let pill = self.n(p, "borderTopLeftRadius") >= self.els[p].r.h / 2.0 - 1.0 && self.els[p].r.h <= 40.0;
+            let job = text.chars().any(|c| c.is_ascii_digit()) || self.re.status.test(text);
+            if !capitals || !small || pill || job || letters.len() < 3 || text.split_whitespace().count() > 6 {
+                continue;
+            }
+            let heading: String = self.texts.iter().filter(|t| self.contains(h, t.e)).map(|t| t.x.trim()).collect::<Vec<_>>().join(" ");
+            let words = text.split_whitespace().filter(|w| len16(w) > 2).count();
+            // an audience ("Untuk anak SD", "For teams") is a job even when the heading names it too
+            let audience = text.split_whitespace().next().is_some_and(|w| matches!(w.to_lowercase().as_str(), "untuk" | "bagi" | "for"));
+            if restated.is_none() && !audience && words > 0 && repeated_words(text, &heading).len() >= words {
+                restated = Some((p, text.to_string(), heading.clone()));
+            }
+            if section {
+                brows.push((p, text.to_string()));
+            }
+        }
+        if let Some((p, text, heading)) = restated {
+            tell(&mut out, "RX-AS-05", "eyebrow-restates", Some(p), format!("the eyebrow {} only says its heading {} again: cut it, or give it a job the heading does not do (a step, a category, a status)", quote(&text), quote(&heading)));
+        } else if brows.len() >= 3 && brows.len() * 3 >= sections * 2 {
+            let list: Vec<String> = brows.iter().take(3).map(|b| quote(&b.1)).collect();
+            tell(&mut out, "RX-AS-05", "eyebrows", Some(brows[0].0), format!("{} of {} section headings carry an eyebrow ({}): a line above every heading is a habit, not a level; keep only the ones with a job (a step, a category people look for, a status)", brows.len(), sections, list.join(", ")));
+        }
+
         // Monospace set for mood: prose in a monospace face outside code.
         let mono: Vec<&Text> = texts.iter().copied().filter(|t| self.outside[t.e] && self.re.mono.test(self.s(t.e, "fontFamily")) && !self.in_code[t.e] && t.x.split(' ').count() >= 3 && self.re.az3.test(t.x)).collect();
         if mono.len() >= 3 {
@@ -2341,6 +2385,41 @@ mod tests {
     }
     fn rules_of(out: &Value, rule: &str) -> Vec<String> {
         out["findings"].as_array().unwrap().iter().filter(|f| f["rule"] == rule).map(|f| f["message"].as_str().unwrap().to_string()).collect()
+    }
+
+    #[test]
+    fn eyebrows_by_habit_and_eyebrows_that_restate_their_heading_are_told() {
+        // sections: a small capital line (P) before each H2; the H2 at 32 px, the eyebrow at 12 px
+        let page_of = |brows: &[&str], heads: &[&str]| {
+            let mut els = Vec::new();
+            let mut texts = Vec::new();
+            for (k, (b, h)) in brows.iter().zip(heads).enumerate() {
+                let y = 100 + k * 300;
+                let sec = 2 + els.len();
+                els.push(serde_json::json!({"t": "SECTION", "p": 1, "s": 1, "r": [0, y, 1280, 280]}));
+                if !b.is_empty() {
+                    els.push(serde_json::json!({"t": "P", "p": sec, "s": 2, "r": [40, y + 20, 300, 16], "pt": b}));
+                    texts.push(serde_json::json!({"e": 2 + els.len() - 1, "x": b, "r": [40, y + 20, 300, 16]}));
+                }
+                els.push(serde_json::json!({"t": "H2", "p": sec, "s": 3, "r": [40, y + 44, 900, 40]}));
+                texts.push(serde_json::json!({"e": 2 + els.len() - 1, "x": h, "r": [40, y + 44, 900, 40]}));
+            }
+            let styles = serde_json::json!([{"fontSize": 12, "textTransform": "uppercase", "color": "rgb(0, 0, 0)"}, {"fontSize": 32, "color": "rgb(0, 0, 0)"}]);
+            let out = page(serde_json::json!({"vw": 1280}), styles, serde_json::Value::Array(els), serde_json::Value::Array(texts));
+            rules_of(&out, "RX-AS-05").into_iter().filter(|m| m.contains("eyebrow")).collect::<Vec<_>>()
+        };
+        let heads = ["Sayur dari kebun", "Pesan malam ini", "Paket untuk seminggu", "Yang orang tanyakan"];
+        let habit = page_of(&["Asal bahan", "Cara pesan", "Paket mingguan", "Pertanyaan"], &heads);
+        assert_eq!(habit.len(), 1, "{habit:?}");
+        assert!(habit[0].starts_with("4 of 4 section headings carry an eyebrow"), "{habit:?}");
+        // one restating its heading
+        let again = page_of(&["Layanan", ""], &["Layanan di klinik kami", "Jadwal"]);
+        assert_eq!(again.len(), 1, "{again:?}");
+        assert!(again[0].contains("only says its heading"), "{again:?}");
+        // eyebrows with a job stay quiet: steps, a status, an audience; and two of four is not a habit
+        assert!(page_of(&["Langkah 1", "Langkah 2", "Langkah 3", "Baru"], &heads).is_empty());
+        assert!(page_of(&["Untuk anak SD", ""], &["Untuk anak yang sulit membaca", "Jadwal"]).is_empty());
+        assert!(page_of(&["Asal bahan", "Cara pesan", "", ""], &heads).is_empty());
     }
 
     #[test]
