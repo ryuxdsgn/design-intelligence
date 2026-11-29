@@ -138,6 +138,8 @@ struct Res {
     logo: regex::Regex,
     initial: regex::Regex,
     device: regex::Regex,
+    shown_content: regex::Regex,
+    scaffold: regex::Regex,
 }
 
 impl Res {
@@ -167,9 +169,17 @@ impl Res {
             initial: regex::Regex::new(r"^\p{L}{1,2}$").unwrap(),
             drawing: regex::Regex::new(r"(?i)illus|artwork|drawing|(^|[-_])art($|[-_])").unwrap(),
             device: regex::Regex::new(r"(?i)phone|device|mockup|handset").unwrap(),
+            shown_content: regex::Regex::new(r"(?i)phone|device|mock|handset|screenshot|app-?(?:ui|screen|preview)|avatar").unwrap(),
+            scaffold: regex::Regex::new(r"(?i)sample|demo|scaffold|placeholder|dev-?(?:note|banner|tag)").unwrap(),
             number: regex::Regex::new(r"^[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$").unwrap(),
         }
     }
+}
+
+/// The numbers inside a computed `rgb()` or `rgba()`, as the browser wrote them; None when it is not one.
+fn rgba_parts(re: &Res, c: &str) -> Option<Vec<f64>> {
+    let m = re.rgba.exec(c)?;
+    Some(re.split.split(m.g(1)).into_iter().filter(|p| !p.is_empty()).map(|p| js_number(re, &p)).collect())
 }
 
 /// `Number(s)` for the tokens of a computed colour.
@@ -381,14 +391,11 @@ impl<'a> Page<'a> {
             m
         };
         let re = Res::new();
-        let canvas = input.get("canvas").and_then(Value::as_str).and_then(|c| re.rgba.exec(c).map(|_| c)).map(|c| {
-            let m = re.rgba.exec(c).unwrap();
-            let parts: Vec<f64> = re.split.split(m.g(1)).into_iter().filter(|p| !p.is_empty()).map(|p| js_number(&re, &p)).collect();
+        let canvas = input.get("canvas").and_then(Value::as_str).and_then(|c| rgba_parts(&re, c)).map(|parts| {
             [parts.first().copied().unwrap_or(255.0), parts.get(1).copied().unwrap_or(255.0), parts.get(2).copied().unwrap_or(255.0), 1.0]
         });
         let tokens: Vec<Colour> = input["tokens"]["colours"].as_array().map_or(Vec::new(), |a| a.iter().filter_map(Value::as_str).filter_map(|c| {
-            let m = re.rgba.exec(c)?;
-            let parts: Vec<f64> = re.split.split(m.g(1)).into_iter().filter(|p| !p.is_empty()).map(|p| js_number(&re, &p)).collect();
+            let parts = rgba_parts(&re, c)?;
             (parts.len() >= 3).then(|| [parts[0], parts[1], parts[2], parts.get(3).copied().unwrap_or(1.0)])
         }).collect());
         let token_gradients: Vec<&str> = input["tokens"]["gradients"].as_array().map_or(Vec::new(), |a| a.iter().filter_map(Value::as_str).collect());
@@ -485,7 +492,6 @@ impl<'a> Page<'a> {
         let r = self.els[i].r;
         self.s(i, "overflow") != "visible" && (r.w <= 1.0 || r.h <= 1.0)
     }
-    /// `a.contains(b)`: a is b or one of its ancestors.
     /// The ancestors of an element, nearest first.
     fn ancestors(&self, i: usize) -> Vec<usize> {
         let mut out = Vec::new();
@@ -496,6 +502,7 @@ impl<'a> Page<'a> {
         }
         out
     }
+    /// `a.contains(b)`: a is b or one of its ancestors.
     fn contains(&self, a: usize, b: usize) -> bool {
         let mut e = Some(b);
         while let Some(x) = e {
@@ -529,8 +536,7 @@ impl<'a> Page<'a> {
         parts.join(" > ")
     }
     fn rgba(&self, c: &str) -> Option<Colour> {
-        let m = self.re.rgba.exec(c)?;
-        let parts: Vec<f64> = self.re.split.split(m.g(1)).into_iter().filter(|p| !p.is_empty()).map(|p| js_number(&self.re, &p)).collect();
+        let parts = rgba_parts(&self.re, c)?;
         let at = |k: usize| parts.get(k).copied().unwrap_or(f64::NAN);
         Some([at(0), at(1), at(2), parts.get(3).copied().unwrap_or(1.0)])
     }
@@ -863,7 +869,6 @@ impl Res {
     }
 }
 
-/// `shadow.split(/,(?![^(]*\))/)`: at commas outside parentheses.
 /// The words of `text` (longer than two letters) that the bar shows too, as whole words in any case.
 fn repeated_words(text: &str, bar: &str) -> Vec<String> {
     static WORDS: std::sync::OnceLock<JsRe> = std::sync::OnceLock::new();
@@ -872,6 +877,7 @@ fn repeated_words(text: &str, bar: &str) -> Vec<String> {
     words.matches(text).into_iter().filter(|w| len16(w) > 2 && in_bar.contains(&w.to_lowercase())).collect()
 }
 
+/// `shadow.split(/,(?![^(]*\))/)`: at commas outside parentheses.
 fn split_shadows(s: &str) -> Vec<String> {
     let mut out = Vec::new();
     let mut last = 0;
@@ -1712,7 +1718,7 @@ impl<'a> Page<'a> {
             let coloured = |c: Colour| { let [_, sat, l] = self.hsl(c); sat >= 0.35 && l >= 0.25 && l <= 0.85 && !inks.first().is_some_and(|k| same(k.0, c)) };
             let fills: Vec<(Colour, f64)> = fills.into_iter().take(1).filter(|f| coloured(f.0)).collect();
             if let Some(&(action, _)) = fills.first() {
-                let shown_content = regex::Regex::new(r"(?i)phone|device|mock|handset|screenshot|app-?(?:ui|screen|preview)|avatar").unwrap();
+                let shown_content = &self.re.shown_content;
                 let mut off: Vec<(usize, String)> = Vec::new();
                 let mut boxes: Vec<usize> = Vec::new();
                 for i in 2..n {
@@ -1841,7 +1847,7 @@ impl<'a> Page<'a> {
         // panel or a sample or demo tag is left out, and a device mockup on the page is its own type system, counted
         // apart (owner sheet 10, 2026-11-23: T4 fired on a "Sample content" tag, T5 mixed a document with its mockup).
         let named = |x: usize, r: &regex::Regex| r.is_match(self.text_of(x, "c")) || r.is_match(self.text_of(x, "id"));
-        let scaffold = regex::Regex::new(r"(?i)sample|demo|scaffold|placeholder|dev-?(?:note|banner|tag)").unwrap();
+        let scaffold = &self.re.scaffold;
         let mut scopes: Vec<(usize, std::collections::BTreeMap<i64, usize>)> = Vec::new();
         for t in texts.iter().filter(|t| !self.in_svg[t.e] && !self.in_proto[t.e]) {
             let chain: Vec<usize> = std::iter::once(t.e).chain(self.ancestors(t.e)).collect();
