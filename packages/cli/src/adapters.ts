@@ -1,6 +1,5 @@
 // Agent adapters: where each agent reads skills and which instruction file points to RYUX. Pure data;
 // the install logic in cli/ reads it. Add an agent here, not in the install code.
-import type { SkillId } from "./intelligence/content.js";
 
 export type PointerFile = "CLAUDE.md" | "GEMINI.md" | "AGENTS.md";
 
@@ -27,17 +26,6 @@ export const AGENT_TARGETS: AgentTarget[] = [
 
 /** Inline target for any other agent: the full rules written into AGENTS.md (project only). */
 export const AGENTS_MD_INLINE = { id: "agents-md", label: "Any other agent (rules inline in AGENTS.md)" };
-
-// Old per-concern installs (ruleset RX-1.x) mapped to the new skills, for --concerns.
-// RX-1.x --concerns values mapped to current skill ids (kept for migration).
-export const LEGACY_CONCERNS: Record<string, SkillId[]> = {
-  ui: ["ui", "imagery", "design-system", "responsive"],
-  copy: ["content"],
-  a11y: ["accessibility"],
-  ux: ["ux", "interaction", "forms", "edge-cases"],
-  local: ["product", "interaction", "forms", "content"],
-  code: ["frontend"],
-};
 
 // Skill folder names from earlier releases that no longer exist. "ui" and "ux" are not listed:
 // they are current skill names again and get overwritten or removed with the current set.

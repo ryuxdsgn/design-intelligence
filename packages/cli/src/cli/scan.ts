@@ -236,9 +236,15 @@ export async function runScan(argv: string[]): Promise<void> {
   if (opts.hook) {
     // A hook must never block an edit by crashing: anything unexpected ends quietly with exit 0.
     // the real path, so a file named through a symlink (/var for /private/var) is the same file its app holds
-    const files = (await hookFiles()).filter((f) => existsSync(f) && scannable(f)).map((f) => realpathSync(f));
-    if (!files.length) return;
-    const findings = (await scanPaths(files, skip, design, await peersOf(files))).findings.filter((f) => f.level !== "note");
+    let files: string[];
+    let findings: Awaited<ReturnType<typeof scanPaths>>["findings"];
+    try {
+      files = (await hookFiles()).filter((f) => existsSync(f) && scannable(f)).map((f) => realpathSync(f));
+      if (!files.length) return;
+      findings = (await scanPaths(files, skip, design, await peersOf(files))).findings.filter((f) => f.level !== "note");
+    } catch {
+      return; // a folder it cannot read, a file gone mid-edit: the edit goes on unscanned
+    }
     if (!findings.length) return;
     const message = `RYUX scan found ${findings.length} issue${findings.length === 1 ? "" : "s"} in the file${files.length === 1 ? "" : "s"} you just edited. Fix each fail; for each warn, fix it or add a ryux-ignore comment with the reason.\n${report(findings, files.length)}`;
     // Claude Code shows stderr to the agent on exit 2. Codex and Cursor read context from JSON on stdout

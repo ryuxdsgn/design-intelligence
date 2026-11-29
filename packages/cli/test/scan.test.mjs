@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -1137,4 +1137,19 @@ test("ryux components --inventory lists what each component must carry, and --ve
   assert.match(kept.out, /ok {3}<button> .*: one component, every prop still passed/);
   assert.equal(run(dir, ["components", "--verify"]).code, 2);
   rmSync(dir, { recursive: true, force: true });
+});
+
+test("scan --hook ends with exit 0 when a folder in the app cannot be read (Ponytail audit, 2026-11-29)", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ryux-scan-"));
+  writeFileSync(join(dir, "package.json"), "{}");
+  writeFileSync(join(dir, "ok.tsx"), "<p>Rp50.000</p>");
+  mkdirSync(join(dir, "locked"));
+  chmodSync(join(dir, "locked"), 0o000);
+  try {
+    const r = run(dir, ["scan", "--hook"], JSON.stringify({ tool_name: "Edit", tool_input: { file_path: join(dir, "ok.tsx") } }));
+    assert.equal(r.code, 0, r.out);
+  } finally {
+    chmodSync(join(dir, "locked"), 0o755);
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -458,7 +458,9 @@ pub fn drift_durations(text: &str, dir: &Direction) -> Vec<Hit> {
 /// Direction values no scanned text uses.
 pub fn unused_tokens(texts: &[String], dir: &Direction) -> Value {
     let all = texts.join("\n");
-    let used: Vec<String> = res().hex.matches(&all).iter().map(|h| norm_hex(h)).collect();
+    let mut used: Vec<String> = res().hex.matches(&all).iter().map(|h| norm_hex(h)).collect();
+    // a colour written as rgb(), hsl(), or oklch() counts by the hex it reads as, as read_direction reads it
+    used.extend(res().colour_fn.match_all(&all).iter().filter_map(|h| colour_fn(h.g(1), h.g(2))));
     // a family is used where its name stands as a word ("Inter", Inter_Tight for "Inter Tight"), not inside one ("interface")
     let lower = all.to_lowercase();
     let named = |f: &str| {
@@ -477,6 +479,16 @@ mod tests {
 
     fn dir(body: &str) -> Direction {
         read_direction(&format!("# X\n\n## Visual and motion language\n\n```yaml\ndirection:\n  colour:\n    primary: \"#0f766e\"\n  type:\n    families: [Inter]\n{body}```\n")).unwrap()
+    }
+
+    #[test]
+    fn a_colour_written_as_a_function_counts_as_used() {
+        // Ponytail audit 2026-11-29: unused_tokens looked only for hex, so an oklch() token used word for word was "unused"
+        let d = read_direction("# X\n\n## Visual and motion language\n\n```yaml\ndirection:\n  colour:\n    primary: oklch(0.6 0.15 250)\n    accent: rgb(15, 118, 110)\n```\n").unwrap();
+        assert_eq!(d.colours.len(), 2);
+        let u = unused_tokens(&[":root{--primary: oklch(0.6 0.15 250); --accent: rgb(15 118 110)}".to_string()], &d);
+        assert_eq!(u["colours"], json!([]));
+        assert_eq!(unused_tokens(&["a{}".to_string()], &d)["colours"].as_array().unwrap().len(), 2);
     }
 
     #[test]

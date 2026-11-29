@@ -524,3 +524,29 @@ test("an error colour on the action accent's hue is a warn; its own hue, or the 
   assert.equal((await hits("#1d4ed8", "#b42318")).length, 0, "a blue accent beside a red error");
   assert.equal((await hits("#c2410c", "#c2410c")).length, 0, "the accent itself on a failure is not two colours");
 });
+
+test("REST: a link to a frame inside a section finds the frame's page in one request (Ponytail audit, 2026-11-29)", async () => {
+  const { figmaRestCanvas } = await import("../dist/figma-rest.js");
+  const frame = { id: "12:34", name: "01", type: "FRAME", absoluteBoundingBox: { x: 0, y: 0, width: 390, height: 844 }, fills: [], children: [] };
+  const parts = { id: "0:2", name: "Parts", type: "CANVAS", children: [{ id: "5:0", name: "Flows", type: "SECTION", children: [frame] }] };
+  const replies = {
+    "/files/AbCdEfGhIjKlMnOpQrStUv?depth=1": { document: { children: [{ id: "0:1", name: "Flow" }, { id: "0:2", name: "Parts" }] } },
+    "/files/AbCdEfGhIjKlMnOpQrStUv?ids=12%3A34": { document: { children: [parts] } },
+    "/files/AbCdEfGhIjKlMnOpQrStUv/nodes?ids=0%3A2": { nodes: { "0:2": { document: parts, components: {}, componentSets: {} } } },
+  };
+  const seen = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const path = String(url).replace("https://api.figma.com/v1", "");
+    seen.push(path);
+    const body = replies[path];
+    return { ok: !!body, status: body ? 200 : 404, headers: { get: () => null }, json: async () => body || {} };
+  };
+  try {
+    const { page } = await figmaRestCanvas("https://www.figma.com/design/AbCdEfGhIjKlMnOpQrStUv/Rawat?node-id=12-34", "", "test-token");
+    assert.equal(page, "Parts");
+    assert.equal(seen.length, 3, `one request finds the page, not one per page: ${seen.join(", ")}`);
+  } finally {
+    globalThis.fetch = real;
+  }
+});
