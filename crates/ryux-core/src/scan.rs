@@ -478,7 +478,7 @@ pub fn unused_files(sources: &[Source]) -> HashSet<String> {
         return HashSet::new();
     }
     let resolve = |from: &str, spec: &str| -> Option<&str> {
-        let base = if spec.starts_with('.') {
+        let bases: Vec<String> = if spec.starts_with('.') {
             let dir = from.rsplit_once('/').map_or("", |d| d.0);
             let mut parts: Vec<&str> = if dir.is_empty() { Vec::new() } else { dir.split('/').collect() };
             for seg in spec.split('/') {
@@ -488,14 +488,17 @@ pub fn unused_files(sources: &[Source]) -> HashSet<String> {
                     s => parts.push(s),
                 }
             }
-            parts.join("/")
+            vec![parts.join("/")]
         } else if let Some(rest) = spec.strip_prefix("@/").or_else(|| spec.strip_prefix("~/")) {
-            format!("src/{rest}")
+            // the alias points at src/ or at the app's own root (create-next-app's "@/*": ["./*"]), in its package
+            let pkg = package_of(from);
+            let at = |d: &str| [pkg.as_str(), d, rest].iter().filter(|x| !x.is_empty()).copied().collect::<Vec<_>>().join("/");
+            vec![at("src"), at("")]
         } else {
             return None;
         };
         let tries = ["", ".tsx", ".ts", ".jsx", ".js", "/index.tsx", "/index.ts", "/index.jsx", "/index.js"];
-        tries.iter().map(|t| format!("{base}{t}")).find_map(|c| set.get(c.as_str()).copied())
+        bases.iter().flat_map(|b| tries.iter().map(move |t| format!("{b}{t}"))).find_map(|c| set.get(c.as_str()).copied())
     };
     let imports = re(r#"(?:from|import|require\(|import\()\s*['"]([^'"]+)['"]"#, "g");
     let mut seen: HashSet<&str> = roots.iter().copied().collect();
@@ -1802,7 +1805,9 @@ fn ignores(raw: &str, text: &str) -> Ignores {
     let mut file = HashSet::new();
     let mut lines: HashMap<usize, HashSet<String>> = HashMap::new();
     for (i, (line, stripped)) in raw.split('\n').zip(text.split('\n')).enumerate() {
-        let Some(m) = re(r"(?<![\w-])ryux-ignore(-file)?\b", "").match_all(line).into_iter().find(|m| stripped.get(m.start..m.end).is_some_and(|t| t.trim().is_empty())) else { continue };
+        // `stripped` keeps each character's UTF-16 length, not its bytes: map the match's offsets across
+        let at = |b: usize| byte_at(stripped, len16(&line[..b]));
+        let Some(m) = re(r"(?<![\w-])ryux-ignore(-file)?\b", "").match_all(line).into_iter().find(|m| stripped.get(at(m.start)..at(m.end)).is_some_and(|t| t.trim().is_empty())) else { continue };
         let mut ids: Vec<String> = re(r"\bRX-[A-Z0-9]+-\d+\b", "gi").matches(&line[m.end..]).into_iter().map(|id| id.to_uppercase()).collect();
         if ids.is_empty() {
             ids = vec!["*".into()];
@@ -2666,6 +2671,32 @@ mod tests {
         // SCSS and Less have line comments
         assert!(rupiah("a.vue", "<style lang=\"scss\">\n// Rp 10.000,00\n</style>").is_empty());
         assert!(rupiah("a.scss", "// Rp 10.000,00").is_empty());
+    }
+
+    #[test]
+    fn an_alias_import_resolves_without_src_and_in_a_monorepo() {
+        // Ponytail audit 2026-11-29: "@/" was always read as src/, so every component of a Next app without src/
+        // looked unused and verify passed with the copies still in place
+        let next = [to_source("next.config.js", ""), to_source("app/page.tsx", "import B from \"@/components/b\";"), to_source("components/b.tsx", "export default 1;")];
+        assert!(unused_files(&next).is_empty(), "{:?}", unused_files(&next));
+        let mono = [to_source("apps/web/src/main.tsx", "import B from \"@/b\";"), to_source("apps/web/src/b.tsx", ""), to_source("apps/web/src/old.tsx", "")];
+        assert_eq!(unused_files(&mono), HashSet::from(["apps/web/src/old.tsx".to_string()]));
+    }
+
+    #[test]
+    fn ryux_ignore_holds_after_a_dash_or_an_emoji_in_its_comment() {
+        // Ponytail audit 2026-11-29: the note's byte offset was looked up in the blanked text, which keeps UTF-16 length
+        let price = "<p>Rp 10.000,00</p>";
+        let rules = |raw: &str| scan_sources(&[to_source("a.tsx", raw)], ScanOptions { folder: false, skip: HashSet::new(), design: None, components: None, context: Vec::new() }).len();
+        assert!(rules(price) > 0);
+        for note in ["{/* harga dari API — ryux-ignore */}", "{/* 😀 ryux-ignore */}", "{/* café ryux-ignore RX-CD-02 */}"] {
+            assert_eq!(rules(&format!("{note}\n{price}")), 0, "{note}");
+        }
+        let img = "const a = <img src=\"a.png\" />;";
+        assert!(rules(img) > 0);
+        for note in ["// lama — ryux-ignore", "// 😀 ryux-ignore", "/* lama — ryux-ignore */"] {
+            assert_eq!(rules(&format!("{note}\n{img}")), 0, "{note}");
+        }
     }
 
     #[test]
