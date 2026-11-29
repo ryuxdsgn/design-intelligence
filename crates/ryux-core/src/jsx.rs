@@ -415,14 +415,15 @@ pub fn signatures(path: &str, raw: &str) -> Vec<Signature> {
     thread_local! {
         static DEFAULT: regex::Regex = regex::Regex::new(r#"\bdefault\s*:\s*["'`]([^"'`]*)["'`]"#).unwrap();
         static MARK: regex::Regex = regex::Regex::new(&format!(r"^(?:bg|border)-{COLOUR_VALUE}$")).unwrap();
+        // compiled once: the hook reads every file of the app as a peer, so a compile per file and kind adds up
+        static DEFINES: Vec<regex::Regex> = KINDS.iter().map(|(component, _)| regex::Regex::new(&format!(r"\bexport\s+(?:default\s+)?(?:const|function)\s+{component}\b|\bconst\s+{component}\s*=\s*(?:React\.)?forwardRef")).unwrap()).collect();
     }
     let file = path.rsplit('/').next().unwrap_or(path).to_lowercase();
     let ext = if file.ends_with(".tsx") { "tsx" } else { "jsx" };
     let mut own: Option<Vec<Control>> = None;
     let mut out = Vec::new();
-    for (component, tag) in KINDS {
-        let defines = regex::Regex::new(&format!(r"\bexport\s+(?:default\s+)?(?:const|function)\s+{component}\b|\bconst\s+{component}\s*=\s*(?:React\.)?forwardRef")).unwrap();
-        if !(file.starts_with(&format!("{}.", tag)) || defines.is_match(raw)) {
+    for (i, (component, tag)) in KINDS.into_iter().enumerate() {
+        if !(file.starts_with(&format!("{}.", tag)) || DEFINES.with(|d| d[i].is_match(raw))) {
             continue;
         }
         let bg_only = tag == "button";
