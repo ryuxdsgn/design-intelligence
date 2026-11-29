@@ -2465,6 +2465,22 @@ mod tests {
         ] {
             assert!(says("a.tsx", ok).is_empty(), "{ok}");
         }
+        // "to" in a form's label or class is not a recipient (Ponytail audit 2026-11-29); a field named "to" still is
+        assert_eq!(says("a.tsx", "<form aria-label=\"Sign up to our newsletter\"><label>Email <input name=\"email\" autoComplete=\"off\" /></label></form>").len(), 1);
+        assert_eq!(says("a.html", "<form class=\"add-to-cart\"><label>E <input name=\"email\" autocomplete=\"off\"></label></form>").len(), 1);
+        assert!(says("a.tsx", "<input name=\"to\" type=\"email\" autoComplete=\"off\" />").is_empty());
+    }
+
+    #[test]
+    fn aria_hidden_is_read_in_any_case() {
+        // the browser reads aria-hidden="TRUE" as true (Ponytail audit 2026-11-29)
+        let rules = |raw: &str| -> Vec<String> {
+            let opts = ScanOptions { folder: false, skip: HashSet::new(), design: None, components: None, context: Vec::new() };
+            scan_sources(&[to_source("a.tsx", raw)], opts).into_iter().map(|f| format!("{} {}", f["rule"], f["message"])).collect()
+        };
+        let lower = rules("<button><span aria-hidden=\"true\" id=\"x\"></span><svg></svg></button>");
+        assert!(!lower.is_empty());
+        assert_eq!(rules("<button><span aria-hidden=\"TRUE\" id=\"x\"></span><svg></svg></button>"), lower);
     }
 
     #[test]
@@ -2613,6 +2629,10 @@ mod tests {
         assert!(ix("import { Spinner } from \"@chakra-ui/react\";\nconst A = () => <Spinner />;", &kit).is_empty());
         let gone = [("src/components/index.ts", "export { Skeleton } from \"./Missing\";")];
         assert!(ix(&home("Skeleton", "../components"), &gone).is_empty());
+        // a local export under another name, or as the default (Ponytail audit 2026-11-29)
+        let alias = [("src/components/Skel.tsx", "const Skel = () => <span className=\"skeleton\" aria-hidden=\"true\" />;\nexport { Skel as Loader, Skel as default };\n")];
+        assert_eq!(ix("import { Loader } from \"../components/Skel\";\nexport const A = () => <Loader />;", &alias), vec!["2:24"]);
+        assert_eq!(ix("import Loader from \"../components/Skel\";\nexport const A = () => <Loader />;", &alias), vec!["2:24"]);
     }
 
     #[test]

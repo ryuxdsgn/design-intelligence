@@ -537,8 +537,21 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
     let money = Regex::new(r"(?i)Rp\s?(\d{1,3}(?:\.\d{3})+|\d{4,})").unwrap();
     let fee = Regex::new(r"(?i)biaya|ongkos|ongkir|transport|admin|\bfee|layanan|kunjungan|pajak|ppn|asuransi|service|delivery|\btax|surcharge|penanganan|platform").unwrap();
     let total = Regex::new(r"(?i)total|jumlah|subtotal|tagihan|grand").unwrap();
+    // reading order: rows from the top (a screen less than half a screen below the row's first is on that row), then
+    // left to right, so in a flow laid out as a grid the last screen is the last of the bottom row
+    let mut by_y: Vec<usize> = (0..info.len()).collect();
+    by_y.sort_by(|&a, &b| t.bx(screens[a]).y.total_cmp(&t.bx(screens[b]).y));
+    let mut row = vec![0usize; info.len()];
+    let (mut rows, mut top, mut half) = (0usize, f64::NEG_INFINITY, 0.0);
+    for &k in &by_y {
+        let b = t.bx(screens[k]);
+        if b.y - top >= half {
+            (rows, top, half) = (rows + 1, b.y, b.h / 2.0);
+        }
+        row[k] = rows;
+    }
     let mut order: Vec<usize> = (0..info.len()).collect();
-    order.sort_by(|&a, &b| { let (p, q) = (t.bx(screens[a]), t.bx(screens[b])); p.x.total_cmp(&q.x).then(p.y.total_cmp(&q.y)) });
+    order.sort_by(|&a, &b| row[a].cmp(&row[b]).then(t.bx(screens[a]).x.total_cmp(&t.bx(screens[b]).x)));
     let amounts = |s: &Screen| -> Vec<(usize, i64, String)> {
         s.layers.iter().filter(|(n, _)| t.ty(*n) == "TEXT").flat_map(|(n, _)| {
             let text = t.chars(*n);

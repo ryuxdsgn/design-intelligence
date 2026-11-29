@@ -221,9 +221,15 @@ fn lone(radios: &[(usize, String, bool)], repeated: &std::collections::HashSet<S
     radios.iter().filter(|r| !repeated.contains(&r.1) && radios.iter().filter(|x| x.1 == r.1).count() == 1).map(|r| r.0).min()
 }
 
-/// A field, form, or form handler named for someone else: an invite, a recipient, a member, a contact.
+/// A field named for someone else: an invite, a recipient, a member, a contact, or a "to" or "cc" field.
 fn someone_else(v: &str) -> bool {
-    words(v).iter().any(|w| matches!(w.as_str(), "invite" | "invitee" | "invitation" | "recipient" | "member" | "guest" | "contact" | "to" | "cc" | "friend" | "referral" | "referee"))
+    words(v).iter().any(|w| matches!(w.as_str(), "to" | "cc")) || form_for_someone_else(v)
+}
+
+/// A form or form handler named for someone else. Its attributes hold labels and classes too, so "to" is left out:
+/// "Sign up to our newsletter" and "add-to-cart" are the person's own forms.
+fn form_for_someone_else(v: &str) -> bool {
+    words(v).iter().any(|w| matches!(w.as_str(), "invite" | "invitee" | "invitation" | "recipient" | "member" | "guest" | "contact" | "friend" | "referral" | "referee"))
 }
 
 /// A link target that goes nowhere: "#", "", or javascript:.
@@ -232,9 +238,9 @@ fn nowhere(href: &str) -> bool {
     h.is_empty() || h == "#" || h.to_ascii_lowercase().starts_with("javascript:")
 }
 
-/// `aria-hidden="true"` as the patterns read it: the value starts with "true".
+/// `aria-hidden="true"` as the patterns read it: the value starts with "true", in any case, as the browser reads it.
 fn hidden(v: &str) -> bool {
-    v.starts_with("true")
+    v.trim_start().get(..4).is_some_and(|t| t.eq_ignore_ascii_case("true"))
 }
 
 /// A tabindex value the browser reads as a positive integer, written back as that integer.
@@ -691,7 +697,7 @@ mod jsx {
                 self.labels -= 1;
             } else if name == "form" {
                 let dialog_method = matches!(a.get("method"), Some(Value::Str(m)) if m.eq_ignore_ascii_case("dialog"));
-                let other = open.attributes.iter().any(|i| matches!(i, JSXAttributeItem::Attribute(at) if someone_else(text(src, at.span))));
+                let other = open.attributes.iter().any(|i| matches!(i, JSXAttributeItem::Attribute(at) if form_for_someone_else(text(src, at.span))));
                 self.forms.push(Form { dialog_method, other, ..Default::default() });
                 walk::walk_jsx_element(self, el);
                 let f = self.forms.pop().unwrap();
@@ -1033,6 +1039,8 @@ mod jsx {
         }
         let mut found: Vec<(String, Span)> = Vec::new();
         let mut default_of: Option<String> = None;
+        // `export { Spinner as Loader }`: matched to the local definitions once the whole file is read
+        let mut local: Vec<(String, String)> = Vec::new();
         for st in &ret.program.body {
             match st {
                 Statement::FunctionDeclaration(f) => func(f, &mut found),
@@ -1047,8 +1055,14 @@ mod jsx {
                     let names = e.specifiers.iter().map(|s| (s.local.name().as_str().to_string(), s.exported.name().as_str().to_string())).collect();
                     m.reexports.push((e.source.value.as_str().unwrap_or_default().to_string(), Some(names)));
                 }
+                Statement::ExportNamedDeclaration(e) => local.extend(e.specifiers.iter().map(|s| (s.local.name().as_str().to_string(), s.exported.name().as_str().to_string()))),
                 Statement::ExportAllDeclaration(e) if e.exported.is_none() => m.reexports.push((e.source.value.as_str().unwrap_or_default().to_string(), None)),
                 _ => {}
+            }
+        }
+        for (name, as_name) in local {
+            if let Some((_, sp)) = found.iter().find(|f| f.0 == name).cloned() {
+                found.push((as_name, sp));
             }
         }
         if let Some(n) = default_of {
@@ -1519,7 +1533,7 @@ mod html {
                 out.anchor = Some(at(t));
             }
             let others = ["name", "id", "placeholder"].iter().any(|n| el.attr(n).is_some_and(someone_else))
-                || node.ancestors().any(|p| p.value().as_element().is_some_and(|e| e.name() == "form" && e.attrs().any(|a| someone_else(a.1))));
+                || node.ancestors().any(|p| p.value().as_element().is_some_and(|e| e.name() == "form" && e.attrs().any(|a| form_for_someone_else(a.1))));
             if out.autofill_off.is_none() && field && !others && el.attr("autocomplete").is_some_and(|v| v.trim().eq_ignore_ascii_case("off")) && ["name", "id", "type"].iter().any(|n| el.attr(n).is_some_and(personal_name)) {
                 out.autofill_off = Some(at(t));
             }
