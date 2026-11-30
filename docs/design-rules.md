@@ -1831,7 +1831,8 @@ Gate area RESPONSIVE. Covers prioritize, simplify, reorganize; tables, overlays,
   - Take the smallest width from the brief, then DESIGN.md or the code, then the platform default: web 320 CSS px, iOS 375 pt, Android 360 dp. Write the width you used in Assumptions; ask only when the platform itself is unclear (a product that may be desktop-only).
   - On a native app, also check the largest system text size (Dynamic Type, Android font scale): it breaks layouts more often than width does.
   - The check is a test, not a deliverable: fix what broke in the main frames and report it in the Delivery Gate. Add frames for another width only when asked, or when the structure changes there (a table becomes cards).
-- Do not: Design for one width only, test a native iOS app at 320, or hand off a set of frames that only prove the layout did not break.
+  - A brief that fixes the frame size ("390x844") has set the viewport for this job: check that width and the largest text size, and name the smallest width in the final message as not checked, in one line.
+- Do not: Design for one width only when the brief leaves the widths open, test a native iOS app at 320, or hand off a set of frames that only prove the layout did not break.
 - Why: Users meet the layout at many widths and text sizes; a test at a width the platform does not have finds nothing, and proof frames bury the design. (WCAG 2.2 SC 1.4.10 (reflow at 320 CSS px); Apple Human Interface Guidelines (Dynamic Type); Android font-scale guidance; owner review of the Ujicoba run (2026-10-21): four 320 frames on a native iOS design)
 - Not when: a desktop-only internal tool with a documented minimum width
 - Trade-off: more widths to design and test
