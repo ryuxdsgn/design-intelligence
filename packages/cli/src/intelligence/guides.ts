@@ -253,7 +253,9 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    **A limit the brief sets wins over this guide's deliverables.** When the brief says no notes, no documentation, or
    no extra screens, make none, annotations included: the open rules, the sample data, and the states left out go in
    the final message instead. A state the brief asks for by name (an empty state, a missed turn) is drawn on its
-   screen, never left to a note: in a five-screen queue flow (2026-11-30) the brief said "no notes", the run added 24
+   screen, never left to a note. Draw it as the screen looks in that state: no line inside the interface says when the
+   state appears ("When the filter finds nothing:"). That line is a note; it goes in the frame's name or the final
+   message. In a five-screen queue flow (2026-11-30) the brief said "no notes", the run added 24
    annotations and kept loading, error, and confirm states in them, and the people judging saw only the screens.
    **Fill each screen with the product's working detail.** Before the first screen, write for each one the
    questions this person still has while looking at it, and answer every one on that screen with a specific,
