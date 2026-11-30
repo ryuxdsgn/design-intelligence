@@ -985,7 +985,13 @@ pub fn audit(input: &Value) -> Value {
         }
 
         // Text cut by a bar, or clipped (RX-QA-03).
-        let bars: Vec<&Entry> = nodes.iter().filter(|e| e.n != frame && t.ty(e.n) != "TEXT" && r.bar.is_match(&nm(e.n)) && opaque(e)).collect();
+        // A bar by its name, or by where it sits: a full-width layer of the screen docked to its top or bottom edge, a
+        // quarter of the screen tall at most ("Navigasi Bawah", "Bottom nav", "Bilah Aksi"; 2026-11-30).
+        let docked = |e: &Entry| {
+            let b = t.bx(e.n);
+            e.anc.len() == 1 && b.w >= fbox.w * 0.9 && b.h <= fbox.h * 0.25 && ((b.y - fbox.y).abs() <= 1.0 || (b.y + b.h - fbox.y - fbox.h).abs() <= 1.0)
+        };
+        let bars: Vec<&Entry> = nodes.iter().filter(|e| e.n != frame && t.ty(e.n) != "TEXT" && (r.bar.is_match(&nm(e.n)) || docked(e)) && opaque(e)).collect();
         // A screen-wide scrim painted above a text puts it behind a modal: covered on purpose, not cut (Klipin R4 and R5, 2026-11-24).
         let backdrop: Vec<usize> = nodes.iter().filter(|e| {
             let b = t.bx(e.n);

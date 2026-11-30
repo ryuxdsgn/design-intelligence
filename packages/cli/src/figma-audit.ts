@@ -149,9 +149,11 @@ export async function figmaAudit(figma, pageName) {
     }
 
     // Text cut by an opaque bar painted above it, and text partly outside a clipping container.
-    const bars = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && BAR.test(nm(e.n)) && opaque(e));
-    // A screen-wide scrim painted above a text puts it behind a modal: covered on purpose, not cut.
+    // A bar by its name, or by where it sits: a full-width layer of the screen docked to its top or bottom edge, a quarter of the screen tall at most.
     const fbx = box(frame);
+    const docked = (e) => { const b = box(e.n); return e.ancestors.length === 1 && b.width >= fbx.width * 0.9 && b.height <= fbx.height * 0.25 && (Math.abs(b.y - fbx.y) <= 1 || Math.abs(b.y + b.height - fbx.y - fbx.height) <= 1); };
+    const bars = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && (BAR.test(nm(e.n)) || docked(e)) && opaque(e));
+    // A screen-wide scrim painted above a text puts it behind a modal: covered on purpose, not cut.
     const backdrop = nodes.filter((e) => e.n !== frame && /\b(scrim|backdrop|dim)\b/i.test(nm(e.n)) && box(e.n).width >= fbx.width * 0.9 && box(e.n).height >= fbx.height * 0.9).map((e) => order.get(e.n));
     for (const e of nodes) {
       const t = e.n;

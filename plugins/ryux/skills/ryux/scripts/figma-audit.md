@@ -162,8 +162,9 @@ c.contrastFails++;
 add("RX-A11Y-01", "fail", frame, t, `"${short(t.characters)}" ${Number(r.toFixed(2)) >= need ? (Math.floor(r * 100) / 100).toFixed(2) : r.toFixed(2)}:1, needs ${need}:1`);
 }
 }
-const bars = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && BAR.test(nm(e.n)) && opaque(e));
 const fbx = box(frame);
+const docked = (e) => { const b = box(e.n); return e.ancestors.length === 1 && b.width >= fbx.width * 0.9 && b.height <= fbx.height * 0.25 && (Math.abs(b.y - fbx.y) <= 1 || Math.abs(b.y + b.height - fbx.y - fbx.height) <= 1); };
+const bars = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && (BAR.test(nm(e.n)) || docked(e)) && opaque(e));
 const backdrop = nodes.filter((e) => e.n !== frame && /\b(scrim|backdrop|dim)\b/i.test(nm(e.n)) && box(e.n).width >= fbx.width * 0.9 && box(e.n).height >= fbx.height * 0.9).map((e) => order.get(e.n));
 for (const e of nodes) {
 const t = e.n;
