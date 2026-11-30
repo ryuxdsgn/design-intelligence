@@ -97,6 +97,24 @@ test("text cut by a bar fails; text fully under it (scroll content) and text abo
   assert.deepEqual(rules(fine), []);
 });
 
+test("a bar is known by where it sits, whatever it is called", async () => {
+  // Three of four runs of one Indonesian flow named the tab bar "Navigasi Bawah" or "Bottom nav"; text cut by it passed (2026-11-30).
+  const total = () => text("Total", "Total Rp1.250.000", [16, 750, 200, 24]);
+  const docked = (name, box = [0, 764, 390, 80]) => node("FRAME", name, box, { fills: [white] });
+  assert.deepEqual(rules(await audit([screen("06", [total(), docked("Navigasi Bawah")])])), ["fail RX-QA-03"]);
+  assert.deepEqual(rules(await audit([screen("06", [total(), docked("Bottom nav")])])), ["fail RX-QA-03"]);
+  assert.deepEqual(rules(await audit([screen("06", [text("Judul", "Riwayat kunjungan", [16, 50, 200, 24]), docked("Kepala", [0, 0, 390, 64])])])), ["fail RX-QA-03"]);
+  // not docked, not full width, or a band too tall to be a bar: not a bar
+  assert.deepEqual(rules(await audit([screen("06", [total(), docked("Kartu", [0, 600, 390, 164])])])), []);
+  assert.deepEqual(rules(await audit([screen("06", [total(), docked("Kartu", [40, 764, 300, 80])])])), []);
+  assert.deepEqual(rules(await audit([screen("06", [text("Judul", "Riwayat", [16, 400, 200, 24]), docked("Bidang antrean", [0, 0, 390, 410])])])), []);
+  // the script sent to Figma agrees
+  const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
+  const inFigma = async (kids) => (await new AsyncFunction("figma", figmaAuditScript().replace('const PAGE = "";', 'const PAGE = "Flow";'))(canvas([screen("06", kids)]))).findings.map((f) => `${f.level} ${f.rule}`);
+  assert.deepEqual(await inFigma([total(), docked("Navigasi Bawah")]), ["fail RX-QA-03"]);
+  assert.deepEqual(await inFigma([total(), docked("Kartu", [0, 600, 390, 164])]), []);
+});
+
 test("an overlay with no shadow or border warns; a lifted one passes", async () => {
   const dialog = (props) => node("FRAME", "Processing dialog", [55, 340, 280, 150], { fills: [white], ...props }, [text("T", "Done", [70, 360, 200, 20])]);
   assert.deepEqual(rules(await audit([screen("08", [dialog({})])])), ["warn RX-UI-15"]);
