@@ -663,9 +663,15 @@ export function figmaAuditScript(): string {
 // It measures the page's screens and returns counts, findings, and a gate line to copy into the Delivery Gate.
 // Fix every "fail" (and each "warn" you agree with), then run it again; the last run's line goes in the gate.
 const PAGE = ""; // the page to audit, by name ("" = the first page)
-const figmaAudit = ${figmaAudit.toString()};
+const figmaAudit = ${packed(figmaAudit.toString())};
 return await figmaAudit(figma, PAGE);
 `;
+}
+
+/** The function without its indentation and comment lines: use_figma takes at most 50,000 characters of code, and an
+ *  agent that has to shorten the script itself may change it. The readable source is packages/cli/src/figma-audit.ts. */
+function packed(code: string): string {
+  return code.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("//")).join("\n");
 }
 
 /** scripts/figma-audit.md: the script in one fenced block, longer than any backtick run inside it. */
