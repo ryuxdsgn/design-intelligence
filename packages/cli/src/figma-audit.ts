@@ -156,7 +156,7 @@ export async function figmaAudit(figma, pageName) {
     // A screen-wide scrim painted above a text puts it behind a modal: covered on purpose, not cut.
     const backdrop = nodes.filter((e) => e.n !== frame && /\b(scrim|backdrop|dim)\b/i.test(nm(e.n)) && box(e.n).width >= fbx.width * 0.9 && box(e.n).height >= fbx.height * 0.9).map((e) => order.get(e.n));
     // Opaque layers that can sit on top of content: anything but text, a screen-wide sheet, and a bar (content scrolls under one).
-    const covers = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && opaque(e) && !BAR.test(nm(e.n)) && !(box(e.n).width >= fbx.width * 0.9 && box(e.n).height >= fbx.height * 0.9));
+    const covers = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && opaque(e) && !BAR.test(nm(e.n)) && !docked(e) && !(box(e.n).width >= fbx.width * 0.9 && box(e.n).height >= fbx.height * 0.9));
     for (const e of nodes) {
       const t = e.n;
       if (t.type !== "TEXT" || !t.characters.trim() || backdrop.some((s) => s > order.get(t))) continue;

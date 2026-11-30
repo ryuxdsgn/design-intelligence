@@ -1000,7 +1000,7 @@ pub fn audit(input: &Value) -> Value {
         // Opaque layers that can sit on top of content: anything but text, a screen-wide sheet, and a bar (content scrolls under one).
         let covers: Vec<&Entry> = nodes.iter().filter(|e| {
             let b = t.bx(e.n);
-            e.n != frame && t.ty(e.n) != "TEXT" && opaque(e) && !r.bar.is_match(&nm(e.n)) && !(b.w >= fbox.w * 0.9 && b.h >= fbox.h * 0.9)
+            e.n != frame && t.ty(e.n) != "TEXT" && opaque(e) && !r.bar.is_match(&nm(e.n)) && !docked(e) && !(b.w >= fbox.w * 0.9 && b.h >= fbox.h * 0.9)
         }).collect();
         let area_of = |b: Rect| { let x = b.w * b.h; if x == 0.0 || x.is_nan() { 1.0 } else { x } };
         for e in &nodes {

@@ -142,6 +142,12 @@ test("a label hidden under a floating layer while its value still shows warns; a
   // a list row scrolling under a docked bar is scroll content, as in the cut check (corpus: Rak, Rawat, 2026-11-30)
   const row = node("FRAME", "Baris", [16, 730, 358, 60], { layoutMode: "VERTICAL" }, [text("Nama", "Night Market", [16, 730, 200, 24]), text("Jarak", "Taman Pintar · 7 km", [16, 764, 200, 20])]);
   assert.deepEqual(rules(await audit([screen("01", [row, node("FRAME", "Tab bar", [0, 760, 390, 84], { fills: [white] })])])), []);
+  // the same row under a bar known only by where it sits (2026-12-01): scroll content too, in Rust and in the Figma script
+  const navBawah = node("FRAME", "Navigasi Bawah", [0, 760, 390, 84], { fills: [white] });
+  assert.deepEqual(rules(await audit([screen("01", [row, navBawah])])).filter((x) => x.startsWith("warn")), []);
+  const AsyncFn = Object.getPrototypeOf(async () => {}).constructor;
+  const inFigmaWarns = (await new AsyncFn("figma", figmaAuditScript().replace('const PAGE = "";', 'const PAGE = "Flow";'))(canvas([screen("01", [row, navBawah])]))).findings.filter((f) => f.level === "warn" && f.rule === "RX-QA-03");
+  assert.deepEqual(inFigmaWarns, []);
   // behind a screen-wide scrim it is a modal's background
   const scrim = node("RECTANGLE", "Scrim", [0, 0, 390, 844], { fills: [ink], opacity: 0.4 });
   assert.deepEqual(rules(await audit([screen("04", [pair(136), scrim, note])])), []);
