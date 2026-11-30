@@ -1023,7 +1023,9 @@ pub fn audit(input: &Value) -> Value {
             }
             // A text hidden under a layer painted above it while the text beside it, in the same group, still shows:
             // half a label and value pair (Antre Sehat 04, 2026-11-30: a notification over "Sedang dipanggil").
-            if let Some(&group) = e.anc.last().filter(|&&g| g != frame) {
+            // The group is the nearest frame holding another shown text, so a label in its own wrapper counts.
+            let other = |x: usize| x != n && t.ty(x) == "TEXT" && !trim(&t.chars(x)).is_empty();
+            if let Some(&group) = e.anc.iter().rev().find(|&&g| g != frame && !t.find_shown(g, &mut |x| other(x)).is_empty()) {
                 let gb = t.bx(group);
                 let hit = covers.iter().find_map(|c| {
                     let cb = t.bx(c.n);
@@ -1034,8 +1036,7 @@ pub fn audit(input: &Value) -> Value {
                     if g <= 0.02 || g >= 0.98 {
                         return None;
                     }
-                    let seen = t.find_shown(group, &mut |x| x != n && t.ty(x) == "TEXT" && !trim(&t.chars(x)).is_empty() && overlap(t.bx(x), cb) / area_of(t.bx(x)) < 0.5);
-                    seen.first().map(|&x| (c.n, x))
+                    t.find_shown(group, &mut |x| other(x) && overlap(t.bx(x), cb) / area_of(t.bx(x)) < 0.5).first().map(|&x| (c.n, x))
                 });
                 if let Some((c, beside)) = hit {
                     o.inc("cutText", 1);
