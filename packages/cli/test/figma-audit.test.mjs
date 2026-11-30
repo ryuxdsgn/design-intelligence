@@ -185,6 +185,13 @@ test("tokens and annotations are counted for the gate", async () => {
   assert.match(r.gate, /annotations Sample data 1/);
 });
 
+test("the script file sends its reader to the audit command first, before the code block", () => {
+  const md = renderBundle()["scripts/figma-audit.md"];
+  const head = md.slice(0, md.indexOf("js\n")).replace(/\s+/g, " ");
+  assert.match(head, /First run `npx --no-install @ryuxdsgn\/design-intelligence audit "<the file's link>" --page <page>`/);
+  assert.match(head, /Use the code block below only when that command answers that FIGMA_TOKEN is not set, or cannot run here/);
+});
+
 test("the shipped script runs as use_figma runs it, and says which page is missing", async () => {
   // Shipped as Markdown (the plugin directory refuses script files): one fenced block, the script unchanged.
   const md = renderBundle()["scripts/figma-audit.md"];
