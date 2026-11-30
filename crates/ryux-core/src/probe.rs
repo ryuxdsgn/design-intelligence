@@ -1477,9 +1477,7 @@ impl<'a> Page<'a> {
             }
             let heading: String = self.texts.iter().filter(|t| self.contains(h, t.e)).map(|t| t.x.trim()).collect::<Vec<_>>().join(" ");
             let words = text.split_whitespace().filter(|w| len16(w) > 2).count();
-            // an audience ("Untuk anak SD", "For teams") is a job even when the heading names it too
-            let audience = text.split_whitespace().next().is_some_and(|w| matches!(w.to_lowercase().as_str(), "untuk" | "bagi" | "for"));
-            if restated.is_none() && !audience && words > 0 && repeated_words(text, &heading).len() >= words {
+            if restated.is_none() && words > 0 && repeated_words(text, &heading).len() >= words {
                 restated = Some((p, text.to_string(), heading.clone()));
             }
             if section {
@@ -2416,9 +2414,12 @@ mod tests {
         let again = page_of(&["Layanan", ""], &["Layanan di klinik kami", "Jadwal"]);
         assert_eq!(again.len(), 1, "{again:?}");
         assert!(again[0].contains("only says its heading"), "{again:?}");
-        // eyebrows with a job stay quiet: steps, a status, an audience; and two of four is not a habit
+        // an audience the heading only says again is restated too (owner sheet, 2026-11-30)
+        let audience = page_of(&["Untuk anak SD", ""], &["Untuk anak yang sulit membaca", "Jadwal"]);
+        assert!(audience.len() == 1 && audience[0].contains("only says its heading"), "{audience:?}");
+        // eyebrows with a job stay quiet: steps, a status, an audience the heading does not name; and two of four is not a habit
         assert!(page_of(&["Langkah 1", "Langkah 2", "Langkah 3", "Baru"], &heads).is_empty());
-        assert!(page_of(&["Untuk anak SD", ""], &["Untuk anak yang sulit membaca", "Jadwal"]).is_empty());
+        assert!(page_of(&["Untuk dapur kos", ""], &["Belanja dapur mingguan", "Jadwal"]).is_empty());
         assert!(page_of(&["Asal bahan", "Cara pesan", "", ""], &heads).is_empty());
     }
 
