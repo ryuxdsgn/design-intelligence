@@ -199,7 +199,8 @@ return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixe
      design principle; the UX principle stays on the line. With neither,
      say so and call it a judgment call (evidence None). It goes in the final message,
      before the gate.
-   - Annotations on the canvas: when the design is made in a design tool (Figma, pen.dev, Penpot,
+   - Annotations on the canvas (none when the brief says no notes or documentation: design.md, "A limit the brief
+     sets"; the same content goes in the final message): when the design is made in a design tool (Figma, pen.dev, Penpot,
      Framer, or another), annotate three to five of those decisions beside the frames, in plain
      language, one or two sentences each: what was decided, why, and the UX principle behind it by
      name ("The main button sits low, in thumb reach: Fitts's law, a large target close to the thumb

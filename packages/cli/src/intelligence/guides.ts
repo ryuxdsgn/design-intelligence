@@ -250,6 +250,11 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    in one three-screen FigCraft run (2026-11-23), a library built before the first screen, prototype links, 19
    annotations, 13 screenshots, and four audits made the run three times the cost of a run without RYUX, and none of it
    showed in the screens people judged.
+   **A limit the brief sets wins over this guide's deliverables.** When the brief says no notes, no documentation, or
+   no extra screens, make none, annotations included: the open rules, the sample data, and the states left out go in
+   the final message instead. A state the brief asks for by name (an empty state, a missed turn) is drawn on its
+   screen, never left to a note: in a five-screen queue flow (2026-11-30) the brief said "no notes", the run added 24
+   annotations and kept loading, error, and confirm states in them, and the people judging saw only the screens.
    **A typeface the canvas draws as itself.** Use a family the tool renders: in FigCraft, \`file.fontReport\` lists what
    it has; on the first render compare one heading with the same text in the system font, and when the family comes out
    in another shape or with spacing its letter-spacing does not set, change the family, not the spacing.
@@ -312,7 +317,10 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
      calm task UI, deliberate restraint is a valid answer.
    - Across screens: a band, hero, or motif that opens one screen of a flow opens every screen, or none; the main
      action has one colour on every screen (RX-DS-02); a label that leads somewhere ("Kembali ke beranda") names a tab
-     or screen the flow has (RX-CD-12); every name, hour, price, and total that appears on two screens agrees, and a
+     or screen the flow has (RX-CD-12); every name, date, hour, price, count, and total that appears on two screens agrees: the flow is one
+     person's one visit, so what a form screen has picked (the day, the option, the boxes ticked) is what the next screens show, and an empty
+     state does not say "none yet" about the item the other screens show (a form with Tuesday picked and one of two documents ticked, then a
+     status screen saying Monday and "2 dari 2 siap", then "Belum ada antrean" beside an active number; 2026-11-30); a
      time a list card promises is one the detail screen offers, and a card that says "hari ini" opens the detail screen on today (RX-AS-03); a fee the last screen lists (a visit,
      delivery, or service fee) shows before the action that commits to it (RX-UX-15); a count over a list ("8 terapis") matches
      the list under it (RX-AS-03). The canvas audit counts these as breaks
@@ -551,7 +559,8 @@ return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixe
      design principle; the UX principle stays on the line. With neither,
      say so and call it a judgment call (evidence None). It goes in the final message,
      before the gate.
-   - Annotations on the canvas: when the design is made in a design tool (Figma, pen.dev, Penpot,
+   - Annotations on the canvas (none when the brief says no notes or documentation: design.md, "A limit the brief
+     sets"; the same content goes in the final message): when the design is made in a design tool (Figma, pen.dev, Penpot,
      Framer, or another), annotate three to five of those decisions beside the frames, in plain
      language, one or two sentences each: what was decided, why, and the UX principle behind it by
      name ("The main button sits low, in thumb reach: Fitts's law, a large target close to the thumb
@@ -973,7 +982,7 @@ export const CORE_DECISION_RECORD = `For consequential choices (RX-PR-09) and de
 **Trade-off**, **Choice**, and **Test** (the riskiest assumption behind the choice, the cheapest way to test it, the signal that it works, and the result that would change the choice). Evidence is Strong (2+ comparable screen_ids), Thin (one, or another context),
 or None (no screen_id: a judgment call). With None on a consequential choice, show options or ask (RX-PR-10).`;
 
-export const GATE_RULES = `- Each area is PASS, FAIL, NOT VERIFIED (it applies, but the evidence was not available: name what is missing), or N/A (it does not apply: say why). Before filling the gate, read each module the task's row requires that this run has not read: an unread module is work left, not missing evidence. NOT VERIFIED is for evidence the run could not get (a render, a tool, a permission); a required module still unread FAILS the areas it serves (imagery and illustration serve UI) and is named in PRODUCT's required-not-read list. Scale the gate to the task: a copy fix or a one-component change marks the areas it cannot affect N/A, one line each; a brief that names its scope (a happy flow, one width) marks the states or widths it leaves out N/A in the brief's words and lists them as not designed, and FAIL stays for what the brief asked for. Fill the gate from rules read in the current context: after a context summary, re-read knowledge/unslop.md and the modules an area cites before marking it.
+export const GATE_RULES = `- Each area is PASS, FAIL, NOT VERIFIED (it applies, but the evidence was not available: name what is missing), or N/A (it does not apply: say why). Before filling the gate, read each module the task's row requires that this run has not read: an unread module is work left, not missing evidence. NOT VERIFIED is for evidence the run could not get (a render, a tool, a permission); a required module still unread FAILS the areas it serves (imagery and illustration serve UI) and is named in PRODUCT's required-not-read list. Scale the gate to the task: a copy fix or a one-component change marks the areas it cannot affect N/A, one line each; a brief that names its scope (a happy flow, one width, a fixed frame size such as 390x844) marks the states or widths it leaves out N/A in the brief's words and lists them as not designed, and FAIL stays for what the brief asked for: RESPONSIVE is then judged at the brief's width alone, and a width the brief left out never makes RESPONSIVE or FINAL NOT VERIFIED. Fill the gate from rules read in the current context: after a context summary, re-read knowledge/unslop.md and the modules an area cites before marking it.
 - An area FAILS when a [Required] rule in its skills fails without a written exception.
 - A Hard Gate failure cannot be excepted: fix it before declaring the work complete.
 - RYUX commands run from this skill's folder when it holds bin/dist/cli/index.js (the installer puts the same version there): \`node <this skill's folder>/bin/dist/cli/index.js scan|audit|pick ...\` in place of \`npx --no-install @ryuxdsgn/design-intelligence ...\`, nothing downloaded; only without it is there "no copy". VISUAL QA without a render is NOT VERIFIED; a PASS names the render tool, the widths, and the states inspected. For a build that runs, a PASS also carries the result of \`ryux scan <url>\` at 320, 390, and 1280 px with its fails fixed and each warn fixed or answered with a reason: run it with --sheet and inspect that one image, not a screenshot per width, and fix every finding in one pass before the one scan that confirms; when it cannot run (no Playwright, no copy in the project, a command that is not permitted), it is not run another way: say why, and VISUAL QA is NOT VERIFIED. On a Figma or FigCraft canvas a PASS also carries the audit's gate line (scripts/figma-audit.md, or ryux audit for FigCraft) with its fails fixed and each warn fixed or answered with a reason; without it VISUAL QA is NOT VERIFIED. In FigCraft without the audit, before writing that, read each screen with inspect_document and count the texts that reach past a clipping frame above them or past the screen, the texts under 12 px, and the texts under 4.5:1 against the fill behind them (3:1 from 24 px or 18.66 px bold); fix them, and write the counts found and fixed in VISUAL QA (a screenshot review is not this check).

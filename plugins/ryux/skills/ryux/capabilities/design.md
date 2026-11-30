@@ -192,6 +192,11 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    in one three-screen FigCraft run (2026-11-23), a library built before the first screen, prototype links, 19
    annotations, 13 screenshots, and four audits made the run three times the cost of a run without RYUX, and none of it
    showed in the screens people judged.
+   **A limit the brief sets wins over this guide's deliverables.** When the brief says no notes, no documentation, or
+   no extra screens, make none, annotations included: the open rules, the sample data, and the states left out go in
+   the final message instead. A state the brief asks for by name (an empty state, a missed turn) is drawn on its
+   screen, never left to a note: in a five-screen queue flow (2026-11-30) the brief said "no notes", the run added 24
+   annotations and kept loading, error, and confirm states in them, and the people judging saw only the screens.
    **A typeface the canvas draws as itself.** Use a family the tool renders: in FigCraft, `file.fontReport` lists what
    it has; on the first render compare one heading with the same text in the system font, and when the family comes out
    in another shape or with spacing its letter-spacing does not set, change the family, not the spacing.
@@ -254,7 +259,10 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
      calm task UI, deliberate restraint is a valid answer.
    - Across screens: a band, hero, or motif that opens one screen of a flow opens every screen, or none; the main
      action has one colour on every screen (RX-DS-02); a label that leads somewhere ("Kembali ke beranda") names a tab
-     or screen the flow has (RX-CD-12); every name, hour, price, and total that appears on two screens agrees, and a
+     or screen the flow has (RX-CD-12); every name, date, hour, price, count, and total that appears on two screens agrees: the flow is one
+     person's one visit, so what a form screen has picked (the day, the option, the boxes ticked) is what the next screens show, and an empty
+     state does not say "none yet" about the item the other screens show (a form with Tuesday picked and one of two documents ticked, then a
+     status screen saying Monday and "2 dari 2 siap", then "Belum ada antrean" beside an active number; 2026-11-30); a
      time a list card promises is one the detail screen offers, and a card that says "hari ini" opens the detail screen on today (RX-AS-03); a fee the last screen lists (a visit,
      delivery, or service fee) shows before the action that commits to it (RX-UX-15); a count over a list ("8 terapis") matches
      the list under it (RX-AS-03). The canvas audit counts these as breaks
