@@ -219,11 +219,13 @@ return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixe
      the code the payment provider returns for this order"). The note lives in the annotation, not as
      text inside the UI; the screen shows the asset as it will look. In another tool, use its annotation
      or comment feature. List the placeholders in the final message.
-   - In Figma, audit the page before the gate. When the shell has FIGMA_TOKEN (test it with `[ -n "$FIGMA_TOKEN" ]`; never
-     print it), run `npx --no-install @ryuxdsgn/design-intelligence audit "<the file's link>" --page <page>`: it reads the
-     page over Figma's REST API and returns only the findings and the gate line. REST has no annotations, so the gate says
-     "annotations unreadable"; give the count from the annotations you made. Otherwise send the code block in
-     scripts/figma-audit.md from this skill's folder, unchanged, as the code of one use_figma call (set PAGE to the flow's
+   - In Figma, audit the page before the gate with one command, whatever the shell holds:
+     `npx --no-install @ryuxdsgn/design-intelligence audit "<the file's link>" --page <page>`. Do not test for a token first,
+     and do not open scripts/figma-audit.md until the command asks for it. With a token in the shell it reads the page over
+     Figma's REST API and returns only the findings and the gate line. REST has no annotations, so the gate says
+     "annotations unreadable"; give the count from the annotations you made. When it answers that FIGMA_TOKEN is not set,
+     or the command cannot run here, send the code block in scripts/figma-audit.md from this skill's folder, unchanged, as the code of one
+     use_figma call (set PAGE to the flow's
      page). Both read the canvas and count content images and their reuse,
      contrast, text cut by a bar or clipped, targets, overlays with no lift, a busy screen whose button keeps its idle
      label, unstyled text and unbound values, screens not built in auto layout and layers left outside them, empty bands,
