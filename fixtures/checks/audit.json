@@ -3756,6 +3756,2002 @@
      "children": [
       {
        "type": "FRAME",
+       "name": "04",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Sedang dipanggil",
+         "x": 20,
+         "y": 136,
+         "width": 160,
+         "height": 60,
+         "absoluteBoundingBox": {
+          "x": 20,
+          "y": 136,
+          "width": 160,
+          "height": 60
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Label",
+           "x": 20,
+           "y": 136,
+           "width": 140,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 136,
+            "width": 140,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Sedang dipanggil",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Nilai",
+           "x": 20,
+           "y": 162,
+           "width": 100,
+           "height": 32,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 162,
+            "width": 100,
+            "height": 32
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "A-022",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Notifikasi heads-up",
+         "x": 12,
+         "y": 48,
+         "width": 366,
+         "height": 112,
+         "absoluteBoundingBox": {
+          "x": 12,
+          "y": 48,
+          "width": 366,
+          "height": 112
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [
+          {
+           "type": "DROP_SHADOW",
+           "visible": true
+          }
+         ],
+         "layoutPositioning": "ABSOLUTE",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Judul",
+           "x": 80,
+           "y": 80,
+           "width": 280,
+           "height": 26,
+           "absoluteBoundingBox": {
+            "x": 80,
+            "y": 80,
+            "width": 280,
+            "height": 26
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Giliran Anda hampir tiba",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "04"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 1,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 4,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 1,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 3,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-QA-03",
+     "level": "warn",
+     "frame": "04",
+     "node": "Label",
+     "message": "\"Sedang dipanggil\" is hidden under \"Notifikasi heads-up\" while \"A-022\" beside it still shows"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 1, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 4, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 1 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/3, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "04",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Sedang dipanggil",
+         "x": 20,
+         "y": 60,
+         "width": 160,
+         "height": 60,
+         "absoluteBoundingBox": {
+          "x": 20,
+          "y": 60,
+          "width": 160,
+          "height": 60
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Label",
+           "x": 20,
+           "y": 60,
+           "width": 140,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 60,
+            "width": 140,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Sedang dipanggil",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Nilai",
+           "x": 20,
+           "y": 86,
+           "width": 100,
+           "height": 32,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 86,
+            "width": 100,
+            "height": 32
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "A-022",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Notifikasi heads-up",
+         "x": 12,
+         "y": 48,
+         "width": 366,
+         "height": 112,
+         "absoluteBoundingBox": {
+          "x": 12,
+          "y": 48,
+          "width": 366,
+          "height": 112
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [
+          {
+           "type": "DROP_SHADOW",
+           "visible": true
+          }
+         ],
+         "layoutPositioning": "ABSOLUTE",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Judul",
+           "x": 80,
+           "y": 80,
+           "width": 280,
+           "height": 26,
+           "absoluteBoundingBox": {
+            "x": 80,
+            "y": 80,
+            "width": 280,
+            "height": 26
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Giliran Anda hampir tiba",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "04"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 4,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 1,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 3,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 4, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 1 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/3, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "04",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Sedang dipanggil",
+         "x": 20,
+         "y": 200,
+         "width": 160,
+         "height": 60,
+         "absoluteBoundingBox": {
+          "x": 20,
+          "y": 200,
+          "width": 160,
+          "height": 60
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Label",
+           "x": 20,
+           "y": 200,
+           "width": 140,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 200,
+            "width": 140,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Sedang dipanggil",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Nilai",
+           "x": 20,
+           "y": 226,
+           "width": 100,
+           "height": 32,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 226,
+            "width": 100,
+            "height": 32
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "A-022",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Notifikasi heads-up",
+         "x": 12,
+         "y": 48,
+         "width": 366,
+         "height": 112,
+         "absoluteBoundingBox": {
+          "x": 12,
+          "y": 48,
+          "width": 366,
+          "height": 112
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [
+          {
+           "type": "DROP_SHADOW",
+           "visible": true
+          }
+         ],
+         "layoutPositioning": "ABSOLUTE",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Judul",
+           "x": 80,
+           "y": 80,
+           "width": 280,
+           "height": 26,
+           "absoluteBoundingBox": {
+            "x": 80,
+            "y": 80,
+            "width": 280,
+            "height": 26
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Giliran Anda hampir tiba",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "04"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 4,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 1,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 3,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 4, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 1 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/3, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "04",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Baris",
+         "x": 20,
+         "y": 136,
+         "width": 300,
+         "height": 60,
+         "absoluteBoundingBox": {
+          "x": 20,
+          "y": 136,
+          "width": 300,
+          "height": 60
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "FRAME",
+           "name": "Label wrap",
+           "x": 20,
+           "y": 136,
+           "width": 140,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 136,
+            "width": 140,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "HORIZONTAL",
+           "children": [
+            {
+             "type": "TEXT",
+             "name": "Label",
+             "x": 20,
+             "y": 136,
+             "width": 140,
+             "height": 20,
+             "absoluteBoundingBox": {
+              "x": 20,
+              "y": 136,
+              "width": 140,
+              "height": 20
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "characters": "Sedang dipanggil",
+             "fontSize": 15,
+             "fontName": {
+              "family": "Inter",
+              "style": "Regular"
+             },
+             "textStyleId": "S:1"
+            }
+           ]
+          },
+          {
+           "type": "TEXT",
+           "name": "Nilai",
+           "x": 20,
+           "y": 162,
+           "width": 100,
+           "height": 32,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 162,
+            "width": 100,
+            "height": 32
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "A-022",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Notifikasi heads-up",
+         "x": 12,
+         "y": 48,
+         "width": 366,
+         "height": 112,
+         "absoluteBoundingBox": {
+          "x": 12,
+          "y": 48,
+          "width": 366,
+          "height": 112
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [
+          {
+           "type": "DROP_SHADOW",
+           "visible": true
+          }
+         ],
+         "layoutPositioning": "ABSOLUTE",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Judul",
+           "x": 80,
+           "y": 80,
+           "width": 280,
+           "height": 26,
+           "absoluteBoundingBox": {
+            "x": 80,
+            "y": 80,
+            "width": 280,
+            "height": 26
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Giliran Anda hampir tiba",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "04"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 1,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 4,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 1,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 3,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-QA-03",
+     "level": "warn",
+     "frame": "04",
+     "node": "Label",
+     "message": "\"Sedang dipanggil\" is hidden under \"Notifikasi heads-up\" while \"A-022\" beside it still shows"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 1, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 4, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 1 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/3, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "04",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Sedang dipanggil",
+         "x": 20,
+         "y": 136,
+         "width": 160,
+         "height": 60,
+         "absoluteBoundingBox": {
+          "x": 20,
+          "y": 136,
+          "width": 160,
+          "height": 60
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Label",
+           "x": 20,
+           "y": 136,
+           "width": 140,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 136,
+            "width": 140,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Sedang dipanggil",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "FRAME",
+           "name": "Lama",
+           "x": 20,
+           "y": 162,
+           "width": 100,
+           "height": 32,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 162,
+            "width": 100,
+            "height": 32
+           },
+           "visible": false,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "children": [
+            {
+             "type": "TEXT",
+             "name": "Nilai",
+             "x": 20,
+             "y": 162,
+             "width": 100,
+             "height": 32,
+             "absoluteBoundingBox": {
+              "x": 20,
+              "y": 162,
+              "width": 100,
+              "height": 32
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "characters": "A-022",
+             "fontSize": 15,
+             "fontName": {
+              "family": "Inter",
+              "style": "Regular"
+             },
+             "textStyleId": "S:1"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Notifikasi heads-up",
+         "x": 12,
+         "y": 48,
+         "width": 366,
+         "height": 112,
+         "absoluteBoundingBox": {
+          "x": 12,
+          "y": 48,
+          "width": 366,
+          "height": 112
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [
+          {
+           "type": "DROP_SHADOW",
+           "visible": true
+          }
+         ],
+         "layoutPositioning": "ABSOLUTE",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Judul",
+           "x": 80,
+           "y": 80,
+           "width": 280,
+           "height": 26,
+           "absoluteBoundingBox": {
+            "x": 80,
+            "y": 80,
+            "width": 280,
+            "height": 26
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Giliran Anda hampir tiba",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "04"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 3,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 1,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 2,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 3, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 1 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/2, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Baris",
+         "x": 16,
+         "y": 730,
+         "width": 358,
+         "height": 60,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 730,
+          "width": 358,
+          "height": 60
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Nama",
+           "x": 16,
+           "y": 730,
+           "width": 200,
+           "height": 24,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 730,
+            "width": 200,
+            "height": 24
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Night Market",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Jarak",
+           "x": 16,
+           "y": 764,
+           "width": 200,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 764,
+            "width": 200,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Taman Pintar · 7 km",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Tab bar",
+         "x": 0,
+         "y": 760,
+         "width": 390,
+         "height": 84,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 760,
+          "width": 390,
+          "height": 84
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 3,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 2,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 3, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/2, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Baris",
+         "x": 16,
+         "y": 730,
+         "width": 358,
+         "height": 60,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 730,
+          "width": 358,
+          "height": 60
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Nama",
+           "x": 16,
+           "y": 730,
+           "width": 200,
+           "height": 24,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 730,
+            "width": 200,
+            "height": 24
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Night Market",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Jarak",
+           "x": 16,
+           "y": 764,
+           "width": 200,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 764,
+            "width": 200,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Taman Pintar · 7 km",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Navigasi Bawah",
+         "x": 0,
+         "y": 760,
+         "width": 390,
+         "height": 84,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 760,
+          "width": 390,
+          "height": 84
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 3,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 2,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 3, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/2, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "04",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Sedang dipanggil",
+         "x": 20,
+         "y": 136,
+         "width": 160,
+         "height": 60,
+         "absoluteBoundingBox": {
+          "x": 20,
+          "y": 136,
+          "width": 160,
+          "height": 60
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Label",
+           "x": 20,
+           "y": 136,
+           "width": 140,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 136,
+            "width": 140,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Sedang dipanggil",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Nilai",
+           "x": 20,
+           "y": 162,
+           "width": 100,
+           "height": 32,
+           "absoluteBoundingBox": {
+            "x": 20,
+            "y": 162,
+            "width": 100,
+            "height": 32
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "A-022",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "RECTANGLE",
+         "name": "Scrim",
+         "x": 0,
+         "y": 0,
+         "width": 390,
+         "height": 844,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+         },
+         "visible": true,
+         "opacity": 0.4,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        },
+        {
+         "type": "FRAME",
+         "name": "Notifikasi heads-up",
+         "x": 12,
+         "y": 48,
+         "width": 366,
+         "height": 112,
+         "absoluteBoundingBox": {
+          "x": 12,
+          "y": 48,
+          "width": 366,
+          "height": 112
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [
+          {
+           "type": "DROP_SHADOW",
+           "visible": true
+          }
+         ],
+         "layoutPositioning": "ABSOLUTE",
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Judul",
+           "x": 80,
+           "y": 80,
+           "width": 280,
+           "height": 26,
+           "absoluteBoundingBox": {
+            "x": 80,
+            "y": 80,
+            "width": 280,
+            "height": 26
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Giliran Anda hampir tiba",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "04"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 5,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 1,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 3,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 5, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 1 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/3, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
        "name": "08",
        "x": 0,
        "y": 0,

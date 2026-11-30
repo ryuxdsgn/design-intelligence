@@ -115,6 +115,44 @@ test("a bar is known by where it sits, whatever it is called", async () => {
   assert.deepEqual(await inFigma([total(), docked("Kartu", [0, 600, 390, 164])]), []);
 });
 
+test("a label hidden under a floating layer while its value still shows warns; a whole group under it passes", async () => {
+  // Antre Sehat 04 (2026-11-30): a heads-up notification covered "Sedang dipanggil" and left "A-022" showing.
+  const pair = (y) => node("FRAME", "Sedang dipanggil", [20, y, 160, 60], { layoutMode: "VERTICAL" }, [text("Label", "Sedang dipanggil", [20, y, 140, 20]), text("Nilai", "A-022", [20, y + 26, 100, 32])]);
+  const note = node("FRAME", "Notifikasi heads-up", [12, 48, 366, 112], { fills: [white], effects: [shadow], layoutPositioning: "ABSOLUTE" }, [text("Judul", "Giliran Anda hampir tiba", [80, 80, 280, 26])]);
+  const hidden = await audit([screen("04", [pair(136), note])]);
+  assert.deepEqual(rules(hidden), ["warn RX-QA-03"]);
+  assert.match(hidden.findings[0].message, /"Sedang dipanggil" is hidden under "Notifikasi heads-up" while "A-022" beside it still shows/);
+  assert.equal(hidden.counts.cutText, 1);
+  // the whole pair under the layer reads as content behind it; a pair below it is untouched
+  assert.deepEqual(rules(await audit([screen("04", [pair(60), note])])), []);
+  assert.deepEqual(rules(await audit([screen("04", [pair(200), note])])), []);
+  // the label in its own wrapper: the group is the nearest frame the layer leaves partly showing
+  const wrapped = (y) => node("FRAME", "Baris", [20, y, 300, 60], { layoutMode: "VERTICAL" }, [node("FRAME", "Label wrap", [20, y, 140, 20], { layoutMode: "HORIZONTAL" }, [text("Label", "Sedang dipanggil", [20, y, 140, 20])]), text("Nilai", "A-022", [20, y + 26, 100, 32])]);
+  assert.deepEqual(rules(await audit([screen("04", [wrapped(136), note])])), ["warn RX-QA-03"]);
+  // a value in a hidden frame is not showing
+  const ghost = node("FRAME", "Sedang dipanggil", [20, 136, 160, 60], { layoutMode: "VERTICAL" }, [text("Label", "Sedang dipanggil", [20, 136, 140, 20]), node("FRAME", "Lama", [20, 162, 100, 32], { visible: false }, [text("Nilai", "A-022", [20, 162, 100, 32])])]);
+  assert.deepEqual(rules(await audit([screen("04", [ghost, note])])), []);
+  // the script sent to Figma answers the same on each
+  const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor;
+  const inFigma = async (kids) => (await new AsyncFunction("figma", figmaAuditScript().replace('const PAGE = "";', 'const PAGE = "Flow";'))(canvas([screen("04", kids)]))).findings.map((f) => `${f.level} ${f.rule}`);
+  assert.deepEqual(await inFigma([pair(136), note]), ["warn RX-QA-03"]);
+  assert.deepEqual(await inFigma([wrapped(136), note]), ["warn RX-QA-03"]);
+  assert.deepEqual(await inFigma([ghost, note]), []);
+  assert.deepEqual(await inFigma([pair(60), note]), []);
+  // a list row scrolling under a docked bar is scroll content, as in the cut check (corpus: Rak, Rawat, 2026-11-30)
+  const row = node("FRAME", "Baris", [16, 730, 358, 60], { layoutMode: "VERTICAL" }, [text("Nama", "Night Market", [16, 730, 200, 24]), text("Jarak", "Taman Pintar · 7 km", [16, 764, 200, 20])]);
+  assert.deepEqual(rules(await audit([screen("01", [row, node("FRAME", "Tab bar", [0, 760, 390, 84], { fills: [white] })])])), []);
+  // the same row under a bar known only by where it sits (2026-12-01): scroll content too, in Rust and in the Figma script
+  const navBawah = node("FRAME", "Navigasi Bawah", [0, 760, 390, 84], { fills: [white] });
+  assert.deepEqual(rules(await audit([screen("01", [row, navBawah])])).filter((x) => x.startsWith("warn")), []);
+  const AsyncFn = Object.getPrototypeOf(async () => {}).constructor;
+  const inFigmaWarns = (await new AsyncFn("figma", figmaAuditScript().replace('const PAGE = "";', 'const PAGE = "Flow";'))(canvas([screen("01", [row, navBawah])]))).findings.filter((f) => f.level === "warn" && f.rule === "RX-QA-03");
+  assert.deepEqual(inFigmaWarns, []);
+  // behind a screen-wide scrim it is a modal's background
+  const scrim = node("RECTANGLE", "Scrim", [0, 0, 390, 844], { fills: [ink], opacity: 0.4 });
+  assert.deepEqual(rules(await audit([screen("04", [pair(136), scrim, note])])), []);
+});
+
 test("an overlay with no shadow or border warns; a lifted one passes", async () => {
   const dialog = (props) => node("FRAME", "Processing dialog", [55, 340, 280, 150], { fills: [white], ...props }, [text("T", "Done", [70, 360, 200, 20])]);
   assert.deepEqual(rules(await audit([screen("08", [dialog({})])])), ["warn RX-UI-15"]);

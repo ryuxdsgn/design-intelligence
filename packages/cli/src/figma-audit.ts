@@ -155,6 +155,8 @@ export async function figmaAudit(figma, pageName) {
     const bars = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && (BAR.test(nm(e.n)) || docked(e)) && opaque(e));
     // A screen-wide scrim painted above a text puts it behind a modal: covered on purpose, not cut.
     const backdrop = nodes.filter((e) => e.n !== frame && /\b(scrim|backdrop|dim)\b/i.test(nm(e.n)) && box(e.n).width >= fbx.width * 0.9 && box(e.n).height >= fbx.height * 0.9).map((e) => order.get(e.n));
+    // Opaque layers that can sit on top of content: anything but text, a screen-wide sheet, and a bar (content scrolls under one).
+    const covers = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && opaque(e) && !BAR.test(nm(e.n)) && !docked(e) && !(box(e.n).width >= fbx.width * 0.9 && box(e.n).height >= fbx.height * 0.9));
     for (const e of nodes) {
       const t = e.n;
       if (t.type !== "TEXT" || !t.characters.trim() || backdrop.some((s) => s > order.get(t))) continue;
@@ -163,6 +165,21 @@ export async function figmaAudit(figma, pageName) {
         if (order.get(bar.n) <= order.get(t) || e.ancestors.includes(bar.n)) continue;
         const f = overlap(b, box(bar.n)) / area;
         if (f > 0.02 && f < 0.98) { c.cutText++; add("RX-QA-03", "fail", frame, t, `"${short(t.characters)}" is cut by "${bar.n.name}" (${Math.round(f * 100)}% covered)`); break; }
+      }
+      // Hidden under a layer painted above it while the text beside it, in the same group, still shows (half a label and
+      // value pair). The group is the nearest frame holding another shown text, so a label in its own wrapper counts.
+      const other = (x) => x !== t && x.type === "TEXT" && x.characters.trim();
+      const group = [...e.ancestors].reverse().find((g) => g !== frame && findShown(g, other).length);
+      if (group) {
+        const part = (x, cb) => overlap(box(x), cb) / (box(x).width * box(x).height || 1);
+        for (const cv of covers) {
+          const cb = box(cv.n);
+          if (order.get(cv.n) <= order.get(t) || e.ancestors.includes(cv.n) || overlap(b, cb) / area < 0.98) continue;
+          const g = part(group, cb);
+          if (g <= 0.02 || g >= 0.98) continue;
+          const beside = findShown(group, (x) => other(x) && part(x, cb) < 0.5)[0];
+          if (beside) { c.cutText++; add("RX-QA-03", "warn", frame, t, `"${short(t.characters)}" is hidden under "${cv.n.name}" while "${short(beside.characters)}" beside it still shows`); break; }
+        }
       }
       const clip = e.ancestors.slice(1).reverse().find((a) => a.clipsContent);
       if (clip) {
