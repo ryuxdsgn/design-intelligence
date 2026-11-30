@@ -143,6 +143,14 @@ test("the shipped script runs as use_figma runs it, and says which page is missi
   assert.match(missing.error, /no page named "Nope"/);
 });
 
+test("the shipped script fits in one use_figma call, with room for the next checks", () => {
+  // use_figma takes at most 50,000 characters of code; at 55,671 an agent had to rewrite the script to send it (2026-11-30).
+  const src = figmaAuditScript();
+  assert.ok(src.length < 45000, `${src.length} characters`);
+  // packed line by line, so no template literal may span lines
+  for (const line of src.split("\n")) assert.equal((line.match(/`/g) ?? []).length % 2, 0, line.slice(0, 80));
+});
+
 test("an unnamed dialog painted over a full-screen scrim is an overlay", async () => {
   const scrim = node("RECTANGLE", "Scrim", [0, 0, 390, 844], { fills: [ink], opacity: 0.4 });
   const box = node("FRAME", "Processing", [55, 340, 280, 150], { fills: [white] }, [text("T", "Wait", [70, 360, 200, 20])]);
