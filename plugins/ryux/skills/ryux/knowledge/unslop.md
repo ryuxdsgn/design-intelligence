@@ -170,10 +170,11 @@ Real screens show what real products do instead of invented numbers and urgency:
   - contribution: what does it add to understanding, interaction, or the product's character?
   - necessity: would something simpler do the same?
   - Three feature cards pass when the features are equal and compared; when one matters more, give it more weight instead.
-- Do not: Keep cards, gradients, badges, shadows, or animation that have no reason, or accept "it looks more interesting" as one.
-- Why: Unjustified decoration is what makes AI-generated UI look the same. (ryux unslop principle; selective attention and banner blindness (Benway and Lane 1998; NNGroup eyetracking): people skip what looks like an ad or decoration, so a key message never wears that look)
+  - An eyebrow (a small line in capitals above a heading) passes when it has a job the heading does not do: a step or chapter number, a date or status, an audience or category people look for ("UNTUK UMKM").
+- Do not: Keep cards, gradients, badges, shadows, or animation that have no reason, or accept "it looks more interesting" as one. Set an eyebrow above every section heading by habit, or one that says its heading again ("CARA KERJA" over "Cara kerjanya").
+- Why: Unjustified decoration is what makes AI-generated UI look the same. (ryux unslop principle; selective attention and banner blindness (Benway and Lane 1998; NNGroup eyetracking): people skip what looks like an ad or decoration, so a key message never wears that look; owner, rating RX-UI-04 sheet 16 (2026-11-27): eyebrows often read as slop, and are fine when they have a real job; ryux scan corpus (2026-11-30): eyebrows above most section headings on 19 of 85 diversity pages; owner blind check of 20 bench pages (2026-11-30): the scan told 12, 11 rated slop and 1 mixed, 0 false alarms; it missed 1 page with 2 of 4 eyebrows)
 - Check: review
-- Measured: `ryux scan <url>` flags visual tells, once per page: three or more glowing elements (a coloured shadow around them), three or more blurred glass layers, or a pill above the main heading with no status in it (warn)
+- Measured: `ryux scan <url>` flags visual tells, once per page: three or more glowing elements (a coloured shadow around them), three or more blurred glass layers, a pill above the main heading with no status in it, eyebrows (a small line in capitals) above three or more and two thirds of the section headings, or an eyebrow that only says its heading again; one with a job stays quiet (a number, a status, an audience) (warn)
 
 ### RX-AS-06 [Required] Complexity with a reason
 
