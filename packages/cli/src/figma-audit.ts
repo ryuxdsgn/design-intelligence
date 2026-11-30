@@ -164,6 +164,20 @@ export async function figmaAudit(figma, pageName) {
         const f = overlap(b, box(bar.n)) / area;
         if (f > 0.02 && f < 0.98) { c.cutText++; add("RX-QA-03", "fail", frame, t, `"${short(t.characters)}" is cut by "${bar.n.name}" (${Math.round(f * 100)}% covered)`); break; }
       }
+      // Hidden under a layer painted above it while the text beside it, in the same group, still shows (half a label and value pair).
+      const group = e.ancestors[e.ancestors.length - 1];
+      if (group && group !== frame) {
+        const part = (x, cb) => overlap(box(x), cb) / (box(x).width * box(x).height || 1);
+        for (const cv of nodes) {
+          const cb = box(cv.n);
+          if (cv.n === frame || cv.n.type === "TEXT" || !opaque(cv) || BAR.test(nm(cv.n)) || (cb.width >= fbx.width * 0.9 && cb.height >= fbx.height * 0.9)) continue;
+          if (order.get(cv.n) <= order.get(t) || e.ancestors.includes(cv.n) || overlap(b, cb) / area < 0.98) continue;
+          const g = part(group, cb);
+          if (g <= 0.02 || g >= 0.98) continue;
+          const beside = group.findAll((x) => x !== t && x.type === "TEXT" && x.visible !== false && x.characters.trim() && part(x, cb) < 0.5)[0];
+          if (beside) { c.cutText++; add("RX-QA-03", "warn", frame, t, `"${short(t.characters)}" is hidden under "${cv.n.name}" while "${short(beside.characters)}" beside it still shows`); break; }
+        }
+      }
       const clip = e.ancestors.slice(1).reverse().find((a) => a.clipsContent);
       if (clip) {
         const f = overlap(b, box(clip)) / area;

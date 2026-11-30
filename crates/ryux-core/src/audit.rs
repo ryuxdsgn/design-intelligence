@@ -997,6 +997,12 @@ pub fn audit(input: &Value) -> Value {
             let b = t.bx(e.n);
             e.n != frame && r.scrim.is_match(&nm(e.n)) && b.w >= fbox.w * 0.9 && b.h >= fbox.h * 0.9
         }).map(|e| order[&e.n]).collect();
+        // Opaque layers that can sit on top of content: anything but text, a screen-wide sheet, and a bar (content scrolls under one).
+        let covers: Vec<&Entry> = nodes.iter().filter(|e| {
+            let b = t.bx(e.n);
+            e.n != frame && t.ty(e.n) != "TEXT" && opaque(e) && !r.bar.is_match(&nm(e.n)) && !(b.w >= fbox.w * 0.9 && b.h >= fbox.h * 0.9)
+        }).collect();
+        let area_of = |b: Rect| { let x = b.w * b.h; if x == 0.0 || x.is_nan() { 1.0 } else { x } };
         for e in &nodes {
             let n = e.n;
             if t.ty(n) != "TEXT" || trim(&t.chars(n)).is_empty() || backdrop.iter().any(|&s| s > order[&n]) {
@@ -1013,6 +1019,27 @@ pub fn audit(input: &Value) -> Value {
                     o.inc("cutText", 1);
                     o.add("RX-QA-03", "fail", &fname, &t.name(n), format!("\"{}\" is cut by \"{}\" ({}% covered)", short(&t.chars(n), 40), t.name(bar.n), num_str(round(f * 100.0))));
                     break;
+                }
+            }
+            // A text hidden under a layer painted above it while the text beside it, in the same group, still shows:
+            // half a label and value pair (Antre Sehat 04, 2026-11-30: a notification over "Sedang dipanggil").
+            if let Some(&group) = e.anc.last().filter(|&&g| g != frame) {
+                let gb = t.bx(group);
+                let hit = covers.iter().find_map(|c| {
+                    let cb = t.bx(c.n);
+                    if order[&c.n] <= order[&n] || e.anc.contains(&c.n) || overlap(b, cb) / area < 0.98 {
+                        return None;
+                    }
+                    let g = overlap(gb, cb) / area_of(gb);
+                    if g <= 0.02 || g >= 0.98 {
+                        return None;
+                    }
+                    let seen = t.find_shown(group, &mut |x| x != n && t.ty(x) == "TEXT" && !trim(&t.chars(x)).is_empty() && overlap(t.bx(x), cb) / area_of(t.bx(x)) < 0.5);
+                    seen.first().map(|&x| (c.n, x))
+                });
+                if let Some((c, beside)) = hit {
+                    o.inc("cutText", 1);
+                    o.add("RX-QA-03", "warn", &fname, &t.name(n), format!("\"{}\" is hidden under \"{}\" while \"{}\" beside it still shows", short(&t.chars(n), 40), t.name(c), short(&t.chars(beside), 40)));
                 }
             }
             if let Some(&clip) = e.anc.iter().skip(1).rev().find(|&&a| truthy(t.get(a, "clipsContent"))) {
