@@ -107,6 +107,9 @@ export const GROUPS: Group[] = [
 ];
 
 // Workflow order: an agent reaches these roughly top to bottom.
+/** Modules with a brief. Forms and edge cases have none: their rules hold the states, and a run that read them as briefs left states out. */
+export const BRIEFED: SkillId[] = ["product", "ux", "interaction", "content", "ui", "accessibility", "responsive", "unslop"];
+
 export const SKILLS: Skill[] = [
   { id: "product", pitch: "Turns a vague request into a clear product decision: who it is for, the one job, what is assumed, and which pattern wins, backed by evidence.", role: "knowledge", evidence: "How comparable products frame the same task and offer: `search_screens` (category, flow) and `get_flow` for the full sequence.", abbr: "PR", label: "Product thinking", group: "foundation", gateArea: "PRODUCT", summary: "user, task, goal, primary action, constraints, assumptions, and decisions backed by evidence", loadWhen: "starting a new screen or flow, choosing between patterns, or when the scope is unclear" },
   { id: "ux", pitch: "Structures screens and flows so people find their way: information architecture, navigation, grouping, and progressive disclosure.", role: "knowledge", evidence: "How Indonesian apps sequence and structure this flow: `get_flow` for a reference flow, `compare_apps` to compare steps across apps.", abbr: "UX", label: "UX architecture", group: "ux", gateArea: "UX", summary: "information architecture, navigation, flows, grouping, disclosure, search and filters", loadWhen: "designing multi-screen flows, navigation, or data-heavy views" },
