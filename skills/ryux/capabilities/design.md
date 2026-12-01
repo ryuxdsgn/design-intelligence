@@ -195,8 +195,21 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    **A limit the brief sets wins over this guide's deliverables.** When the brief says no notes, no documentation, or
    no extra screens, make none, annotations included: the open rules, the sample data, and the states left out go in
    the final message instead. A state the brief asks for by name (an empty state, a missed turn) is drawn on its
-   screen, never left to a note: in a five-screen queue flow (2026-11-30) the brief said "no notes", the run added 24
+   screen, never left to a note. Draw it as the screen looks in that state: no line inside the interface says when the
+   state appears ("When the filter finds nothing:"). That line is a note; it goes in the frame's name or the final
+   message. In a five-screen queue flow (2026-11-30) the brief said "no notes", the run added 24
    annotations and kept loading, error, and confirm states in them, and the people judging saw only the screens.
+   **Fill each screen with the product's working detail.** Before the first screen, write for each one the
+   questions this person still has while looking at it, and answer every one on that screen with a specific,
+   plausible value. For a laundry pickup: which service fits these clothes (a line under each, and a way out for
+   "not sure"), is there still a slot (slots left per day, a full one marked), when must the bag be ready, what
+   happens when nobody is home and until when, what if the courier's message never arrives, what do I press when
+   the bag is handed over. A value the brief
+   did not set is sample data, not a blank: draw it, keep it the same on every screen, and list each one in the
+   final message under "To confirm" with the value shown (as an annotation too, where the brief allows notes).
+   Never for these: an amount of money, a brand, a statistic, or a legal or medical claim the brief did not give.
+   In nine blind-rated runs of one queue brief (2026-11-30), the three that answered such questions on the screen
+   scored 5 of 5 on completeness and on copy; the six that left them out scored 4.
    **A typeface the canvas draws as itself.** Use a family the tool renders: in FigCraft, `file.fontReport` lists what
    it has; on the first render compare one heading with the same text in the system font, and when the family comes out
    in another shape or with spacing its letter-spacing does not set, change the family, not the spacing.
