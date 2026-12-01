@@ -1041,3 +1041,9 @@ test("a condition the brief names is drawn as a state, and the gate names its fr
   assert.match(d, /A sentence of advice .* is not that state/);
   assert.match(deliveryGateTemplate(), /each condition the brief names, with the frame that shows it/);
 });
+
+test("the router tells every capability to work in whole units, because each call re-reads the conversation", () => {
+  const router = renderFiles()["SKILL.md"].replace(/\s+/g, " ");
+  assert.match(router, /Work in whole units: one call builds a screen, a component, or a file; one call carries that unit's fixes; one look checks it/);
+  assert.match(router, /Every model call re-reads the whole conversation/);
+});
