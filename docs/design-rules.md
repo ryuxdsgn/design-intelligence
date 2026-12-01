@@ -613,6 +613,7 @@ Gate area UX. Covers before, during, result, recovery; feedback, confirmation, n
 #### RX-IX-01 [Required] [Hard Gate] Before, during, result, recovery
 
 - Do: For each meaningful action, decide what the user sees before acting, while it runs, when it finishes, and how they recover if it fails. Make the result the clearest moment of the flow: what happened, the detail the user will check, and the next step.
+  - A screen that tells the person their moment has come (their turn is near, their order is ready, their report needs more) carries the action for that moment as its primary button ("Saya sudah tiba di poli", "Ambil foto baru"), not only a link back to the status screen.
 - Do not: Ship an action whose in-progress, result, or failure behavior is undefined.
 - Why: Undefined behavior becomes inconsistent behavior once it is implemented. (Nielsen heuristics 1 and 9; peak-end rule (Kahneman et al. 1993): people judge an experience largely by its most intense moment and its end; ryux interaction model)
 - Not when: trivial actions with no wait and no failure mode (toggling a local view)
@@ -798,6 +799,7 @@ Gate area UX. Covers labels, layout, validation, input preservation, autofill, s
   - While busy, the button keeps its label and adds a spinner, at the same width; a busy label that does not fit ("Mengecek…" cut to "Cek..." in a short Pakai button) is a defect.
   - After a purchase, success answers what comes next for the thing bought: where and when it is used (a gate, the doors, a pickup point), what to bring, and where to find it again. A fact the product has not given (a gate, an ID rule, a re-entry rule) is a slot marked to confirm, never an invented rule (RX-PR-02).
   - A booking or an order confirmed says whether it is paid and, if not, how and when to pay; names the person or place it is with and a way to reach them; and its primary action leads to the order in the product ("Lihat pesanan" when there is an orders tab), with a calendar or share action beside it, not in its place.
+  - A form with three or more choices repeats them in one summary above the submit button ("Poli Umum · Selasa 1 Des · 09.10 · BPJS"), so the person checks what they send without scrolling back up.
 - Do not: Leave the submit button live during a request, end on a blank screen, end a purchase on a receipt with no next step, or fill its next step with venue or policy rules nobody gave.
 - Why: Submission is where users lose work and trust. (Nielsen heuristics 1 and 9; owner review 2026-11-15 of a concert-ticket flow (Panggung, RYUX 2.22.12, OpenCode with DeepSeek, one run; a DeepSeek review, not blind, checked by hand against the exports): the ticket had a seat and a QR code but no gate or door time; the review praised another run for venue rules that run had invented; NNGroup button states (loading keeps the label, spinner beside it); owner blind rating 2026-11-21: a promo button's busy label cut to "Cek..."; owner blind rating 2026-11-23 (FigCraft home-physio booking bench, three RYUX runs): confirmations without payment status or a way to reach the therapist, and one led by "Tambah ke kalender" while the order sat behind a text link)
 - Not when: instant local saves with no network round trip
@@ -871,7 +873,8 @@ Gate area EDGE CASES. Covers data, form, network, permission, and system states 
 #### RX-EC-03 [Preferred] Data volume, shape, and length
 
 - Do: Check one item, many items, duplicates, missing fields, long names and long Indonesian words, and large amounts such as Rp1.250.000.000; paginate or virtualize long lists, and wrap or truncate with access to the full value. A field that holds a sentence or more (a title, a method, a note) grows with its text instead of hiding the rest past its edge; one that must stay one line keeps line breaks out.
-- Do not: Design only around a tidy sample of five short items, or put text that runs to sentences in a one-line field.
+  - A row of choices the person picks from (days, time slots, kinds of problem) shows every option inside the frame: wrap to a second row, or show fewer with a "Lainnya" control. An option cut at the frame edge reads as a fault, and a sideways scroll hides choices from people who do not know the gesture.
+- Do not: Design only around a tidy sample of five short items, or put text that runs to sentences in a one-line field. Leave a choice half cut at the edge of the frame as the only sign that more exist.
 - Why: Real data is uneven and longer than sample data, and layouts break at the extremes. (Localization practice; ryux review practice; ryux editor, research review, 2026-11-13: a one-line field hid the report's stated limitation past its edge, at 1440 and 400 px)
 - Check: visual QA
 
@@ -879,7 +882,8 @@ Gate area EDGE CASES. Covers data, form, network, permission, and system states 
 
 - When: the screen depends on network data
 - Do: Keep user input, show cached data with its age, offer retry, and say plainly when the server failed versus the connection.
-- Do not: Show an endless spinner, an empty screen, or lose input when the request fails.
+  - A screen whose figure changes while the person waits (a queue position, a status, a balance) draws the stale state on that screen: a banner above the figure it qualifies, saying since when the data stands ("Sinyal terputus. Data terakhir 09.15"), with retry as a button, not a small text link. A line under the send button, or a banner on the home screen only, does not cover the screen people watch.
+- Do not: Show an endless spinner, an empty screen, or lose input when the request fails. Put the stale-data notice below the figure it qualifies, or size it as a caption on a screen read outdoors.
 - Why: Connection quality varies a lot between places and moments. (ryux review practice)
 - Check: review
 
@@ -952,6 +956,7 @@ Gate area CONTENT. Covers specific copy, action labels, error messages, terminol
 - Do: Use one term for each concept across screens, buttons, and messages.
   - Use one label for each intent too: the same action is "Start" everywhere, not "Start" here and "Let's start" there.
   - Write product and brand names exactly as the brief or brand guide gives them, including the wordmark; when an older design in the file disagrees with the brief, follow the brief and say so.
+  - One form of address across the flow: "Anda", or "kamu" with "-mu", never both. For a general public that includes people past 50, "Anda".
 - Do not: Call the same thing "pesanan", "order", and "transaksi" on different screens, or restyle a brand name (RYUX as "ryux") because an older frame did.
 - Why: Changing terms make users wonder whether it is a different thing; a misspelled brand name looks careless or fake. (Nielsen heuristic 4 (1994); ryux run 2026-10-02: pen.dev hero wordmark)
 - Check: review

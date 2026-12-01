@@ -6,6 +6,7 @@ Designs what happens when people act: feedback, confirmation, undo, navigation, 
 
 ### RX-IX-01 [Required] [Hard Gate] Before, during, result, recovery
 - Do: For each meaningful action, decide what the user sees before acting, while it runs, when it finishes, and how they recover if it fails. Make the result the clearest moment of the flow: what happened, the detail the user will check, and the next step.
+  - A screen that tells the person their moment has come (their turn is near, their order is ready, their report needs more) carries the action for that moment as its primary button ("Saya sudah tiba di poli", "Ambil foto baru"), not only a link back to the status screen.
 - Do not: Ship an action whose in-progress, result, or failure behavior is undefined.
 
 ### RX-IX-02 [Required] Feedback that matches the wait
