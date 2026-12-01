@@ -1006,3 +1006,22 @@ test("the router sends a bounded Design job to the briefs and keeps forms and ed
   assert.match(router, /`knowledge\/forms\.md` and `knowledge\/edge-cases\.md` have no brief/);
   assert.match(router, /"<module> \(brief\)"/);
 });
+
+test("five faults a senior designer marked again and again on blind sheets are in the rules that own them", () => {
+  // Blind rating notes, two five-screen briefs, 2026-11-30 and 2026-12-01.
+  const flat = (f) => renderFiles()[f].replace(/\s+/g, " ");
+  const ec06 = ruleSection(flat("knowledge/edge-cases.md"), "RX-EC-06");
+  assert.match(ec06, /A screen whose figure changes while the person waits .* draws the stale state on that screen/);
+  assert.match(ec06, /above the figure it qualifies/);
+  const ec03 = ruleSection(flat("knowledge/edge-cases.md"), "RX-EC-03");
+  assert.match(ec03, /A row of choices the person picks from .* shows every option inside the frame/);
+  const fm06 = ruleSection(flat("knowledge/forms.md"), "RX-FM-06");
+  assert.match(fm06, /A form with three or more choices repeats them in one summary above the submit button/);
+  const ix01 = ruleSection(flat("knowledge/interaction.md"), "RX-IX-01");
+  assert.match(ix01, /carries the action for that moment as its primary button/);
+  const cd05 = ruleSection(flat("knowledge/content.md"), "RX-CD-05");
+  assert.match(cd05, /One form of address across the flow/);
+  // Required rules keep their Do in full in a brief, so a bounded job still reads these two.
+  assert.match(flat("knowledge/interaction.brief.md"), /carries the action for that moment as its primary button/);
+  assert.match(flat("knowledge/content.brief.md"), /One form of address across the flow/);
+});

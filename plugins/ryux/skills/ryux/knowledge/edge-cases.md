@@ -61,7 +61,8 @@ How reference apps show empty, error, offline, and loading states for this flow:
 ### RX-EC-03 [Preferred] Data volume, shape, and length
 
 - Do: Check one item, many items, duplicates, missing fields, long names and long Indonesian words, and large amounts such as Rp1.250.000.000; paginate or virtualize long lists, and wrap or truncate with access to the full value. A field that holds a sentence or more (a title, a method, a note) grows with its text instead of hiding the rest past its edge; one that must stay one line keeps line breaks out.
-- Do not: Design only around a tidy sample of five short items, or put text that runs to sentences in a one-line field.
+  - A row of choices the person picks from (days, time slots, kinds of problem) shows every option inside the frame: wrap to a second row, or show fewer with a "Lainnya" control. An option cut at the frame edge reads as a fault, and a sideways scroll hides choices from people who do not know the gesture.
+- Do not: Design only around a tidy sample of five short items, or put text that runs to sentences in a one-line field. Leave a choice half cut at the edge of the frame as the only sign that more exist.
 - Why: Real data is uneven and longer than sample data, and layouts break at the extremes. (Localization practice; ryux review practice; ryux editor, research review, 2026-11-13: a one-line field hid the report's stated limitation past its edge, at 1440 and 400 px)
 - Check: visual QA
 
@@ -69,7 +70,8 @@ How reference apps show empty, error, offline, and loading states for this flow:
 
 - When: the screen depends on network data
 - Do: Keep user input, show cached data with its age, offer retry, and say plainly when the server failed versus the connection.
-- Do not: Show an endless spinner, an empty screen, or lose input when the request fails.
+  - A screen whose figure changes while the person waits (a queue position, a status, a balance) draws the stale state on that screen: a banner above the figure it qualifies, saying since when the data stands ("Sinyal terputus. Data terakhir 09.15"), with retry as a button, not a small text link. A line under the send button, or a banner on the home screen only, does not cover the screen people watch.
+- Do not: Show an endless spinner, an empty screen, or lose input when the request fails. Put the stale-data notice below the figure it qualifies, or size it as a caption on a screen read outdoors.
 - Why: Connection quality varies a lot between places and moments. (ryux review practice)
 - Check: review
 

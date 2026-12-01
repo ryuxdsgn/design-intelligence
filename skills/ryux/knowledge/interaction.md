@@ -60,6 +60,7 @@ How local apps handle the same action and its states, and local payment patterns
 ### RX-IX-01 [Required] [Hard Gate] Before, during, result, recovery
 
 - Do: For each meaningful action, decide what the user sees before acting, while it runs, when it finishes, and how they recover if it fails. Make the result the clearest moment of the flow: what happened, the detail the user will check, and the next step.
+  - A screen that tells the person their moment has come (their turn is near, their order is ready, their report needs more) carries the action for that moment as its primary button ("Saya sudah tiba di poli", "Ambil foto baru"), not only a link back to the status screen.
 - Do not: Ship an action whose in-progress, result, or failure behavior is undefined.
 - Why: Undefined behavior becomes inconsistent behavior once it is implemented. (Nielsen heuristics 1 and 9; peak-end rule (Kahneman et al. 1993): people judge an experience largely by its most intense moment and its end; ryux interaction model)
 - Not when: trivial actions with no wait and no failure mode (toggling a local view)
