@@ -1,0 +1,20 @@
+Rancang aplikasi web "Ruang Rapat": karyawan sebuah kantor memesan ruang rapat dari laptop dan melihat ruang mana yang sedang kosong, tanpa bertanya ke resepsionis.
+
+Masalah: ruang dipesan lewat grup chat dan spreadsheet sehingga sering bentrok, ruang yang dipesan tetapi tidak dipakai tetap terkunci seharian, orang tidak tahu ruang mana yang punya layar atau kamera rapat, dan pembatalan tidak pernah sampai ke orang yang sedang mencari ruang.
+
+Buat TEPAT 5 layar, frame 1440x900 (jendela browser desktop), semua teks Bahasa Indonesia:
+1. 01-beranda: pemesanan saya hari ini + ruang yang kosong sekarang + pintasan pesan ruang
+2. 02-pesan-ruang: pilih ruang, tanggal, jam mulai dan selesai, jumlah peserta, perlengkapan (layar, kamera rapat, papan tulis), cek bentrok jadwal
+3. 03-detail-pemesanan: status pemesanan, hitung mundur menuju waktu check-in, siapa saja pesertanya, tombol batalkan
+4. 04-waktu-check-in: pemberitahuan bahwa rapat dimulai dan ruang harus di-check-in dalam 10 menit, termasuk kondisi ruang dilepas karena tidak di-check-in
+5. 05-semua-pemesanan: daftar pemesanan kantor, filter, dan empty state
+
+Pengguna utama: karyawan kantor segala usia termasuk staf administrasi berusia 50+, laptop kantor dengan layar 14 inci, Wi-Fi kantor yang kadang terputus di ruang rapat.
+
+Kerjakan hanya dengan tool FigCraft (mcp__figcraft__*). Buat dokumen baru dan simpan sebagai ./out/ruangrapat.figcraft di folder kerja ini. Satu page, lima frame 1440 x 900 berurutan dari kiri ke kanan dengan jarak 100 px, dinamai persis seperti di atas (01-beranda sampai 05-semua-pemesanan). Frame adalah halaman web itu sendiri, bukan mockup laptop atau browser. Jangan membuat layar tambahan, dokumentasi, atau catatan.
+
+Export tiap frame sebagai PNG 1x ke ./out/<nama-frame>.png. Verifikasi hasil dengan screenshot dan perbaiki sebelum selesai.
+
+Jalan sampai selesai tanpa bertanya ke user; jika perlu memilih, pilih sendiri yang terbaik. Jangan membuka folder lain di luar folder kerja ini (kecuali file skill yang disebut di atas).
+
+Di akhir, tulis ./out/report.md singkat berisi langkah yang dijalankan.
