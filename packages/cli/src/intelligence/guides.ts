@@ -243,13 +243,25 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    handed to a team) spends its effort on what the screens show: variables for the colours, sizes, and families the
    screens use, then the screens themselves, built in auto layout; only an element that repeats on two or more screens
    becomes a component, after the screens exist. Prototype links and rationale annotations only when asked; the
-   annotations for open rules and sample data stay (stage 6). One screenshot per screen when it is built and one at the
+   annotations for open rules and sample data stay (stage 6). Build each screen in one canvas call: the whole frame
+   with its sections in one script, not section by section; the fixes for one screen go in one call too, never one
+   call per fault. One screenshot per screen when it is built and one at the
    end, at scale 1; a fix checks itself by reading the node (its size, fill, or text), not by a new screenshot; one audit
    at the end, then one more after the fixes, and a warn the second audit still shows is reported with its reason, not
    chased with a third. Each extra step re-reads the whole conversation:
    in one three-screen FigCraft run (2026-11-23), a library built before the first screen, prototype links, 19
    annotations, 13 screenshots, and four audits made the run three times the cost of a run without RYUX, and none of it
-   showed in the screens people judged.
+   showed in the screens people judged. In a five-screen FigCraft run (2026-12-01), RYUX wrote the same amount of
+   canvas code as a run with no skill (121,000 and 117,000 characters) but sent it in 63 canvas calls where a run
+   with no skill sent 29, 32 of them under 1,500 characters; the run took 104 model calls against 53, and that
+   doubling was the larger part of a cost 2.2 times the no-skill run.
+   **A condition the brief names is a state on a screen.** When the brief says where the product is used or what
+   fails there (a signal that drops, Wi-Fi that cuts out, a queue that moves while the person waits), draw that
+   condition as a state on the screen that shows the live figure or takes the action: what the person sees when it
+   happens, since when, and what still works. A sentence of advice ("Wi-Fi terputus? Check-in dari meja Anda") is
+   not that state. Name the frame that shows it in the final message. On three briefs that named a weak connection
+   (2026-11-30 to 2026-12-01), blind rating notes marked the state as missing or as advice only in RYUX sets on
+   every brief; in a five-way run on one of them, the RYUX set was the only one without it.
    **A limit the brief sets wins over this guide's deliverables.** When the brief says no notes, no documentation, or
    no extra screens, make none, annotations included: the open rules, the sample data, and the states left out go in
    the final message instead. A state the brief asks for by name (an empty state, a missed turn) is drawn on its

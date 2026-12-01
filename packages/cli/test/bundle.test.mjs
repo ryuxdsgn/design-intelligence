@@ -1025,3 +1025,19 @@ test("five faults a senior designer marked again and again on blind sheets are i
   assert.match(flat("knowledge/interaction.brief.md"), /carries the action for that moment as its primary button/);
   assert.match(flat("knowledge/content.brief.md"), /One form of address across the flow/);
 });
+
+test("a small job builds each screen in one canvas call and sends one screen's fixes together", () => {
+  // Five-screen FigCraft run, 2026-12-01: the same canvas code as a no-skill run, in twice the calls.
+  const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /Build each screen in one canvas call: the whole frame with its sections in one script/);
+  assert.match(d, /the fixes for one screen go in one call/);
+  assert.match(d, /63 canvas calls where a run with no skill sent 29/);
+});
+
+test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
+  // Blind rating notes on three briefs, 2026-11-30 to 2026-12-01: the weak-connection state left out or written as advice.
+  const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /\*\*A condition the brief names is a state on a screen\.\*\*/);
+  assert.match(d, /A sentence of advice .* is not that state/);
+  assert.match(deliveryGateTemplate(), /each condition the brief names, with the frame that shows it/);
+});
