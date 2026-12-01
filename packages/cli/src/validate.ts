@@ -2,6 +2,7 @@
 // `ryux check`, by `sync-skills --check`, and by the tests, so all three agree on what "valid" means.
 import { RETIRED, RULES, SKILLS } from "./intelligence/content.js";
 import { COMPONENT_CATALOG } from "./intelligence/components.js";
+import { BRIEFED } from "./intelligence/content.js";
 
 export interface BundleReport {
   errors: string[];
@@ -16,6 +17,7 @@ export function expectedFiles(): string[] {
     "SKILL.md",
     ...["analyze", "analyze-research", "design", "design-deliver", "design-md", "build", "critique", "qa"].map((c) => `capabilities/${c}.md`),
     ...SKILLS.filter((s) => s.id !== "visual-qa").map((s) => `knowledge/${s.id}.md`),
+    ...BRIEFED.map((id) => `knowledge/${id}.brief.md`),
     ...COMPONENT_CATALOG.map((c) => `knowledge/design-system/${c.id}.md`),
     "report.md",
     "scripts/figma-audit.md",

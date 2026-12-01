@@ -15,6 +15,7 @@ import {
   type Skill,
 } from "./intelligence/content.js";
 import { VERSION } from "./product.js";
+import { BRIEFED } from "./intelligence/content.js";
 import { RENDER_CHECKS, SOURCE_CHECKS, SYNTAX_CHECKS } from "./checks.js";
 import {
   CORE_CAPABILITIES,
@@ -124,7 +125,7 @@ ${hardGatesBrief()}
 
 ## Task table: which knowledge to read
 
-A small change (a copy fix, one component or state changed in place; a new form, screen, or illustration, or a fix across a page, is not small) reads its entry point's file and only the module it touches, plus unslop for visual work; any other task reads its row, plus \`knowledge/frontend.md\` when it writes code, \`knowledge/content.md\` whenever it writes interface copy (a screen with words counts), \`knowledge/interaction.md\` and \`knowledge/imagery.md\` when it adds motion or animation, \`knowledge/imagery.md\` when it has photos, illustration, 3D, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and \`knowledge/illustration.md\` when it draws illustration, a mascot, or custom icons:
+A small change (a copy fix, one component or state changed in place; a new form, screen, or illustration, or a fix across a page, is not small) reads its entry point's file and only the module it touches, plus unslop for visual work; any other task reads its row, plus \`knowledge/frontend.md\` when it writes code, \`knowledge/content.md\` whenever it writes interface copy (a screen with words counts), \`knowledge/interaction.md\` and \`knowledge/imagery.md\` when it adds motion or animation, \`knowledge/imagery.md\` when it has photos, illustration, 3D, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and \`knowledge/illustration.md\` when it draws illustration, a mascot, or custom icons: **A bounded Design job reads the briefs.** When the brief fixes the number of screens and asks for no design system or component library, read \`knowledge/<module>.brief.md\` in place of each module in the task's row that has one: the Required rules in full, every other rule as one line. \`knowledge/forms.md\` and \`knowledge/edge-cases.md\` have no brief: read them in full, they hold the states. Open a full module only for a rule whose line applies to what you are drawing and whose detail you need (search its ID). In the gate, list them under modules read as "<module> (brief)"; for such a job that counts as the module read. Measured on two five-screen briefs (2026-12-01, three runs each way): blind ratings level with full reading (28.67 and 28.67, 31.0 and 30.0 of 35) at 19% and 29% less cost; with forms and edge cases as briefs too, two of three runs left a required state out.
 
 ${activationTable()}
 
@@ -226,6 +227,22 @@ function knowledgeModule(id: string): string {
   return `# ${s.label}\n\n${s.pitch ? `${s.pitch}\n\n` : ""}${body}`;
 }
 
+/** One line of a rule for a brief: the first sentence of its Do, cut at a word when it runs long. */
+function firstSentence(text: string): string {
+  const first = text.trim().split(/(?<=[.;])\s/, 1)[0];
+  return first.length <= 220 ? first : `${first.slice(0, 220).replace(/\s+\S*$/, "")}…`;
+}
+
+function briefModule(id: string): string {
+  const s = skillById(id)!;
+  const rules = rulesOf(id).map((r) =>
+    r.level === "required"
+      ? `### ${r.id} ${tag(r)} ${r.title}\n- Do: ${r.do}\n- Do not: ${r.dont}\n`
+      : `### ${r.id} ${tag(r)} ${r.title}: ${firstSentence(r.do)}`,
+  );
+  return `# ${s.label}\n\n${s.pitch ? `${s.pitch}\n\n` : ""}> Brief of \`knowledge/${id}.md\` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open \`knowledge/${id}.md\` and search its ID.\n\n${rules.join("\n")}`;
+}
+
 /** The single installable skill: relative path -> file content. */
 export function renderBundle(): Record<string, string> {
   const files: Record<string, string> = {
@@ -241,6 +258,7 @@ export function renderBundle(): Record<string, string> {
     "report.md": `${CORE_REPORT}\n`,
   };
   for (const s of SKILLS) if (s.id !== "visual-qa") files[`knowledge/${s.id}.md`] = `${knowledgeModule(s.id)}\n`;
+  for (const id of BRIEFED) files[`knowledge/${id}.brief.md`] = `${briefModule(id)}\n`;
   for (const c of COMPONENT_CATALOG) files[`knowledge/design-system/${c.id}.md`] = catalogFile(c);
   for (const k of Object.keys(files)) files[k] = toModuleRefs(files[k]);
   files["scripts/figma-audit.md"] = figmaAuditMarkdown();

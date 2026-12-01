@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderBundle as renderFiles, toModuleRefs, modulePath, deliveryGateTemplate } from "../dist/render.js";
-import { ACTIVATION, GATE_AREAS, SKILLS, RETIRED } from "../dist/intelligence/content.js";
+import { ACTIVATION, GATE_AREAS, SKILLS, RETIRED, RULES } from "../dist/intelligence/content.js";
 
 // The Design capability is three files read at different times (design.md, then design-deliver.md when the screens are
 // built, design-md.md when DESIGN.md is the deliverable); the content tests read them as one.
@@ -971,4 +971,38 @@ test("component catalog: one short file per component, each listed in design-sys
       assert.ok(b[f].includes(h), `${f} lacks ${h}`);
     assert.ok(Buffer.byteLength(b[f]) <= 2048, `${f} is ${Buffer.byteLength(b[f])} bytes; keep each under 2 KB`);
   }
+});
+
+test("a bounded job has a brief for the eight modules tested, and none for forms and edge cases", () => {
+  const files = renderFiles();
+  const briefs = Object.keys(files).filter((f) => f.endsWith(".brief.md")).sort();
+  assert.deepEqual(briefs, ["accessibility", "content", "interaction", "product", "responsive", "ui", "unslop", "ux"].map((m) => `knowledge/${m}.brief.md`));
+});
+
+test("a brief keeps a Required rule's Do and Do not in full, and every other rule as one line", () => {
+  const files = renderFiles();
+  for (const m of ["ux", "ui", "content", "unslop", "accessibility", "responsive", "product", "interaction"]) {
+    const brief = files[`knowledge/${m}.brief.md`];
+    const rules = RULES.filter((r) => r.skill === m);
+    assert.ok(brief.length < files[`knowledge/${m}.md`].length / 2, `${m} brief is not under half its module`);
+    assert.doesNotMatch(brief, /^- (Why|Check|Trade-off|Not when):/m);
+    for (const r of rules) {
+      if (r.level === "required") {
+        assert.ok(brief.includes(toModuleRefs(`- Do: ${r.do}`)), `${r.id} Do is not in full`);
+        assert.ok(brief.includes(toModuleRefs(`- Do not: ${r.dont}`)), `${r.id} Do not is not in full`);
+      } else {
+        const line = brief.split("\n").find((l) => l.startsWith(`### ${r.id} `));
+        assert.ok(line && line.includes(`${r.title}: `), `${r.id} has no one-line entry`);
+        assert.ok(!brief.includes(toModuleRefs(`- Do not: ${r.dont}`)), `${r.id} is not Required but is in full`);
+      }
+    }
+    assert.ok(brief.includes(`open \`knowledge/${m}.md\``), `${m} brief does not point at its module`);
+  }
+});
+
+test("the router sends a bounded Design job to the briefs and keeps forms and edge cases in full", () => {
+  const router = renderFiles()["SKILL.md"].replace(/\s+/g, " ");
+  assert.match(router, /\*\*A bounded Design job reads the briefs\.\*\*/);
+  assert.match(router, /`knowledge\/forms\.md` and `knowledge\/edge-cases\.md` have no brief/);
+  assert.match(router, /"<module> \(brief\)"/);
 });
