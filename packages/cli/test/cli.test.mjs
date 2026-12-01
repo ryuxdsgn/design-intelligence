@@ -334,6 +334,18 @@ test("audit: a missing file, an unknown page, another format, or no file at all 
   rmSync(dir, { recursive: true, force: true });
 });
 
+test("audit: a Figma link with no token names the next step, so the agent never has to test for the token first", () => {
+  const dir = project();
+  const env = { ...process.env, NO_COLOR: "1", RYUX_NO_UPDATE_CHECK: "1" };
+  delete env.FIGMA_TOKEN;
+  const r = spawnSync("node", [cli, "audit", "https://www.figma.com/design/AbC123/Flow", "--page", "Flow"], { cwd: dir, encoding: "utf8", env });
+  const out = `${r.stdout}${r.stderr}`;
+  assert.equal(r.status, 2);
+  assert.match(out, /FIGMA_TOKEN is not set/);
+  assert.match(out, /Next: send the code block in scripts\/figma-audit\.md from the RYUX skill folder, unchanged, as the code of one use_figma call, with PAGE set to "Flow"/);
+  rmSync(dir, { recursive: true, force: true });
+});
+
 const figcraftCli = spawnSync(process.env.FIGCRAFT_CLI || "figcraft-cli", ["--version"], { encoding: "utf8" }).status === 0;
 
 test("audit: a .figcraft file goes through figcraft-cli and gets the same gate line", { skip: figcraftCli ? false : "figcraft-cli is not on PATH" }, () => {

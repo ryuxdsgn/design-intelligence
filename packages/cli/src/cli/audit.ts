@@ -39,7 +39,7 @@ export async function runAudit(args: string[]): Promise<void> {
     // a Figma link: read the page over REST with the reader's own token, judge it here; nothing is written to Figma
     const token = process.env.FIGMA_TOKEN || "";
     if (!token) {
-      console.error("ryux audit <Figma link> reads the file over Figma's REST API: set FIGMA_TOKEN to a personal access token with File content: Read only, or run scripts/figma-audit.md in Figma with use_figma");
+      console.error(`ryux audit: FIGMA_TOKEN is not set in this shell, so the file cannot be read over Figma's REST API.\nNext: send the code block in scripts/figma-audit.md from the RYUX skill folder, unchanged, as the code of one use_figma call, with PAGE set to ${JSON.stringify(page || "the flow's page")}.\nTo use this command instead, set FIGMA_TOKEN to a personal access token with File content: Read only.`);
       process.exitCode = 2;
       return;
     }

@@ -700,10 +700,15 @@ export function figmaAuditMarkdown(): string {
   const fence = "`".repeat(longest + 1);
   return `# RYUX Figma audit script
 
-Read-only. Copy the code block below, unchanged, as the \`code\` of one \`use_figma\` call. Set \`PAGE\` to the
+First run \`npx --no-install @ryuxdsgn/design-intelligence audit "<the file's link>" --page <page>\` (from this skill's
+folder: \`node bin/dist/cli/index.js audit ...\`). It runs the same checks outside Figma and returns only the findings
+and the gate line. Use the code block below only when that command answers that FIGMA_TOKEN is not set, or cannot
+run here.
+
+Read-only. Copy the code block, unchanged, as the \`code\` of one \`use_figma\` call. Set \`PAGE\` to the
 page to audit first ("" audits the first page). It returns counts, findings, and the gate line for the Delivery
 Gate. It is kept in Markdown because the Claude plugin directory accepts no script files from this publisher;
-the same code ships in the npm package as \`ryux audit\` for FigCraft files.
+the same code ships in the npm package as \`ryux audit\`.
 
 ${fence}js
 ${code}
