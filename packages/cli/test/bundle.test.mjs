@@ -1094,3 +1094,11 @@ test("the briefs have a character budget too", async () => {
     assert.ok(files[f].length <= SIZE_BUDGETS[f] && SIZE_BUDGETS[f] <= files[f].length * 1.03 + 300, `${f}: ${files[f].length} against ${SIZE_BUDGETS[f]}`);
   }
 });
+
+test("a state for a condition the brief names keeps the task possible, not only announces the failure", () => {
+  // Blind rating 2026-12-02: a set drew "Check-in dan pembatalan perlu koneksi" on a brief that names Wi-Fi that drops,
+  // so a room could be lost because the connection was; the rater called it the most serious fault of any set.
+  const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /the task the screen exists for stays possible while the condition lasts/);
+  assert.match(d, /A state that only announces the failure \("Check-in perlu koneksi"\) leaves the person where the brief said they would be stuck/);
+});
