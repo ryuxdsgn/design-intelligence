@@ -1082,6 +1082,8 @@ test("three paths: the router picks Quick, Standard, or Deep from the request, i
   // and a Build run then read only forms and edge cases, as if they were the whole list: the row comes first.
   assert.match(router, /every module in its row below: in full for Build, Critique, and QA; as briefs for Design, except/);
   assert.match(router, /never move down without saying/);
+  // Owner 2026-12-02: a request to go lighter is followed, except on the three risk signs.
+  assert.match(router, /A request to go lighter is followed, but a payment, an identity check, or an action that cannot be undone stays Deep: say why in one line/);
   assert.match(deliveryGateTemplate(), /^PATH\s+quick \| standard \| deep · the sign in the request/m);
   // One name per size, everywhere an agent reads.
   const all = Object.entries(files).filter(([k]) => k === "SKILL.md" || k === "report.md" || k.startsWith("capabilities/")).map(([, v]) => v).join("\n").replace(/\s+/g, " ");
