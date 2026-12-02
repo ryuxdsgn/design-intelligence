@@ -1025,3 +1025,43 @@ test("five faults a senior designer marked again and again on blind sheets are i
   assert.match(flat("knowledge/interaction.brief.md"), /carries the action for that moment as its primary button/);
   assert.match(flat("knowledge/content.brief.md"), /One form of address across the flow/);
 });
+
+test("a small job builds each screen in one canvas call and sends one screen's fixes together", () => {
+  // Five-screen FigCraft run, 2026-12-01: the same canvas code as a no-skill run, in twice the calls.
+  const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /Build each screen in one canvas call: the whole frame with its sections in one script/);
+  assert.match(d, /the fixes for one screen go in one call/);
+  assert.match(d, /63 canvas calls where a run with no skill sent 29/);
+});
+
+test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
+  // Blind rating notes on three briefs, 2026-11-30 to 2026-12-01: the weak-connection state left out or written as advice.
+  const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /\*\*A condition the brief names is a state on a screen\.\*\*/);
+  assert.match(d, /A sentence of advice .* is not that state/);
+  assert.match(deliveryGateTemplate(), /each condition the brief names, with the frame that shows it/);
+});
+
+test("the router tells every capability to work in whole units, because each call re-reads the conversation", () => {
+  const router = renderFiles()["SKILL.md"].replace(/\s+/g, " ");
+  assert.match(router, /Work in whole units: one call builds a screen, a component, or a file; one call carries that unit's fixes; one look checks it/);
+  assert.match(router, /Every model call re-reads the whole conversation/);
+});
+
+test("every file an agent reads has a character budget, and the bundle is within it", async () => {
+  const { SIZE_BUDGETS } = await import("../dist/validate.js");
+  const files = renderFiles();
+  const read = Object.keys(files).filter((f) => f === "SKILL.md" || f === "report.md" || f.startsWith("capabilities/") || (/^knowledge\/[a-z-]+\.md$/.test(f)));
+  assert.deepEqual(Object.keys(SIZE_BUDGETS).sort(), read.sort());
+  for (const f of read) assert.ok(files[f].length <= SIZE_BUDGETS[f], `${f} is ${files[f].length} characters, over its budget of ${SIZE_BUDGETS[f]}`);
+  // A budget is a ceiling near today's size, not room to grow: at most 3% above the file.
+  for (const f of read) assert.ok(SIZE_BUDGETS[f] <= files[f].length * 1.03 + 300, `${f}: budget ${SIZE_BUDGETS[f]} leaves too much room over ${files[f].length}`);
+});
+
+test("validation fails when a file grows past its budget, and says to make room", () => {
+  const files = renderFiles();
+  const grown = { ...files, "capabilities/design.md": files["capabilities/design.md"] + "x".repeat(5000) };
+  const e = validateBundle(grown).errors.find((x) => x.includes("capabilities/design.md"));
+  assert.ok(e, "no error for a file over its budget");
+  assert.match(e, /over its budget of \d+ characters: cut or merge text before adding more/);
+});

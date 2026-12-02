@@ -50,7 +50,7 @@ One workflow, six stages; each entry point runs the stages it needs.
    structure, not paint; reference screens through the ryux MCP when connected. A small change skips it.
 4. **Evaluate and select**: rate the alternatives against the Frame criteria with evidence
    (RX-PR-09, RX-PR-10); the user picks from options (capabilities/design.md); write the Decision Receipt.
-5. **Build and critique**: design or implement the choice, render, inspect, and fix.
+5. **Build and critique**: design or implement the choice, render, inspect, and fix. Work in whole units: one call builds a screen, a component, or a file; one call carries that unit's fixes; one look checks it. Every model call re-reads the whole conversation, so the same work in twice the calls costs about twice as much (measured 2026-12-01: 104 calls against 53 for the same five screens).
 6. **Verify and deliver**: Hard Gates, the Delivery Gate, honest claims, and a user test plan (RX-UX-12).
    In 5 or 6, a finding rooted in the frame or the choice goes back to stage 2 or 3 (Reconsider an unchosen alternative), with the reason; it is not patched in the build.
 
@@ -148,7 +148,7 @@ UI             PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · point of 
 DESIGN SYSTEM  PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · icon strokes <n>, icon colours <n> (<unbound> unbound), uneven sets <n>, missing variants <n> (<n> not written off), sets without a smallest-width example <n> · library instances <n>, new local <n> (marked <n>), redrawn <n> | not drawn
 ACCESSIBILITY  PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
 RESPONSIVE     PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
-EDGE CASES     PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · then the view × state matrix (RX-EC-01)
+EDGE CASES     PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · each condition the brief names, with the frame that shows it | none named · then the view × state matrix (RX-EC-01)
 CODE QUALITY   PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
 VISUAL QA      PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
 UNSLOP         PASS | FAIL | NOT VERIFIED | N/A  · one-line reason

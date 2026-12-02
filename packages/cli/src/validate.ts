@@ -24,6 +24,38 @@ export function expectedFiles(): string[] {
   ];
 }
 
+/**
+ * Character ceilings for the files an agent reads (owner decision 2026-12-02). Skill text stays in the conversation
+ * and is paid for again on every model call, so a file may not grow without notice: a new rule makes room by cutting
+ * or merging text. Raise a number only with a measured reason in the pull request.
+ */
+export const SIZE_BUDGETS: Record<string, number> = {
+  "SKILL.md": 23500,
+  "capabilities/analyze.md": 9400,
+  "capabilities/analyze-research.md": 5300,
+  "capabilities/design.md": 34100,
+  "capabilities/design-deliver.md": 21700,
+  "capabilities/design-md.md": 14400,
+  "capabilities/build.md": 10000,
+  "capabilities/critique.md": 20900,
+  "capabilities/qa.md": 13800,
+  "report.md": 5800,
+  "knowledge/product.md": 28900,
+  "knowledge/ux.md": 50400,
+  "knowledge/interaction.md": 22100,
+  "knowledge/forms.md": 12100,
+  "knowledge/edge-cases.md": 9000,
+  "knowledge/content.md": 32600,
+  "knowledge/ui.md": 49700,
+  "knowledge/imagery.md": 52900,
+  "knowledge/illustration.md": 26200,
+  "knowledge/design-system.md": 25000,
+  "knowledge/accessibility.md": 16300,
+  "knowledge/responsive.md": 7000,
+  "knowledge/frontend.md": 17800,
+  "knowledge/unslop.md": 31700,
+};
+
 const OLD_NAMES = new RegExp(`\\bryux-(core|${["analyze", "critique", ...SKILLS.map((s) => s.id)].join("|")})\\b`, "g");
 
 export function validateBundle(files: Record<string, string>): BundleReport {
@@ -47,6 +79,10 @@ export function validateBundle(files: Record<string, string>): BundleReport {
   const routerLines = router.split("\n").length;
   if (routerLines > 180) warnings.push(`SKILL.md is ${routerLines} lines; the router is read on every task`);
 
+  for (const [path, max] of Object.entries(SIZE_BUDGETS)) {
+    const size = files[path]?.length ?? 0;
+    if (size > max) errors.push(`${path} is ${size} characters, over its budget of ${max} characters: cut or merge text before adding more`);
+  }
   for (const [path, text] of Object.entries(files)) {
     // Every module path, in backticks or in prose: an agent follows both.
     for (const ref of new Set([...text.matchAll(/(?:knowledge|capabilities)\/[a-z-]+\.md/g)].map((m) => m[0]))) {

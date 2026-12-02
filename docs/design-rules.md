@@ -183,7 +183,7 @@ UI             PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · point of 
 DESIGN SYSTEM  PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · icon strokes <n>, icon colours <n> (<unbound> unbound), uneven sets <n>, missing variants <n> (<n> not written off), sets without a smallest-width example <n> · library instances <n>, new local <n> (marked <n>), redrawn <n> | not drawn
 ACCESSIBILITY  PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
 RESPONSIVE     PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
-EDGE CASES     PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · then the view × state matrix (RX-EC-01)
+EDGE CASES     PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · each condition the brief names, with the frame that shows it | none named · then the view × state matrix (RX-EC-01)
 CODE QUALITY   PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
 VISUAL QA      PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
 UNSLOP         PASS | FAIL | NOT VERIFIED | N/A  · one-line reason
