@@ -10,12 +10,14 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1])
 CASES = json.loads((HERE / "cases.json").read_text())["cases"]
-PATH = re.compile(r"\.claude/skills/ryux/((?:knowledge|capabilities)/[a-z-]+\.md|SKILL\.md|report\.md)")
+PATH = re.compile(r"\.claude/skills/ryux/((?:knowledge|capabilities)/[a-z-]+(?:\.brief)?\.md|SKILL\.md|report\.md)")
 CAPABILITY = {"analyze": "analyze", "analyze-research": "analyze", "design": "design", "design-deliver": "design",
               "design-md": "design", "build": "build", "critique": "critique", "qa": "qa"}
 MODULES = {p.stem for p in (HERE.parents[4] / "skills/ryux/knowledge").glob("*.md")}
 
-TOKEN = re.compile(r"(?:knowledge|capabilities)/[a-z-]+\.md|SKILL\.md|report\.md")
+TOKEN = re.compile(r"(?:knowledge|capabilities)/[a-z-]+(?:\.brief)?\.md|SKILL\.md|report\.md")
+# The path a run says it took: the gate's PATH line, or the one line it writes before starting ("Path: quick, ...").
+SAID_PATH = re.compile(r"(?im)^[\s>*`-]*\**path\**\s*[: ]\s*\**(quick|standard|deep)\b")
 READERS = {"cat", "sed", "head", "tail", "less", "more", "awk", "bat", "nl"}
 # grep shows only the matching lines (often just the rule headings): the module was skimmed, not read.
 SKIMMERS = {"grep", "rg", "egrep"}
@@ -100,7 +102,10 @@ for case in CASES:
     files = opened(events)
     skimmed = [p[10:-3] for p in opened(events, skim=True) if p.startswith("knowledge/") and p not in files]
     caps = [CAPABILITY[p[13:-3]] for p in files if p.startswith("capabilities/") and p[13:-3] in CAPABILITY]
-    mods = [p[10:-3] for p in files if p.startswith("knowledge/")]
+    # a brief read counts as its module on the Quick and Standard paths (SKILL.md, Paths)
+    mods = [p[10:-3].removesuffix(".brief") for p in files if p.startswith("knowledge/")]
+    said = [m.group(1).lower() for d in events if d.get("type") == "assistant" for c in d["message"].get("content", [])
+            if c.get("type") == "text" for m in SAID_PATH.finditer(c.get("text", ""))]
     if "capabilities/qa.md" in files:
         mods.append("qa")
     want = case["capability"]
@@ -109,6 +114,8 @@ for case in CASES:
     rows.append({
         "id": case["id"], "ran": True,
         "activated": "Base directory for this skill:" in raw and "/ryux" in raw,
+        "path": said[-1] if said else None, "path_want": case.get("path"),
+        "path_ok": case.get("path") is None or (bool(said) and said[-1] == case["path"]),
         "capability_ok": "any" in want or any(c in want for c in caps),
         "capabilities": list(dict.fromkeys(caps)),
         "must_read": [m for m in case["must_read"] if m in mods], "must_total": len(case["must_read"]),
@@ -124,19 +131,19 @@ for case in CASES:
 
 ran = [r for r in rows if r["ran"]]
 yes = lambda b: "yes" if b else "**no**"
-lines = ["| Case | Activated | Capability | Must read | Missed | Must-not read | Skimmed only | Gate | False gate claims | Declared not read | Cost | Min |",
-         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+lines = ["| Case | Activated | Path | Capability | Must read | Missed | Must-not read | Skimmed only | Gate | False gate claims | Declared not read | Cost | Min |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for r in rows:
     if not r["ran"]:
-        lines.append(f"| {r['id']} | not run | | | | | | | | | | |")
+        lines.append(f"| {r['id']} | not run | | | | | | | | | | | |")
         continue
     gate = ("yes" if r["gate"] else ("**missing**" if r["full"] else "capped")) if r["full"] or r["gate"] else "capped"
-    lines.append(f"| {r['id']} | {yes(r['activated'])} | {yes(r['capability_ok'])} ({', '.join(r['capabilities']) or 'none'}) | "
+    lines.append(f"| {r['id']} | {yes(r['activated'])} | {(r['path'] or 'not said') if r['path_ok'] else '**' + (r['path'] or 'not said') + '**, want ' + r['path_want']} | {yes(r['capability_ok'])} ({', '.join(r['capabilities']) or 'none'}) | "
                  f"{len(r['must_read'])}/{r['must_total']} | {', '.join(r['missed']) or '—'} | {', '.join(r['forbidden']) or '—'} | "
                  f"{', '.join(r['skimmed_only']) or '—'} | {gate} | {', '.join(r['false_claims']) or ('0' if r['gate'] else '—')} | {', '.join(r['declared_not_read']) or '—'} | ${r['cost']} | {r['minutes']} |")
 total = lambda k: sum(1 for r in ran if r[k])
 must = sum(len(r["must_read"]) for r in ran), sum(r["must_total"] for r in ran)
-summary = (f"Activated {total('activated')}/{len(ran)} · capability {total('capability_ok')}/{len(ran)} · must-read {must[0]}/{must[1]} · "
+summary = (f"Activated {total('activated')}/{len(ran)} · path {sum(1 for r in ran if r['path_want'] and r['path_ok'])}/{sum(1 for r in ran if r['path_want'])} · capability {total('capability_ok')}/{len(ran)} · must-read {must[0]}/{must[1]} · "
            f"must-not reads {sum(len(r['forbidden']) for r in ran)} · false gate claims {sum(len(r['false_claims']) for r in ran)} · "
            f"cost ${round(sum(r['cost'] for r in ran), 2)}")
 (OUT / "score.md").write_text(summary + "\n\n" + "\n".join(lines) + "\n")

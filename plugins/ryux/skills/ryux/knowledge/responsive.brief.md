@@ -2,7 +2,7 @@
 
 Makes layouts hold up at every width: what to prioritize, simplify, reorganize, and stack.
 
-> Brief of `knowledge/responsive.md` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/responsive.md` and search its ID.
+> Brief of `knowledge/responsive.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/responsive.md` and search its ID.
 
 ### RX-RD-01 [Required] [Hard Gate] Stated viewport plus the smallest
 - Do: Check the stated viewport and the smallest supported width, with no horizontal page scroll at either.

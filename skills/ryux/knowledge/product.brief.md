@@ -2,7 +2,7 @@
 
 Turns a vague request into a clear product decision: who it is for, the one job, what is assumed, and which pattern wins, backed by evidence.
 
-> Brief of `knowledge/product.md` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/product.md` and search its ID.
+> Brief of `knowledge/product.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/product.md` and search its ID.
 
 ### RX-PR-01 [Required] State the context first
 - Do: Before designing, write down the user, their task, the business goal, the design intent (what the user must understand, feel, and do), the information that matters, the primary action, the constraints, and what success looks like.

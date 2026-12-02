@@ -2,7 +2,7 @@
 
 Structures screens and flows so people find their way: information architecture, navigation, grouping, and progressive disclosure.
 
-> Brief of `knowledge/ux.md` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/ux.md` and search its ID.
+> Brief of `knowledge/ux.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/ux.md` and search its ID.
 
 ### RX-UX-01 [Required] Structure from the user's goal
 - Do: Choose the information architecture and pattern from what users come to do and how they look for it. Keep together what the user checks together, and show each fact once.

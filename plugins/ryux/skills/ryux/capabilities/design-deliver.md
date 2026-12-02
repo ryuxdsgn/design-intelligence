@@ -182,7 +182,7 @@ return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixe
      as a spec (RX-UI-11: trigger, properties, duration in ms, easing, what reduced motion shows),
      the truncation rule for each text that can overflow, and each component's code name.
    - Test plan: for a new flow or a consequential change, write the usability test plan (RX-UX-12);
-     skip it for a small change or when the user says so. Suggest that the team watch the sessions,
+     skip it on the Quick path or when the user says so. Suggest that the team watch the sessions,
      so what users show becomes shared knowledge rather than one person's report.
    - Rationale (RX-PR-14): five to seven lines, one per shaping decision (direction and concept,
      weight carrier, section order, palette, type, where the primary action sits, what was cut):
@@ -200,7 +200,7 @@ return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixe
      say so and call it a judgment call (evidence None). It goes in the final message,
      before the gate.
    - Annotations on the canvas (none when the brief says no notes or documentation: design.md, "A limit the brief
-     sets"; the same content goes in the final message): when the design is made in a design tool (Figma, pen.dev, Penpot,
+     sets"; the same content goes in the final message; on the Standard path only when asked): when the design is made in a design tool (Figma, pen.dev, Penpot,
      Framer, or another), annotate three to five of those decisions beside the frames, in plain
      language, one or two sentences each: what was decided, why, and the UX principle behind it by
      name ("The main button sits low, in thumb reach: Fitts's law, a large target close to the thumb

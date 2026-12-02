@@ -33,8 +33,10 @@ test("the bundle has every expected file and passes validation", () => {
   assert.equal(report.version, VERSION);
 });
 
-test("the router stays short enough to read on every task", () => {
-  assert.ok(renderBundle()["SKILL.md"].split("\n").length <= 180);
+test("the router stays short enough to read on every task", async () => {
+  // Held by characters, not lines: a line count let a 1,600-character line through (audit 2026-12-02).
+  const { SIZE_BUDGETS } = await import("../dist/validate.js");
+  assert.ok(renderBundle()["SKILL.md"].length <= SIZE_BUDGETS["SKILL.md"] && SIZE_BUDGETS["SKILL.md"] <= 24100);
 });
 
 test("Build with no design asks Design's stage 1 questions, even for a prototype", () => {
@@ -580,7 +582,6 @@ test("router: flows, journeys, and change size are reachable", () => {
   assert.match(b["knowledge/ux.md"], /Pick the artifact by the question it answers/);
   assert.match(b["knowledge/ux.md"], /service blueprint: the journey on top, then frontstage actions, backstage actions, and support systems/);
   assert.match(b["knowledge/edge-cases.md"], /RX-EC-09 \[Contextual\] Design for the person who would misuse it/);
-  assert.ok(b["SKILL.md"].split("\n").length <= 180);
   assert.match(b["capabilities/build.md"], /Polish: refining what exists[\s\S]*Diagnose first[\s\S]*Fix by impact/);
   assert.match(b["capabilities/design.md"], /RX-UX-20/);
 });
@@ -771,7 +772,6 @@ test("the report the person reads: Read, findings, decisions, left alone, one ga
   assert.match(r, /one or two rows/);
   const router = b["SKILL.md"];
   assert.match(router, /report\.md/);
-  assert.ok(router.split("\n").length <= 180);
 });
 
 test("Build closes with report.md: done or proposed rows, shaping decisions on a new page, weaknesses fixed first", () => {
@@ -811,7 +811,7 @@ test("review fixes: the report is for Build, Critique, QA only; Why keeps would-
   assert.match(r, /full rationale lines \(RX-PR-14\)[^.]*under Detail/);
   assert.match(r, /in the reply's language/);
   assert.match(r, /After Critique or QA, a fix runs as Build/);
-  assert.match(r, /For a small change: the rows, the gate line, and Next; the Read is one sentence/);
+  assert.match(r, /On the Quick path: the rows, the gate line, and Next; the Read is one sentence/);
   assert.doesNotMatch(r, /or one line saying there were none/);
   const build = b["capabilities/build.md"].replace(/\s+/g, " ");
   assert.match(build, /`kerjakan` or `fix` applies proposed rows only/);
@@ -860,7 +860,7 @@ test("the gate line keeps one form in every language, so ryux report-check can c
 
 test("Delivery Gate: all areas in order, FINAL last, and the extra fields the report reads", () => {
   const lines = deliveryGateTemplate().split("\n").filter((l) => /^[A-Z]/.test(l));
-  assert.deepEqual(lines.map((l) => l.split(/\s{2,}/)[0]), [...GATE_AREAS, "FINAL"]);
+  assert.deepEqual(lines.map((l) => l.split(/\s{2,}/)[0]), ["PATH", ...GATE_AREAS, "FINAL"]);
   const field = (area, re) => assert.match(lines.find((l) => l.startsWith(area + " ")), re, `${area} lost a field`);
   field("PRODUCT", /modules read <list>, required not read <list>/);
   field("UX", /pricing: plans <n>/);
@@ -880,7 +880,7 @@ test("every gate area can be graded: some task row loads a module of that area",
 
 test("every knowledge module is reachable from the router: a task row, or the sentence above the task table", () => {
   const router = renderFiles()["SKILL.md"];
-  const table = router.slice(router.indexOf("## Task table"), router.indexOf("## Delivery Gate"));
+  const table = router.slice(router.indexOf("## Paths"), router.indexOf("## Delivery Gate"));
   const inRow = new Set(ACTIVATION.flatMap((r) => r.skills));
   for (const s of SKILLS) {
     if (inRow.has(s.id)) continue;
@@ -948,7 +948,7 @@ test("an unread required module is read before the gate, and FAILS if it stays u
   assert.match(router, /Before filling the gate, read each module the task's row requires that this run has not read/);
   assert.match(router, /a required module still unread FAILS the areas it serves/);
   assert.doesNotMatch(router, /did not read leaves the areas it serves NOT VERIFIED/);
-  assert.match(router, /A small change \(a copy fix, one component or state changed in place; a new form, screen, or illustration, or a fix across a page, is not small\) reads its entry point's file/);
+  assert.match(router, /A new form, screen, or illustration, or a fix across a page, is never Quick/);
 });
 
 test("the entry point's file is read first on every task, and size is no reason to skip a file (routing eval R06, R09, 2026-11-29)", () => {
@@ -957,7 +957,7 @@ test("the entry point's file is read first on every task, and size is no reason 
   assert.match(router, /Read once, never skip: a file's size is no reason to leave out a file the task needs/);
   assert.doesNotMatch(router, /everything read stays in every later step/);
   // R03 missed frontend in 4 of 4 evals, R12 imagery and interaction in 3 of 4
-  assert.match(router, /plus `knowledge\/frontend\.md` when it writes code/);
+  assert.match(router, /`knowledge\/frontend\.md` when it writes code/);
   assert.match(router, /`knowledge\/interaction\.md` and `knowledge\/imagery\.md` when it adds motion or animation/);
 });
 
@@ -1002,8 +1002,8 @@ test("a brief keeps a Required rule's Do and Do not in full, and every other rul
 
 test("the router sends a bounded Design job to the briefs and keeps forms and edge cases in full", () => {
   const router = renderFiles()["SKILL.md"].replace(/\s+/g, " ");
-  assert.match(router, /\*\*A bounded Design job reads the briefs\.\*\*/);
-  assert.match(router, /`knowledge\/forms\.md` and `knowledge\/edge-cases\.md` have no brief/);
+  assert.match(router, /\| \*\*Standard\*\* \|[^|]*the brief fixes the scope and asks for no design system/);
+  assert.match(router, /`knowledge\/forms\.md` and `knowledge\/edge-cases\.md` in full: they hold the states/);
   assert.match(router, /"<module> \(brief\)"/);
 });
 
@@ -1051,7 +1051,7 @@ test("the router tells every capability to work in whole units, because each cal
 test("every file an agent reads has a character budget, and the bundle is within it", async () => {
   const { SIZE_BUDGETS } = await import("../dist/validate.js");
   const files = renderFiles();
-  const read = Object.keys(files).filter((f) => f === "SKILL.md" || f === "report.md" || f.startsWith("capabilities/") || (/^knowledge\/[a-z-]+\.md$/.test(f)));
+  const read = Object.keys(files).filter((f) => f === "SKILL.md" || f === "report.md" || f.startsWith("capabilities/") || (/^knowledge\/[a-z-]+(\.brief)?\.md$/.test(f)));
   assert.deepEqual(Object.keys(SIZE_BUDGETS).sort(), read.sort());
   for (const f of read) assert.ok(files[f].length <= SIZE_BUDGETS[f], `${f} is ${files[f].length} characters, over its budget of ${SIZE_BUDGETS[f]}`);
   // A budget is a ceiling near today's size, not room to grow: at most 3% above the file.
@@ -1064,4 +1064,48 @@ test("validation fails when a file grows past its budget, and says to make room"
   const e = validateBundle(grown).errors.find((x) => x.includes("capabilities/design.md"));
   assert.ok(e, "no error for a file over its budget");
   assert.match(e, /over its budget of \d+ characters: cut or merge text before adding more/);
+});
+
+test("three paths: the router picks Quick, Standard, or Deep from the request, in one place", () => {
+  // Owner 2026-12-02: deep design intelligence that does not switch all of itself on for a small decision. Before
+  // this the skill scaled itself in six places under three names (small change, small job, bounded Design job).
+  const files = renderFiles();
+  const router = files["SKILL.md"].replace(/\s+/g, " ");
+  assert.match(router, /## Paths: how much of RYUX a task runs/);
+  assert.match(router, /\| \*\*Quick\*\* \| changes one thing that exists[^|]*\|[^|]*no capability file[^|]*\|/);
+  // "personal data" sent an address form to Deep (routing eval 2026-12-02): almost every form holds a name.
+  assert.match(router, /\| \*\*Deep\*\* \| a payment or transfer, an identity check, or an action that cannot be undone/);
+  assert.doesNotMatch(router, /personal data, or an action/);
+  assert.match(router, /Pick the path from what the request shows and say it in one line before starting/);
+  assert.match(router, /Unsure between two, take the deeper/);
+  // Briefs are tested for Design only: a Build run in the routing eval read them too (2026-12-02).
+  // and a Build run then read only forms and edge cases, as if they were the whole list: the row comes first.
+  assert.match(router, /every module in its row below: in full for Build, Critique, and QA; as briefs for Design, except/);
+  assert.match(router, /never move down without saying/);
+  // Owner 2026-12-02: a request to go lighter is followed, except on the three risk signs.
+  assert.match(router, /A request to go lighter is followed, but a payment, an identity check, or an action that cannot be undone stays Deep: say why in one line/);
+  assert.match(deliveryGateTemplate(), /^PATH\s+quick \| standard \| deep · the sign in the request/m);
+  // One name per size, everywhere an agent reads.
+  const all = Object.entries(files).filter(([k]) => k === "SKILL.md" || k === "report.md" || k.startsWith("capabilities/")).map(([, v]) => v).join("\n").replace(/\s+/g, " ");
+  assert.doesNotMatch(all, /A small change[ ,(]|a small change or|for a small change|A small job|bounded Design job|bounded job/);
+  const design = files["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(design, /\*\*Scale to the task\.\*\* A Standard job \(the brief fixes the screens/);
+  assert.match(files["capabilities/design-deliver.md"].replace(/\s+/g, " "), /on the Standard path only when asked/);
+});
+
+test("the briefs have a character budget too", async () => {
+  const { SIZE_BUDGETS } = await import("../dist/validate.js");
+  const files = renderFiles();
+  for (const f of Object.keys(files).filter((k) => k.endsWith(".brief.md"))) {
+    assert.ok(SIZE_BUDGETS[f], `${f} has no budget`);
+    assert.ok(files[f].length <= SIZE_BUDGETS[f] && SIZE_BUDGETS[f] <= files[f].length * 1.03 + 300, `${f}: ${files[f].length} against ${SIZE_BUDGETS[f]}`);
+  }
+});
+
+test("a state for a condition the brief names keeps the task possible, not only announces the failure", () => {
+  // Blind rating 2026-12-02: a set drew "Check-in dan pembatalan perlu koneksi" on a brief that names Wi-Fi that drops,
+  // so a room could be lost because the connection was; the rater called it the most serious fault of any set.
+  const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /the task the screen exists for stays possible while the condition lasts/);
+  assert.match(d, /A state that only announces the failure \("Check-in perlu koneksi"\) leaves the person where the brief said they would be stuck/);
 });

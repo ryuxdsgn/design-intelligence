@@ -72,7 +72,10 @@ export function activationTable(): string {
 
 export function deliveryGateTemplate(): string {
   const width = Math.max(...GATE_AREAS.map((a) => a.length), "FINAL".length) + 2;
-  const lines = [...GATE_AREAS, "FINAL"].map((a) =>
+  const lines = ["PATH", ...GATE_AREAS, "FINAL"].map((a) =>
+    a === "PATH"
+      ? `${a.padEnd(width)}quick | standard | deep · the sign in the request`
+      :
     a === "FINAL"
       ? `${a.padEnd(width)}PASS | FAIL | NOT VERIFIED`
       : a === "UI"
@@ -123,9 +126,19 @@ ${LEVELS}
 
 ${hardGatesBrief()}
 
-## Task table: which knowledge to read
+## Paths: how much of RYUX a task runs
 
-A small change (a copy fix, one component or state changed in place; a new form, screen, or illustration, or a fix across a page, is not small) reads its entry point's file and only the module it touches, plus unslop for visual work; any other task reads its row, plus \`knowledge/frontend.md\` when it writes code, \`knowledge/content.md\` whenever it writes interface copy (a screen with words counts), \`knowledge/interaction.md\` and \`knowledge/imagery.md\` when it adds motion or animation, \`knowledge/imagery.md\` when it has photos, illustration, 3D, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and \`knowledge/illustration.md\` when it draws illustration, a mascot, or custom icons: **A bounded Design job reads the briefs.** When the brief fixes the number of screens and asks for no design system or component library, read \`knowledge/<module>.brief.md\` in place of each module in the task's row that has one: the Required rules in full, every other rule as one line. \`knowledge/forms.md\` and \`knowledge/edge-cases.md\` have no brief: read them in full, they hold the states. Open a full module only for a rule whose line applies to what you are drawing and whose detail you need (search its ID). In the gate, list them under modules read as "<module> (brief)"; for such a job that counts as the module read. Measured on two five-screen briefs (2026-12-01, three runs each way): blind ratings level with full reading (28.67 and 28.67, 31.0 and 30.0 of 35) at 19% and 29% less cost; with forms and edge cases as briefs too, two of three runs left a required state out.
+Pick the path from what the request shows and say it in one line before starting ("Path: standard").
+
+| Path | The request | Read | Do | Verify |
+| --- | --- | --- | --- | --- |
+| **Quick** | changes one thing that exists: a text, a component, a state, a display bug | this file and the brief of the module it touches (\`knowledge/<module>.brief.md\`; the module where it has none), plus the unslop brief for visual work; no capability file | make the change and check that unit | the Hard Gates and the gate areas it can affect; the rest N/A, one line each |
+| **Standard** | a new screen, form, page, or feature; the brief fixes the scope and asks for no design system | the entry point's file and every module in its row below: in full for Build, Critique, and QA; as briefs for Design, except \`knowledge/forms.md\` and \`knowledge/edge-cases.md\` in full: they hold the states | stages 1, 2, 5, and 6; Explore only when the brief leaves the solution open | the full gate, scaled to the brief |
+| **Deep** | a payment or transfer, an identity check, or an action that cannot be undone; a new product or a new look; a redesign; a design system or component library; or the user asks for depth | the entry point's file and its row's modules in full | all six stages | the full gate and a user test plan |
+
+Unsure between two, take the deeper. Move up when the work grows and say so; never move down without saying. A request to go lighter is followed, but a payment, an identity check, or an action that cannot be undone stays Deep: say why in one line. A new form, screen, or illustration, or a fix across a page, is never Quick. On any path the row grows: \`knowledge/frontend.md\` when it writes code, \`knowledge/content.md\` whenever it writes interface copy (a screen with words counts), \`knowledge/interaction.md\` and \`knowledge/imagery.md\` when it adds motion or animation, \`knowledge/imagery.md\` when it has photos, illustration, 3D, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and \`knowledge/illustration.md\` when it draws illustration, a mascot, or custom icons. A brief holds the Required rules in full and every other rule as one line; open the module for a rule whose detail you need (search its ID). In the gate, list a brief as "<module> (brief)"; on Quick and Standard that counts as the module read.
+
+## Task table: which knowledge to read
 
 ${activationTable()}
 
@@ -240,7 +253,7 @@ function briefModule(id: string): string {
       ? `### ${r.id} ${tag(r)} ${r.title}\n- Do: ${r.do}\n- Do not: ${r.dont}\n`
       : `### ${r.id} ${tag(r)} ${r.title}: ${firstSentence(r.do)}`,
   );
-  return `# ${s.label}\n\n${s.pitch ? `${s.pitch}\n\n` : ""}> Brief of \`knowledge/${id}.md\` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open \`knowledge/${id}.md\` and search its ID.\n\n${rules.join("\n")}`;
+  return `# ${s.label}\n\n${s.pitch ? `${s.pitch}\n\n` : ""}> Brief of \`knowledge/${id}.md\` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open \`knowledge/${id}.md\` and search its ID.\n\n${rules.join("\n")}`;
 }
 
 /** The single installable skill: relative path -> file content. */

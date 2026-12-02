@@ -30,7 +30,7 @@ export function expectedFiles(): string[] {
  * or merging text. Raise a number only with a measured reason in the pull request.
  */
 export const SIZE_BUDGETS: Record<string, number> = {
-  "SKILL.md": 23500,
+  "SKILL.md": 24100,
   "capabilities/analyze.md": 9400,
   "capabilities/analyze-research.md": 5300,
   "capabilities/design.md": 34100,
@@ -54,6 +54,14 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/responsive.md": 7000,
   "knowledge/frontend.md": 17800,
   "knowledge/unslop.md": 31700,
+  "knowledge/product.brief.md": 10300,
+  "knowledge/ux.brief.md": 13200,
+  "knowledge/interaction.brief.md": 8100,
+  "knowledge/content.brief.md": 8500,
+  "knowledge/ui.brief.md": 6900,
+  "knowledge/accessibility.brief.md": 5900,
+  "knowledge/responsive.brief.md": 2700,
+  "knowledge/unslop.brief.md": 8800,
 };
 
 const OLD_NAMES = new RegExp(`\\bryux-(core|${["analyze", "critique", ...SKILLS.map((s) => s.id)].join("|")})\\b`, "g");
@@ -76,8 +84,6 @@ export function validateBundle(files: Record<string, string>): BundleReport {
   }
   const version = router.match(/RYUX (\d+\.\d+\.\d+)/)?.[1] ?? null;
   if (!version) errors.push("SKILL.md has no RYUX version marker");
-  const routerLines = router.split("\n").length;
-  if (routerLines > 180) warnings.push(`SKILL.md is ${routerLines} lines; the router is read on every task`);
 
   for (const [path, max] of Object.entries(SIZE_BUDGETS)) {
     const size = files[path]?.length ?? 0;

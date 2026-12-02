@@ -2,7 +2,7 @@
 
 Stops generic AI output before it ships: no invented numbers or people, decoration with a purpose, and honest claims.
 
-> Brief of `knowledge/unslop.md` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/unslop.md` and search its ID.
+> Brief of `knowledge/unslop.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/unslop.md` and search its ID.
 
 ### RX-AS-01 [Required] [Hard Gate] Only real numbers
 - Do: Show counts, ratings, growth, and statistics only with a real source; otherwise leave them out or mark [REAL DATA].
