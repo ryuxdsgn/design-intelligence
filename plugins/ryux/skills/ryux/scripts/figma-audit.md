@@ -100,6 +100,8 @@ if (e.n.layoutMode && e.n.layoutMode !== "NONE")
 return false; // an auto layout section placed on the screen
 if (byScale(parent))
 return false;
+if (parent !== frame && /^(RECTANGLE|ELLIPSE|LINE|VECTOR|POLYGON|STAR|BOOLEAN_OPERATION)$/.test(e.n.type))
+return false;
 const b = box(e.n);
 return !(b.width >= fbox.width * 0.9 && b.height >= fbox.height * 0.9);
 });

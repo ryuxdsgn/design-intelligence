@@ -661,6 +661,18 @@ test("construction: blocks placed along a scale (a timeline's bookings) are not 
   const board = node("FRAME", "Content", [0, 100, 390, 600], { layoutMode: "VERTICAL" }, [track(300), track(340), track(380)]);
   assert.deepEqual(rules(await audit([screen("01", [board], { layoutMode: "VERTICAL" })])), []);
   // six buttons at even steps in a frame without auto layout: still loose
-  const row = node("FRAME", "Aksi", [16, 300, 358, 44], { layoutMode: "NONE" }, Array.from({ length: 6 }, (_, i) => node("RECTANGLE", `Tombol ${i}`, [16 + i * 58, 300, 50, 44], { fills: [ink] })));
+  const row = node("FRAME", "Aksi", [16, 300, 358, 44], { layoutMode: "NONE" }, Array.from({ length: 6 }, (_, i) => node("FRAME", `Tombol ${i}`, [16 + i * 58, 300, 50, 44], { fills: [ink], layoutMode: "NONE" })));
   assert.deepEqual(rules(await audit([screen("02", [node("FRAME", "Content", [0, 100, 390, 600], { layoutMode: "VERTICAL" }, [row])], { layoutMode: "VERTICAL" })])), ["fail RX-DS-12"]);
+});
+
+test("construction: the strokes of a drawn graphic in its own frame are not loose layers", async () => {
+  // Three runs, 2026-12-02: RX-DS-12 failed on "Centang" (a check mark's strokes in each checkbox), "Lintasan" and
+  // "Garis" (a progress track with its fill and markers); one run rebuilt its timeline and ran the audit four times.
+  const check = (y) => node("FRAME", "Centang", [16, y, 20, 20], { layoutMode: "NONE" }, [node("VECTOR", "garis 1", [20, y + 8, 5, 5]), node("VECTOR", "garis 2", [24, y + 5, 9, 9])]);
+  const track = node("FRAME", "Lintasan", [16, 300, 358, 12], { layoutMode: "NONE" }, [node("RECTANGLE", "jalur", [16, 304, 358, 4], { fills: [ink] }), node("RECTANGLE", "isi", [16, 304, 120, 4], { fills: [ink] }), node("ELLIPSE", "titik", [130, 300, 12, 12], { fills: [ink] })]);
+  const content = node("FRAME", "Content", [0, 100, 390, 600], { layoutMode: "VERTICAL" }, [check(120), check(160), check(200), track]);
+  assert.deepEqual(rules(await audit([screen("01", [content], { layoutMode: "VERTICAL" })])), []);
+  // shapes placed straight on the screen are still loose: the screen itself is not a graphic
+  const cards = Array.from({ length: 6 }, (_, i) => node("RECTANGLE", `Kartu ${i}`, [16, 100 + i * 110, 358, 96], { fills: [ink] }));
+  assert.deepEqual(rules(await audit([screen("02", cards, { layoutMode: "NONE" })])), ["fail RX-DS-12"]);
 });

@@ -884,6 +884,12 @@ pub fn audit(input: &Value) -> Value {
                 if !layout_none(e.n) || by_scale(parent) {
                     return false;
                 }
+                // a drawn graphic: shapes inside a frame of their own (a check mark's strokes, a progress track with its
+                // fill and markers). Auto layout places the frame; its strokes are not loose layers. Shapes put straight
+                // on the screen still are.
+                if parent != frame && matches!(t.ty(e.n), "RECTANGLE" | "ELLIPSE" | "LINE" | "VECTOR" | "POLYGON" | "STAR" | "BOOLEAN_OPERATION") {
+                    return false;
+                }
                 let b = t.bx(e.n);
                 !(b.w >= fbox.w * 0.9 && b.h >= fbox.h * 0.9)
             })
