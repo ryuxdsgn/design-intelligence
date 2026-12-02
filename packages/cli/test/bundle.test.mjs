@@ -1073,7 +1073,9 @@ test("three paths: the router picks Quick, Standard, or Deep from the request, i
   const router = files["SKILL.md"].replace(/\s+/g, " ");
   assert.match(router, /## Paths: how much of RYUX a task runs/);
   assert.match(router, /\| \*\*Quick\*\* \| changes one thing that exists[^|]*\|[^|]*no capability file[^|]*\|/);
-  assert.match(router, /\| \*\*Deep\*\* \| money, identity, personal data, or an action that cannot be undone/);
+  // "personal data" sent an address form to Deep (routing eval 2026-12-02): almost every form holds a name.
+  assert.match(router, /\| \*\*Deep\*\* \| a payment or transfer, an identity check, or an action that cannot be undone/);
+  assert.doesNotMatch(router, /personal data, or an action/);
   assert.match(router, /Pick the path from what the request shows and say it in one line before starting/);
   assert.match(router, /Unsure between two, take the deeper/);
   // Briefs are tested for Design only: a Build run in the routing eval read them too (2026-12-02).
