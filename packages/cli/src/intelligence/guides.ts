@@ -157,7 +157,7 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    Build as a recreate (capabilities/build.md, step 2). Understand before you design. When the task
    redesigns or improves what exists, list what works and keep it; change only what has a named
    problem (RX-UX-10).
-   **Modules.** Read the modules the task needs from the task table before deciding anything, for example ux,
+   **Modules.** Read the modules the task needs from the task table, as its path says (briefs on Standard), before deciding anything, for example ux,
    interaction, forms, and content for a form, or ui and responsive for a layout; for any surface
    with a visual direction, ui and unslop as well. The rules shape the first idea, not only the
    review of it. capabilities/design-deliver.md is not one of them: open it at stage 6, once the screens are
@@ -252,9 +252,9 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    in one three-screen FigCraft run (2026-11-23), a library built before the first screen, prototype links, 19
    annotations, 13 screenshots, and four audits made the run three times the cost of a run without RYUX, and none of it
    showed in the screens people judged. In a five-screen FigCraft run (2026-12-01), RYUX wrote the same amount of
-   canvas code as a run with no skill (121,000 and 117,000 characters) but sent it in 63 canvas calls where a run
-   with no skill sent 29, 32 of them under 1,500 characters; the run took 104 model calls against 53, and that
-   doubling was the larger part of a cost 2.2 times the no-skill run.
+   canvas code as a run with no skill but sent it in 63 canvas calls where a run
+   with no skill sent 29; the run took 104 model calls against 53, and that
+   doubling was most of a cost 2.2 times the no-skill run.
    **A condition the brief names is a state on a screen.** When the brief says where the product is used or what
    fails there (a signal that drops, Wi-Fi that cuts out, a queue that moves while the person waits), draw that
    condition as a state on the screen that shows the live figure or takes the action: what the person sees when it
@@ -308,8 +308,7 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    fake" is not a reason to draw them; drawn, vector, or typographic art is the fallback for no tool only, and counts as
    stand-in in the gate. The rest (concepts per genre, crops, labels) is RX-UI-21 in knowledge/illustration.md and
    knowledge/imagery.md (Content art): read both before the first list frame. Illustration follows a written style, is
-   made as one set, and shows its meaning (RX-UI-17, RX-UI-18, RX-UI-24). Read knowledge/content.md before
-   writing the screens' words, and check them before the gate: one job per line, no helper text that repeats its label (RX-CD-18).
+   made as one set, and shows its meaning (RX-UI-17, RX-UI-18, RX-UI-24). Read knowledge/content.md, or its brief on the Standard path, before writing the screens' words, and check them before the gate: one job per line, no helper text that repeats its label (RX-CD-18).
    **Building a component library** (RX-DS-07 to RX-DS-12): write the contract first (RX-DS-06),
    then variables (primitives, semantic roles, modes), then components. In Figma, building needs the
    Figma MCP with \`use_figma\` (the remote server and a Full seat); without it, build in pen.dev or

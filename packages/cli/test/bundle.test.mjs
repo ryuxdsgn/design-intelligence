@@ -1128,3 +1128,10 @@ test("the three Figma listings live in scripts/, and the delivery guide points a
   }
   assert.ok(expectedFiles().includes("scripts/open-rules.md"));
 });
+
+test("the Design guide's module pointers agree with the router's paths: briefs on Standard", () => {
+  // Review 2026-12-02: the router said briefs while design.md said "Read knowledge/content.md", the full 32,000-character module.
+  const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /Read the modules the task needs from the task table, as its path says \(briefs on Standard\), before deciding anything/);
+  assert.match(d, /Read knowledge\/content\.md, or its brief on the Standard path, before writing the screens' words/);
+});
