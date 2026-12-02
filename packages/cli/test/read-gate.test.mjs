@@ -84,3 +84,29 @@ test("install --agent claude --hook adds the read gate as a PreToolUse hook; rem
   assert.deepEqual(s.hooks.PreToolUse, [mine]);
   rmSync(dir, { recursive: true, force: true });
 });
+
+test("read-gate --hook counts a module's brief, read whole, as that module read", () => {
+  // The router sends a bounded Design job to knowledge/<module>.brief.md; the gate used not to see those reads at all.
+  const dir = mkdtempSync(join(tmpdir(), "ryux-rg-"));
+  const skill = join(dir, "skills", "ryux");
+  const briefed = CANVAS_READS.filter((p) => ["knowledge/ui.md", "knowledge/accessibility.md", "knowledge/content.md", "knowledge/unslop.md"].includes(p));
+  assert.equal(briefed.length, 4);
+  for (const p of ["SKILL.md", ...CANVAS_READS, ...briefed.map((p) => p.replace(/\.md$/, ".brief.md"))]) {
+    mkdirSync(dirname(join(skill, p)), { recursive: true });
+    writeFileSync(join(skill, p), Array.from({ length: p.endsWith(".brief.md") ? 20 : 50 }, (_, i) => `line ${i + 1}`).join("\n") + "\n");
+  }
+  let n = 0;
+  const read = (p, extra = {}) => JSON.stringify({ type: "assistant", message: { content: [{ type: "tool_use", id: `t${++n}`, name: "Read", input: { file_path: join(skill, p), ...extra } }] } });
+  const transcript = join(dir, "t.jsonl");
+  const hook = () => run(dir, ["read-gate", "--hook"], JSON.stringify({ transcript_path: transcript, tool_name: "mcp__plugin_figma_figma__use_figma", tool_input: { code: "figma.createFrame()" } }));
+  const asRead = (p) => (briefed.includes(p) ? p.replace(/\.md$/, ".brief.md") : p);
+
+  writeFileSync(transcript, [read("SKILL.md"), ...CANVAS_READS.map((p) => read(asRead(p)))].join("\n"));
+  assert.equal(hook().code, 0, "briefs read whole satisfy the gate");
+
+  writeFileSync(transcript, [read("SKILL.md"), ...CANVAS_READS.map((p) => read(asRead(p), p === "knowledge/ui.md" ? { offset: 1, limit: 5 } : {}))].join("\n"));
+  const r = hook();
+  assert.equal(r.code, 2, "a brief read in part does not");
+  assert.match(r.stderr, /knowledge\/ui\.brief\.md \(5 of 20 lines read\)/);
+  rmSync(dir, { recursive: true, force: true });
+});
