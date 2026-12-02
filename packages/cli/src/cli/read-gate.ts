@@ -61,7 +61,7 @@ export function readsFromTranscript(jsonl: string, tool: string, toolInput: Reco
     if (u.name === "Skill" && /(^|:)ryux$/.test(String(u.input?.skill ?? ""))) loaded = true;
     if (u.name !== "Read" || (u.id && failed.has(u.id))) continue;
     const path = String(u.input?.file_path ?? "");
-    const m = /^(.*\/ryux)\/((?:knowledge|capabilities)\/[\w-]+\.md|SKILL\.md)$/.exec(path);
+    const m = /^(.*\/ryux)\/((?:knowledge|capabilities)\/[\w-]+(?:\.brief)?\.md|SKILL\.md)$/.exec(path);
     if (!m) continue;
     if (m[2] === "SKILL.md") loaded = true;
     if (!folder) folder = m[1];
@@ -70,9 +70,15 @@ export function readsFromTranscript(jsonl: string, tool: string, toolInput: Reco
     const limit = Number(u.input?.limit ?? 2000) || 2000;
     reads.push({ path: m[2], lines: lineCount(path), ranges: [[start, start + limit - 1]] });
   }
+  // A bounded Design job reads knowledge/<module>.brief.md in place of the module (SKILL.md, task table): when the
+  // run opened a module's brief and not the module, the brief is the file it must have read whole.
+  const required = CANVAS_READS.map((r) => {
+    const brief = r.replace(/\.md$/, ".brief.md");
+    return !reads.some((x) => x.path === r) && reads.some((x) => x.path === brief) ? brief : r;
+  });
   // A required file the run never opened still needs its length, so the message can name it.
-  for (const r of CANVAS_READS) if (folder && !reads.some((x) => x.path === r)) reads.push({ path: r, lines: lineCount(join(folder, r)), ranges: [] });
-  return { skillLoaded: loaded && Boolean(folder), write: canvasWrite(tool, toolInput), required: CANVAS_READS, reads };
+  for (const r of required) if (folder && !reads.some((x) => x.path === r)) reads.push({ path: r, lines: lineCount(join(folder, r)), ranges: [] });
+  return { skillLoaded: loaded && Boolean(folder), write: canvasWrite(tool, toolInput), required, reads };
 }
 
 export function runReadGate(argv: string[]): void {
