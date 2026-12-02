@@ -119,12 +119,12 @@ Optional sources (the ryux MCP, Figma, a browser, screenshots, other reference l
 
 ## Paths: how much of RYUX a task runs
 
-Pick the path from what the request shows and say it in one line before starting.
+Pick the path from what the request shows and say it in one line before starting ("Path: standard").
 
 | Path | The request | Read | Do | Verify |
 | --- | --- | --- | --- | --- |
 | **Quick** | changes one thing that exists: a text, a component, a state, a display bug | this file and the brief of the module it touches (`knowledge/<module>.brief.md`; the module where it has none), plus the unslop brief for visual work; no capability file | make the change and check that unit | the Hard Gates and the gate areas it can affect; the others N/A, one line each |
-| **Standard** | a new screen, form, page, or feature; the brief fixes the scope and asks for no design system | the entry point's file and its row below; a Design job reads the row's briefs in place of the modules, and `knowledge/forms.md` and `knowledge/edge-cases.md` in full: they hold the states | stages 1, 2, 5, and 6; Explore only when the brief leaves the solution open | the full gate, scaled to the brief's scope |
+| **Standard** | a new screen, form, page, or feature; the brief fixes the scope and asks for no design system | the entry point's file and its row below; Design reads the row's briefs in place of the modules (Build, Critique, and QA read the modules), and `knowledge/forms.md` and `knowledge/edge-cases.md` in full: they hold the states | stages 1, 2, 5, and 6; Explore only when the brief leaves the solution open | the full gate, scaled to the brief's scope |
 | **Deep** | money, identity, personal data, or an action that cannot be undone; a new product or a new look; a redesign; a design system or component library; or the user asks for depth | the entry point's file and its row's modules in full | all six stages | the full gate and a user test plan |
 
 Unsure between two, take the deeper. Move up when the work grows and say so; never move down without saying. A new form, screen, or illustration, or a fix across a page, is never Quick. On any path the row grows with the work: `knowledge/frontend.md` when it writes code, `knowledge/content.md` whenever it writes interface copy (a screen with words counts), `knowledge/interaction.md` and `knowledge/imagery.md` when it adds motion or animation, `knowledge/imagery.md` when it has photos, illustration, 3D, an expressive surface, or items that carry their own art (events, books, music, dishes, places), and `knowledge/illustration.md` when it draws illustration, a mascot, or custom icons. A brief holds the Required rules in full and every other rule as one line; open the module for a rule whose detail you need (search its ID). In the gate, list a brief as "<module> (brief)"; on Quick and Standard that counts as the module read.
