@@ -471,11 +471,22 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
             if a.layers.iter().filter(|(m, _)| t.ty(*m) == "TEXT" && t.chars(*m).trim() == name).count() > 1 {
                 continue;
             }
+            // a name on three or more screens is the product's own: the user in the header, a nav label, a room in every
+            // list. A person's card is on the list and on their own screen (ten runs, 2026-12-02: 36 to 45 false warns each
+            // in three of them, from the header's clock)
+            if info.iter().filter(|b| b.layers.iter().any(|(m, _)| t.ty(*m) == "TEXT" && t.chars(*m).trim() == name)).count() >= 3 {
+                continue;
+            }
             // the card: the nearest container well under the screen's height
             let Some(&card) = anc.iter().rev().find(|&&c| c != screens[i] && t.bx(c).h <= fa.h * 0.4 && t.bx(c).w >= fa.w * 0.6 && !r.chrome.is_match(&t.name(c))) else { continue };
             let promised: Vec<String> = t.find_shown(card, &mut |k| t.ty(k) == "TEXT").iter()
                 .flat_map(|&k| time.captures_iter(&t.chars(k)).map(|m| m[1].replace(':', ".")).collect::<Vec<_>>()).collect();
-            if promised.is_empty() {
+            // one card, one promised hour: a block with a start and an end, or a row of several hours, is a form or a
+            // schedule, and its labels ("Jam mulai") are not a person
+            let mut distinct = promised.clone();
+            distinct.sort();
+            distinct.dedup();
+            if distinct.len() != 1 {
                 continue;
             }
             for (j, b) in info.iter().enumerate() {

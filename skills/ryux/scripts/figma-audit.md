@@ -489,11 +489,13 @@ if (n.type !== "TEXT" || [...name].length < 6 || !name.includes(" ") || !/^\p{Lu
 continue;
 if (a.layers.filter((e) => e.n.type === "TEXT" && e.n.characters.trim() === name).length > 1)
 continue;
+if (info.filter((b) => b.layers.some((e) => e.n.type === "TEXT" && e.n.characters.trim() === name)).length >= 3)
+continue;
 const card = [...anc].reverse().find((k) => k !== a.f && box(k).height <= a.fb.height * 0.4 && box(k).width >= a.fb.width * 0.6 && !FCHROME.test(k.name));
 if (!card)
 continue;
 const promised = findShown(card, (k) => k.type === "TEXT").flatMap((k) => [...k.characters.matchAll(TIME)].map((m) => m[1].replace(":", ".")));
-if (!promised.length)
+if (new Set(promised).size !== 1)
 continue;
 info.forEach((b, j) => {
 if (j === i)
