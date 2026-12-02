@@ -15,7 +15,7 @@ export interface BundleReport {
 export function expectedFiles(): string[] {
   return [
     "SKILL.md",
-    ...["analyze", "analyze-research", "design", "design-deliver", "design-md", "build", "critique", "qa"].map((c) => `capabilities/${c}.md`),
+    ...["analyze", "analyze-research", "design", "design-direction", "design-deliver", "design-md", "build", "critique", "qa"].map((c) => `capabilities/${c}.md`),
     ...SKILLS.filter((s) => s.id !== "visual-qa").map((s) => `knowledge/${s.id}.md`),
     ...BRIEFED.map((id) => `knowledge/${id}.brief.md`),
     ...COMPONENT_CATALOG.map((c) => `knowledge/design-system/${c.id}.md`),
@@ -36,7 +36,8 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "SKILL.md": 24100,
   "capabilities/analyze.md": 9400,
   "capabilities/analyze-research.md": 5300,
-  "capabilities/design.md": 34100,
+  "capabilities/design.md": 28900,
+  "capabilities/design-direction.md": 6200,
   "capabilities/design-deliver.md": 12600,
   "capabilities/design-md.md": 14400,
   "capabilities/build.md": 10000,

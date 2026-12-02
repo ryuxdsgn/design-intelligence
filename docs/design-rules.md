@@ -43,6 +43,7 @@ framework (questions, decision trees, templates) followed by its rules.
 | `capabilities/analyze.md` | Analyze: inventory of an existing interface | |
 | `capabilities/analyze-research.md` | Analyze: raw research to themes, findings, and design implications | |
 | `capabilities/design.md` | Design: create or improve UI and UX without code | |
+| `capabilities/design-direction.md` | Design, stage 1: choose a direction, read only when none is set | |
 | `capabilities/design-deliver.md` | Design, stage 6: verify and deliver, read when the screens are built | |
 | `capabilities/design-md.md` | Design: write or update DESIGN.md | |
 | `capabilities/build.md` | Build: implement in the repo's own stack | |
