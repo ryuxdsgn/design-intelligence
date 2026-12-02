@@ -21,6 +21,9 @@ export function expectedFiles(): string[] {
     ...COMPONENT_CATALOG.map((c) => `knowledge/design-system/${c.id}.md`),
     "report.md",
     "scripts/figma-audit.md",
+    "scripts/open-rules.md",
+    "scripts/library-listing.md",
+    "scripts/ds-listing.md",
   ];
 }
 
@@ -34,7 +37,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "capabilities/analyze.md": 9400,
   "capabilities/analyze-research.md": 5300,
   "capabilities/design.md": 34100,
-  "capabilities/design-deliver.md": 21700,
+  "capabilities/design-deliver.md": 12600,
   "capabilities/design-md.md": 14400,
   "capabilities/build.md": 10000,
   "capabilities/critique.md": 20900,

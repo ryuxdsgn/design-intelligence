@@ -240,7 +240,7 @@ test("Design can write or update a full DESIGN.md that answers five questions", 
   // owner review 2026-11-06 (Sejuk rerun in Figma): scaled icon strokes, icon colours, uneven variants went unmeasured
   assert.match(flat("capabilities/design.md"), /Design system listing \(RX-UI-15, RX-DS-06\)/);
   assert.match(flat("capabilities/design.md"), /resize icons, never scale them/);
-  assert.match(flat("capabilities/design.md"), /return \{ iconStrokes: strokes, iconColours: colours, unbound: \[\.\.\.unbound\], mixedInOnePlace: mixed, offCenterIcons: \[\.\.\.offCenter\], unevenSets: uneven, missingVariants: missing, notWrittenOff, noSmallestWidthExample: noExample \};/);
+  assert.match(flat("scripts/ds-listing.md"), /return \{ iconStrokes: strokes, iconColours: colours, unbound: \[\.\.\.unbound\], mixedInOnePlace: mixed, offCenterIcons: \[\.\.\.offCenter\], unevenSets: uneven, missingVariants: missing, notWrittenOff, noSmallestWidthExample: noExample \};/);
   assert.match(flat("SKILL.md"), /DESIGN SYSTEM +PASS \| FAIL \| NOT VERIFIED \| N\/A +· one-line reason · icon strokes <n>, icon colours <n>/);
   assert.match(flat("knowledge/ui.md"), /the same stroke at every icon size \(resize an icon, never scale it, or draw a master per size\)/);
   assert.match(flat("capabilities/design.md"), /A RYUX rule ID, name, or title \("one-way door", "full cost before commitment"\) is not a principle/);
@@ -277,8 +277,8 @@ test("an undecided rule shown on screen is labelled on that screen", () => {
   assert.match(design, /the listing decides "labelled", not you/);
   assert.match(design, /The unit is one rule on one screen/);
   assert.match(design, /the listing is the last use_figma call before the gate/);
-  assert.match(design, /const RULES = \[/);
-  assert.match(design, /r\.label === null \|\| |b\.includes\(r\.label\.toLowerCase\(\)\)/);
+  assert.match(renderFiles()["scripts/open-rules.md"], /const RULES = \[/);
+  assert.match(renderFiles()["scripts/open-rules.md"], /r\.label === null \|\| |b\.includes\(r\.label\.toLowerCase\(\)\)/);
   assert.match(design, /native annotation in a "Placeholder" category/);
 });
 
@@ -445,7 +445,7 @@ test("marketing surfaces: annotations instead of sample labels, the deciding num
   assert.match(f("knowledge/content.md"), /An unfamiliar unit comes with its everyday value/);
   assert.match(f("knowledge/illustration.md"), /a mascot's or character's tone matches the stakes/);
   const design = f("capabilities/design.md");
-  assert.match(design, /for \(const a of p\.annotations \|\| \[\]\)/);
+  assert.match(renderFiles()["scripts/open-rules.md"], /for \(const a of p\.annotations \|\| \[\]\)/);
 });
 
 test("design-tool canvases label open rules with annotations; buttons keep their in-progress label; focus rings follow the keyboard", () => {
@@ -493,7 +493,7 @@ test("Design in Figma reads the libraries added to the file before the first fra
   assert.match(f("knowledge/design-system.md"), /In Figma, the libraries added to the file come first/);
   // the gate measures it: a read-only listing, numbers in the DESIGN SYSTEM line
   assert.match(design, /Library listing \(RX-DS-01\): in Figma, count from the canvas, not from memory/);
-  assert.match(design, /return \{ libraryInstances: lib, localInstances: local, newLocal: \[\.\.\.created\], redrawn \}/);
+  assert.match(renderFiles()["scripts/library-listing.md"], /return \{ libraryInstances: lib, localInstances: local, newLocal: \[\.\.\.created\], redrawn \}/);
   assert.match(f("SKILL.md"), /missing variants <n> \(<n> not written off\), sets without a smallest-width example <n> · library instances <n>, new local <n> \(marked <n>\), redrawn <n> \| not drawn/);
 });
 
@@ -1108,4 +1108,30 @@ test("a state for a condition the brief names keeps the task possible, not only 
   const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
   assert.match(d, /the task the screen exists for stays possible while the condition lasts/);
   assert.match(d, /A state that only announces the failure \("Check-in perlu koneksi"\) leaves the person where the brief said they would be stuck/);
+});
+
+test("the three Figma listings live in scripts/, and the delivery guide points at each one", () => {
+  // Two reviews of the reading layer, 2026-12-02: about 9,600 characters of use_figma code sat in design-deliver.md,
+  // read by FigCraft, pen.dev, and code runs that cannot send it.
+  const files = renderFiles();
+  const deliver = files["capabilities/design-deliver.md"];
+  assert.doesNotMatch(deliver, /```js/);
+  for (const [file, first, last] of [
+    ["scripts/open-rules.md", /const PAGE = "Page name", TAG = "Open-rule label component name"/, /amountsWithoutRule: noRule \};/],
+    ["scripts/library-listing.md", /const PAGE = "Page name", KNOWN = \["button", "input", "card"\]/, /redrawn \};/],
+    ["scripts/ds-listing.md", /const PAGE = "Page name", ICON = /, /noSmallestWidthExample: noExample \};/],
+  ]) {
+    assert.match(files[file], first, `${file} lost its first line`);
+    assert.match(files[file], last, `${file} lost its return`);
+    assert.match(files[file], /^```js$/m);
+    assert.ok(deliver.replace(/\s+/g, " ").includes(`send the code block in ${file}, unchanged, as one use_figma call`), `the guide does not point at ${file}`);
+  }
+  assert.ok(expectedFiles().includes("scripts/open-rules.md"));
+});
+
+test("the Design guide's module pointers agree with the router's paths: briefs on Standard", () => {
+  // Review 2026-12-02: the router said briefs while design.md said "Read knowledge/content.md", the full 32,000-character module.
+  const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /Read the modules the task needs from the task table, as its path says \(briefs on Standard\), before deciding anything/);
+  assert.match(d, /Read knowledge\/content\.md, or its brief on the Standard path, before writing the screens' words/);
 });

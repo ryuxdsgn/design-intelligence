@@ -32,6 +32,9 @@ import {
   DESIGN_MD_BODY,
   GATE_RULES,
   GUIDES,
+  OPEN_RULES_LISTING,
+  LIBRARY_LISTING,
+  DS_LISTING,
 } from "./intelligence/guides.js";
 import { CRITIQUE_BODY, CRITIQUE_DESCRIPTION } from "./intelligence/critique.js";
 import { ANALYZE_BODY, ANALYZE_DESCRIPTION, ANALYZE_RESEARCH_BODY } from "./intelligence/analyze.js";
@@ -275,6 +278,14 @@ export function renderBundle(): Record<string, string> {
   for (const c of COMPONENT_CATALOG) files[`knowledge/design-system/${c.id}.md`] = catalogFile(c);
   for (const k of Object.keys(files)) files[k] = toModuleRefs(files[k]);
   files["scripts/figma-audit.md"] = figmaAuditMarkdown();
+  // Listings only Figma can run: kept out of design-deliver.md, which FigCraft, pen.dev, and code runs read too.
+  for (const [name, title, code] of [
+    ["open-rules", "Open-rule listing (design-deliver.md, Content)", OPEN_RULES_LISTING],
+    ["library-listing", "Library listing (RX-DS-01)", LIBRARY_LISTING],
+    ["ds-listing", "Design system listing (RX-UI-15, RX-DS-06)", DS_LISTING],
+  ] as const) {
+    files[`scripts/${name}.md`] = `# ${title}\n\nRead-only. Send the code block below, unchanged, as the code of one use_figma call, with the names on its first line filled in. What to fix and what passes is in capabilities/design-deliver.md.\n\n\`\`\`js\n${code}\n\`\`\`\n`;
+  }
   return files;
 }
 
