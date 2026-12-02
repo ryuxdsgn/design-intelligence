@@ -244,7 +244,7 @@ export async function figmaAudit(figma, pageName) {
     const small = new Map();
     for (const e of [...targets.filter((t) => !heldByRow(t)), ...links]) {
       const b = box(e.n), m = Math.min(b.width, b.height);
-      if (m >= 44) continue;
+      if (m >= (fbox.width >= 1024 ? 24 : 44)) continue; // 44 is for a finger; a desktop-width frame is held to 24
       if (m < 24) c.targetsUnder24++; else c.targetsUnder44++;
       const kind = names.has(e.n) ? nm(e.n).slice(e.n.name.length + 1) : e.n.name;
       // the size as it is, to a tenth (23.6 is under 24, not "24"), and grouped by the limit it misses

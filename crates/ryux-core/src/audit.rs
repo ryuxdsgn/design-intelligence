@@ -1188,7 +1188,9 @@ pub fn audit(input: &Value) -> Value {
         for n in hits {
             let b = t.bx(n);
             let m = min_js(b.w, b.h);
-            if m >= 44.0 {
+            // 44 px is the size for a finger; a frame as wide as a desktop window is used with a pointer and is held to
+            // the 24 px floor only (ten web runs: "under 44x44" was the most frequent finding in every one)
+            if m >= if fbox.w >= 1024.0 { 24.0 } else { 44.0 } {
                 continue;
             }
             if m < 24.0 { o.inc("targetsUnder24", 1) } else { o.inc("targetsUnder44", 1) }

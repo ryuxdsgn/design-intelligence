@@ -272,8 +272,8 @@ return { ...e, n: hit };
 const small = new Map();
 for (const e of [...targets.filter((t) => !heldByRow(t)), ...links]) {
 const b = box(e.n), m = Math.min(b.width, b.height);
-if (m >= 44)
-continue;
+if (m >= (fbox.width >= 1024 ? 24 : 44))
+continue; // 44 is for a finger; a desktop-width frame is held to 24
 if (m < 24)
 c.targetsUnder24++;
 else

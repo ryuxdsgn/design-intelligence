@@ -676,3 +676,17 @@ test("construction: the strokes of a drawn graphic in its own frame are not loos
   const cards = Array.from({ length: 6 }, (_, i) => node("RECTANGLE", `Kartu ${i}`, [16, 100 + i * 110, 358, 96], { fills: [ink] }));
   assert.deepEqual(rules(await audit([screen("02", cards, { layoutMode: "NONE" })])), ["fail RX-DS-12"]);
 });
+
+test("targets: a desktop-width frame is held to 24 px, a phone frame to 44", async () => {
+  // Ten web runs at 1440 px, 2026-12-01 to 2026-12-03: "under 44x44" was the most frequent finding in every one (up to
+  // 24 in a run) for chips 28 px high and 24 px radios, which a pointer reaches; 44 is the size for a finger.
+  const btn = (w, h) => node("FRAME", "Button", [16, 300, w, h], { fills: [ink] }, [text("Label", "Pesan", [24, 304, 40, 16], { fills: [white] })]);
+  const wide = (kids) => node("FRAME", "01", [0, 0, 1440, 900], { fills: [white], clipsContent: true, layoutMode: "VERTICAL" }, kids);
+  assert.deepEqual(rules(await audit([wide([btn(100, 32)])])), []);
+  const small = await audit([wide([btn(100, 20)])]);
+  assert.deepEqual(rules(small), ["fail RX-A11Y-02"]);
+  assert.match(small.findings[0].message, /100x20, under 24x24/);
+  const phone = await audit([screen("02", [btn(100, 32)], { layoutMode: "VERTICAL" })]);
+  assert.deepEqual(rules(phone), ["warn RX-A11Y-02"]);
+  assert.match(phone.findings[0].message, /100x32, under 44x44/);
+});
