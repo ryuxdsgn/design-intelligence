@@ -9,7 +9,7 @@ import { ACTIVATION, GATE_AREAS, SKILLS, RETIRED, RULES } from "../dist/intellig
 
 // The Design capability is three files read at different times (design.md, then design-deliver.md when the screens are
 // built, design-md.md when DESIGN.md is the deliverable); the content tests read them as one.
-const DESIGN_PARTS = ["capabilities/design.md", "capabilities/design-deliver.md", "capabilities/design-md.md"];
+const DESIGN_PARTS = ["capabilities/design.md", "capabilities/design-direction.md", "capabilities/design-deliver.md", "capabilities/design-md.md"];
 const renderBundle = () => { const b = renderFiles(); return { ...b, "capabilities/design.md": DESIGN_PARTS.map((k) => b[k] ?? "").join("\n") }; };
 import { expectedFiles, validateBundle, validateRules } from "../dist/validate.js";
 import { VERSION } from "../dist/product.js";
@@ -920,7 +920,8 @@ test("validation: a module path in prose must exist, and a retired rule ID warns
 const CROSS_REFERENCES = {
   "capabilities/analyze.md": ["RX-CD-11", "RX-PR-12"],
   "capabilities/analyze-research.md": ["RX-UX-12", "RX-UX-21"],
-  "capabilities/design.md": ["RX-AS-03", "RX-AS-05", "RX-AS-09", "RX-AS-10", "RX-UI-10", "RX-UI-26", "RX-UI-31"],
+  "capabilities/design.md": ["RX-AS-03", "RX-AS-05", "RX-AS-09", "RX-AS-10", "RX-UI-10", "RX-UI-26"],
+  "capabilities/design-direction.md": ["RX-UI-26", "RX-UI-31"],
   "capabilities/design-deliver.md": ["RX-AS-03", "RX-UI-15"],
   "capabilities/design-md.md": ["RX-AS-03", "RX-DS-13", "RX-DS-14", "RX-IX-05", "RX-PR-02", "RX-PR-12", "RX-PR-14", "RX-UI-17"],
   "capabilities/build.md": ["RX-A11Y-08", "RX-AS-10", "RX-AS-11", "RX-PR-02", "RX-PR-14", "RX-UX-12", "RX-UX-20"],
@@ -931,8 +932,12 @@ test("a capability links the module of each rule it cites, or the citation is a 
   const { RULES } = await import("../dist/intelligence/content.js");
   const files = renderFiles();
   const home = Object.fromEntries(RULES.map((r) => [r.id, modulePath(r.skill)]));
-  // design.md and design-deliver.md are one capability read in two stages.
-  const family = { "capabilities/design.md": ["capabilities/design-deliver.md"], "capabilities/design-deliver.md": ["capabilities/design.md"] };
+  // design.md, design-direction.md, and design-deliver.md are one capability read in stages.
+  const family = {
+    "capabilities/design.md": ["capabilities/design-deliver.md", "capabilities/design-direction.md"],
+    "capabilities/design-deliver.md": ["capabilities/design.md"],
+    "capabilities/design-direction.md": ["capabilities/design.md"],
+  };
   const links = (f) => new Set([f, ...(family[f] ?? [])].flatMap((x) => [...files[x].matchAll(/(?:knowledge|capabilities)\/[a-z-]+\.md/g)].map((m) => m[0])));
   const found = {};
   for (const f of Object.keys(files).filter((k) => k.startsWith("capabilities/"))) {
@@ -1134,4 +1139,21 @@ test("the Design guide's module pointers agree with the router's paths: briefs o
   const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
   assert.match(d, /Read the modules the task needs from the task table, as its path says \(briefs on Standard\), before deciding anything/);
   assert.match(d, /Read knowledge\/content\.md, or its brief on the Standard path, before writing the screens' words/);
+});
+
+test("choosing a direction lives in its own file, opened only when no direction is set", () => {
+  // Two reviews of the reading layer, 2026-12-02: about 7,000 characters of direction drawing rode in every Design
+  // call, also for a product whose DESIGN.md or screens already set the direction.
+  const files = renderFiles();
+  const design = files["capabilities/design.md"].replace(/\s+/g, " ");
+  const dir = files["capabilities/design-direction.md"].replace(/\s+/g, " ");
+  assert.match(design, /when neither the prompt, DESIGN\.md, nor a product that exists sets the UI direction, read capabilities\/design-direction\.md before the next message/);
+  assert.match(design, /an unattended run still writes the three directions and picks one/);
+  assert.doesNotMatch(design, /Draw them first, in one call|Close the loop with `ryux pick`|Write the foundation\./);
+  assert.match(dir, /Draw them first, in one call/);
+  assert.match(dir, /Close the loop with `ryux pick`/);
+  assert.match(dir, /never a direction chosen without the three written down/);
+  assert.match(dir, /\*\*Write the foundation\.\*\*/);
+  assert.ok(files["capabilities/design.md"].length < 29000, `design.md is ${files["capabilities/design.md"].length}`);
+  assert.ok(expectedFiles().includes("capabilities/design-direction.md"));
 });

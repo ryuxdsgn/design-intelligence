@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 OUT = Path(sys.argv[1])
 CASES = json.loads((HERE / "cases.json").read_text())["cases"]
 PATH = re.compile(r"\.claude/skills/ryux/((?:knowledge|capabilities)/[a-z-]+(?:\.brief)?\.md|SKILL\.md|report\.md)")
-CAPABILITY = {"analyze": "analyze", "analyze-research": "analyze", "design": "design", "design-deliver": "design",
+CAPABILITY = {"analyze": "analyze", "analyze-research": "analyze", "design": "design", "design-direction": "design", "design-deliver": "design",
               "design-md": "design", "build": "build", "critique": "critique", "qa": "qa"}
 MODULES = {p.stem for p in (HERE.parents[4] / "skills/ryux/knowledge").glob("*.md")}
 
