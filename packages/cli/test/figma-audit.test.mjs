@@ -652,3 +652,15 @@ test("across screens: a name in the header of every screen is not a person's car
   ]);
   assert.deepEqual(form.findings.filter((f) => f.rule === "RX-AS-03").map((f) => f.message), []);
 });
+
+test("construction: blocks placed along a scale (a timeline's bookings) are not loose layers; an even hand-placed row still is", async () => {
+  // Ten five-screen runs, 2026-12-01 to 2026-12-02: RX-DS-12 failed in eight, mostly on timeline blocks set by the hour;
+  // one run ran the audit about six times before it found a way to mark them.
+  const block = (x, w, y) => node("RECTANGLE", "dipesan", [x, y, w, 24], { fills: [ink] });
+  const track = (y) => node("FRAME", "Garis waktu", [16, y, 358, 24], { layoutMode: "NONE" }, [block(16, 40, y), block(90, 90, y), block(250, 30, y), block(300, 60, y)]);
+  const board = node("FRAME", "Content", [0, 100, 390, 600], { layoutMode: "VERTICAL" }, [track(300), track(340), track(380)]);
+  assert.deepEqual(rules(await audit([screen("01", [board], { layoutMode: "VERTICAL" })])), []);
+  // six buttons at even steps in a frame without auto layout: still loose
+  const row = node("FRAME", "Aksi", [16, 300, 358, 44], { layoutMode: "NONE" }, Array.from({ length: 6 }, (_, i) => node("RECTANGLE", `Tombol ${i}`, [16 + i * 58, 300, 50, 44], { fills: [ink] })));
+  assert.deepEqual(rules(await audit([screen("02", [node("FRAME", "Content", [0, 100, 390, 600], { layoutMode: "VERTICAL" }, [row])], { layoutMode: "VERTICAL" })])), ["fail RX-DS-12"]);
+});

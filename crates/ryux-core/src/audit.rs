@@ -843,6 +843,33 @@ pub fn audit(input: &Value) -> Value {
 
         // Construction (RX-DS-12).
         let fbox = t.bx(frame);
+        // Blocks placed along a scale: the children of one frame share a row (or a column) and sit at uneven steps, as
+        // a timeline's bookings do by the hour. They are positioned by their value, not left loose; an even hand-placed
+        // row is still loose. (Ten runs, 2026-12-02: RX-DS-12 failed in eight, mostly on timeline blocks.)
+        let mut kids: std::collections::HashMap<usize, Vec<Rect>> = std::collections::HashMap::new();
+        for e in nodes.iter().filter(|e| e.n != frame) {
+            if let Some(&p) = e.anc.last() {
+                kids.entry(p).or_default().push(t.bx(e.n));
+            }
+        }
+        let by_scale = |parent: usize| -> bool {
+            let Some(b) = kids.get(&parent) else { return false };
+            if b.len() < 2 {
+                return false;
+            }
+            let near = |x: f64, y: f64| (x - y).abs() <= 1.0;
+            let uneven = |mut v: Vec<(f64, f64)>| -> bool {
+                v.sort_by(|a, c| a.0.partial_cmp(&c.0).unwrap_or(std::cmp::Ordering::Equal));
+                if v.len() == 2 {
+                    return (v[0].1 - v[1].1).abs() > 2.0;
+                }
+                let gaps: Vec<f64> = v.windows(2).map(|w| w[1].0 - (w[0].0 + w[0].1)).collect();
+                gaps.iter().any(|g| (g - gaps[0]).abs() > 2.0)
+            };
+            let row = b.iter().all(|r| near(r.y, b[0].y) && near(r.h, b[0].h));
+            let col = b.iter().all(|r| near(r.x, b[0].x) && near(r.w, b[0].w));
+            (row && uneven(b.iter().map(|r| (r.x, r.w)).collect())) || (col && uneven(b.iter().map(|r| (r.y, r.h)).collect()))
+        };
         let loose: Vec<usize> = nodes
             .iter()
             .filter(|e| {
@@ -854,7 +881,7 @@ pub fn audit(input: &Value) -> Value {
                 if !free || r.pinned.is_match(&nm(e.n)) || e.anc.iter().any(|&a| a != frame && r.chrome.is_match(&nm(a))) {
                     return false;
                 }
-                if !layout_none(e.n) {
+                if !layout_none(e.n) || by_scale(parent) {
                     return false;
                 }
                 let b = t.bx(e.n);
