@@ -2,7 +2,7 @@
 
 Gives a product a visual system: hierarchy, type, layout, density, color, icons, and detail craft that communicate instead of decorate.
 
-> Brief of `knowledge/ui.md` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/ui.md` and search its ID.
+> Brief of `knowledge/ui.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/ui.md` and search its ID.
 
 ### RX-UI-01 [Required] [Quality Lock] Hierarchy follows priority
 - Do: Make the primary action and the key information the most prominent things in each area, with one clear focal point.

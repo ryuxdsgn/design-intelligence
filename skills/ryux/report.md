@@ -59,6 +59,6 @@ like a developer (code, file paths, framework names), be as technical as they ar
    written into the person's project for this. Detail stays short: one line per gate area, the matrix and the test
    plan as small tables, and nothing that repeats a row.
 
-Scale it: a small change (a copy fix, one component) gives one or two rows. For a small change: the rows, the gate line, and Next; the Read is one sentence, and
+Scale it: the Quick path (a copy fix, one component) gives one or two rows. On the Quick path: the rows, the gate line, and Next; the Read is one sentence, and
 a section with nothing in it is left out. Without table support (a plain-text agent), write the same columns as a numbered list, one item
 per row.

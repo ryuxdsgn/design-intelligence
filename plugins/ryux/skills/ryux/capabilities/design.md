@@ -146,7 +146,7 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
      that shows it (RX-UI-24, knowledge/illustration.md).
    - When stage 1 discovered the direction (RX-UI-26), the alternatives keep it and differ in
      structure; another look is not another alternative.
-   - A small change, or a screen inside a fixed design system, skips Explore: say so and continue.
+   - A Quick or Standard job with a decided solution, or a screen inside a fixed design system, skips Explore: say so and continue.
 4. **Evaluate and select.** Rate each alternative against the Frame criteria, Strong, Adequate, or
    Weak with one reason each, fit first: the user's main task (can it be done fast, where the hand
    is), what must be seen first, how much space the layout spends on what matters, and the
@@ -181,8 +181,8 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    roles, spacing, radius, and type sizes and families before the first frame, and components for
    repeated elements (RX-DS-03). When the file or the repo has a design system, or the task makes components or
    variables, read knowledge/design-system.md before the first frame.
-   **Scale to the task.** A small job (about three screens, no design system or component library asked for, nothing
-   handed to a team) spends its effort on what the screens show: variables for the colours, sizes, and families the
+   **Scale to the task.** A Standard job (the brief fixes the screens, no design system or component library asked for,
+   nothing handed to a team) spends its effort on what the screens show: variables for the colours, sizes, and families the
    screens use, then the screens themselves, built in auto layout; only an element that repeats on two or more screens
    becomes a component, after the screens exist. Prototype links and rationale annotations only when asked; the
    annotations for open rules and sample data stay (stage 6). Build each screen in one canvas call: the whole frame

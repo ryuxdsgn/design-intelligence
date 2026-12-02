@@ -46,7 +46,7 @@ export const CORE_WORKFLOW = `One workflow, six stages; each entry point runs th
 2. **Frame**: the user's task, the flow, what must be seen first, the primary action, and three to
    five success criteria from the brief, written before any alternative exists.
 3. **Explore**: on a new or complex surface, two or three alternatives that differ in hypothesis and
-   structure, not paint; reference screens through the ryux MCP when connected. A small change skips it.
+   structure, not paint; reference screens through the ryux MCP when connected. Quick skips it; Standard runs it only for an open brief.
 4. **Evaluate and select**: rate the alternatives against the Frame criteria with evidence
    (RX-PR-09, RX-PR-10); the user picks from options (capabilities/design.md); write the Decision Receipt.
 5. **Build and critique**: design or implement the choice, render, inspect, and fix. Work in whole units: one call builds a screen, a component, or a file; one call carries that unit's fixes; one look checks it. Every model call re-reads the whole conversation, so the same work in twice the calls costs about twice as much (measured 2026-12-01: 104 calls against 53 for the same five screens).
@@ -204,7 +204,7 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
      that shows it (RX-UI-24, knowledge/illustration.md).
    - When stage 1 discovered the direction (RX-UI-26), the alternatives keep it and differ in
      structure; another look is not another alternative.
-   - A small change, or a screen inside a fixed design system, skips Explore: say so and continue.
+   - A Quick or Standard job with a decided solution, or a screen inside a fixed design system, skips Explore: say so and continue.
 4. **Evaluate and select.** Rate each alternative against the Frame criteria, Strong, Adequate, or
    Weak with one reason each, fit first: the user's main task (can it be done fast, where the hand
    is), what must be seen first, how much space the layout spends on what matters, and the
@@ -239,8 +239,8 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    roles, spacing, radius, and type sizes and families before the first frame, and components for
    repeated elements (RX-DS-03). When the file or the repo has a design system, or the task makes components or
    variables, read knowledge/design-system.md before the first frame.
-   **Scale to the task.** A small job (about three screens, no design system or component library asked for, nothing
-   handed to a team) spends its effort on what the screens show: variables for the colours, sizes, and families the
+   **Scale to the task.** A Standard job (the brief fixes the screens, no design system or component library asked for,
+   nothing handed to a team) spends its effort on what the screens show: variables for the colours, sizes, and families the
    screens use, then the screens themselves, built in auto layout; only an element that repeats on two or more screens
    becomes a component, after the screens exist. Prototype links and rationale annotations only when asked; the
    annotations for open rules and sample data stay (stage 6). Build each screen in one canvas call: the whole frame
@@ -567,7 +567,7 @@ return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixe
      as a spec (RX-UI-11: trigger, properties, duration in ms, easing, what reduced motion shows),
      the truncation rule for each text that can overflow, and each component's code name.
    - Test plan: for a new flow or a consequential change, write the usability test plan (RX-UX-12);
-     skip it for a small change or when the user says so. Suggest that the team watch the sessions,
+     skip it on the Quick path or when the user says so. Suggest that the team watch the sessions,
      so what users show becomes shared knowledge rather than one person's report.
    - Rationale (RX-PR-14): five to seven lines, one per shaping decision (direction and concept,
      weight carrier, section order, palette, type, where the primary action sits, what was cut):
@@ -585,7 +585,7 @@ return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixe
      say so and call it a judgment call (evidence None). It goes in the final message,
      before the gate.
    - Annotations on the canvas (none when the brief says no notes or documentation: design.md, "A limit the brief
-     sets"; the same content goes in the final message): when the design is made in a design tool (Figma, pen.dev, Penpot,
+     sets"; the same content goes in the final message; on the Standard path only when asked): when the design is made in a design tool (Figma, pen.dev, Penpot,
      Framer, or another), annotate three to five of those decisions beside the frames, in plain
      language, one or two sentences each: what was decided, why, and the UX principle behind it by
      name ("The main button sits low, in thumb reach: Fitts's law, a large target close to the thumb
@@ -1001,7 +1001,7 @@ like a developer (code, file paths, framework names), be as technical as they ar
    written into the person's project for this. Detail stays short: one line per gate area, the matrix and the test
    plan as small tables, and nothing that repeats a row.
 
-Scale it: a small change (a copy fix, one component) gives one or two rows. For a small change: the rows, the gate line, and Next; the Read is one sentence, and
+Scale it: the Quick path (a copy fix, one component) gives one or two rows. On the Quick path: the rows, the gate line, and Next; the Read is one sentence, and
 a section with nothing in it is left out. Without table support (a plain-text agent), write the same columns as a numbered list, one item
 per row.`;
 
@@ -1009,7 +1009,7 @@ export const CORE_DECISION_RECORD = `For consequential choices (RX-PR-09) and de
 **Trade-off**, **Choice**, and **Test** (the riskiest assumption behind the choice, the cheapest way to test it, the signal that it works, and the result that would change the choice). Evidence is Strong (2+ comparable screen_ids), Thin (one, or another context),
 or None (no screen_id: a judgment call). With None on a consequential choice, show options or ask (RX-PR-10).`;
 
-export const GATE_RULES = `- Each area is PASS, FAIL, NOT VERIFIED (it applies, but the evidence was not available: name what is missing), or N/A (it does not apply: say why). Before filling the gate, read each module the task's row requires that this run has not read: an unread module is work left, not missing evidence. NOT VERIFIED is for evidence the run could not get (a render, a tool, a permission); a required module still unread FAILS the areas it serves (imagery and illustration serve UI) and is named in PRODUCT's required-not-read list. Scale the gate to the task: a copy fix or a one-component change marks the areas it cannot affect N/A, one line each; a brief that names its scope (a happy flow, one width, a fixed frame size such as 390x844) marks the states or widths it leaves out N/A in the brief's words and lists them as not designed, and FAIL stays for what the brief asked for: RESPONSIVE is then judged at the brief's width alone, and a width the brief left out never makes RESPONSIVE or FINAL NOT VERIFIED. Fill the gate from rules read in the current context: after a context summary, re-read knowledge/unslop.md and the modules an area cites before marking it.
+export const GATE_RULES = `- Each area is PASS, FAIL, NOT VERIFIED (it applies, but the evidence was not available: name what is missing), or N/A (it does not apply: say why). Before filling the gate, read each module the task's row requires that this run has not read: an unread module is work left, not missing evidence. NOT VERIFIED is for evidence the run could not get (a render, a tool, a permission); a required module still unread FAILS the areas it serves (imagery and illustration serve UI) and is named in PRODUCT's required-not-read list. Scale the gate to the path (Paths, Verify): a brief that names its scope (a happy flow, one width, a fixed frame size such as 390x844) marks the states or widths it leaves out N/A in the brief's words and lists them as not designed, and FAIL stays for what the brief asked for: RESPONSIVE is then judged at the brief's width alone, and a width the brief left out never makes RESPONSIVE or FINAL NOT VERIFIED. Fill the gate from rules read in the current context: after a context summary, re-read knowledge/unslop.md and the modules an area cites before marking it.
 - An area FAILS when a [Required] rule in its skills fails without a written exception.
 - A Hard Gate failure cannot be excepted: fix it before declaring the work complete.
 - RYUX commands run from this skill's folder when it holds bin/dist/cli/index.js (the installer puts the same version there): \`node <this skill's folder>/bin/dist/cli/index.js scan|audit|pick ...\` in place of \`npx --no-install @ryuxdsgn/design-intelligence ...\`, nothing downloaded; only without it is there "no copy". VISUAL QA without a render is NOT VERIFIED; a PASS names the render tool, the widths, and the states inspected. For a build that runs, a PASS also carries the result of \`ryux scan <url>\` at 320, 390, and 1280 px with its fails fixed and each warn fixed or answered with a reason: run it with --sheet and inspect that one image, not a screenshot per width, and fix every finding in one pass before the one scan that confirms; when it cannot run (no Playwright, no copy in the project, a command that is not permitted), it is not run another way: say why, and VISUAL QA is NOT VERIFIED. On a Figma or FigCraft canvas a PASS also carries the audit's gate line (scripts/figma-audit.md, or ryux audit for FigCraft) with its fails fixed and each warn fixed or answered with a reason; without it VISUAL QA is NOT VERIFIED. In FigCraft without the audit, before writing that, read each screen with inspect_document and count the texts that reach past a clipping frame above them or past the screen, the texts under 12 px, and the texts under 4.5:1 against the fill behind them (3:1 from 24 px or 18.66 px bold); fix them, and write the counts found and fixed in VISUAL QA (a screenshot review is not this check).

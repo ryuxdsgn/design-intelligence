@@ -2,7 +2,7 @@
 
 Writes interface copy that is specific and human: action labels, error messages, terminology, and money and dates in the right locale.
 
-> Brief of `knowledge/content.md` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/content.md` and search its ID.
+> Brief of `knowledge/content.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/content.md` and search its ID.
 
 ### RX-CD-01 [Contextual] Natural Bahasa Indonesia: Write the way Indonesian users speak;
 ### RX-CD-02 [Contextual] Rupiah as Rp1.250.000: Write money with Rp directly before the number, dots for thousands, and no decimals for whole Rupiah, in English copy too.

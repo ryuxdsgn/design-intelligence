@@ -2,7 +2,7 @@
 
 Designs what happens when people act: feedback, confirmation, undo, navigation, gestures, states, and local payments such as QRIS and virtual accounts.
 
-> Brief of `knowledge/interaction.md` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/interaction.md` and search its ID.
+> Brief of `knowledge/interaction.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/interaction.md` and search its ID.
 
 ### RX-IX-01 [Required] [Hard Gate] Before, during, result, recovery
 - Do: For each meaningful action, decide what the user sees before acting, while it runs, when it finishes, and how they recover if it fails. Make the result the clearest moment of the flow: what happened, the detail the user will check, and the next step.

@@ -2,7 +2,7 @@
 
 Makes the interface work for everyone: semantics, keyboard, focus, contrast, target size, and reduced motion, checked against WCAG 2.2.
 
-> Brief of `knowledge/accessibility.md` for a bounded Design job: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/accessibility.md` and search its ID.
+> Brief of `knowledge/accessibility.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/accessibility.md` and search its ID.
 
 ### RX-A11Y-01 [Required] [Hard Gate] Readable contrast
 - Do: Keep text contrast at least 4.5:1, and at least 3:1 for large text and component boundaries.
