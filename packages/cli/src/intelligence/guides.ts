@@ -383,42 +383,8 @@ placeholder or invented content.
 When the deliverable is DESIGN.md itself (write, set up, or update it, or a brief or references given for the
 project's direction), read \`capabilities/design-md.md\` and follow it (RX-PR-12).`;
 
-export const DESIGN_DELIVER_BODY = `# RYUX Design: verify and deliver
-
-Stage 6 of capabilities/design.md. Read it when the screens are built, not before: read earlier, it rides along in
-every later step. Stages 1 to 5 are in capabilities/design.md.
-
-6. **Verify and deliver.**
-   - Facts: check every product fact on the canvas (tool and command names, integrations,
-     platforms, pages, numbers) against the brief or the repo (RX-PR-02).
-   - Open-rule sweep (RX-PR-02): list every rule and number nobody decided (a fee, a minimum, a
-     time limit, a deadline). Start from Business rules in DESIGN.md: its Not decided list gives the
-     RULES entries, its Decided list gives label: null; then add what the Assumptions, the open
-     questions, and the canvas show that it does not list. When the project has a DESIGN.md, add each
-     new open rule under Not decided (a context change, listed in the final message). Search the text
-     of every screen for each one; in Figma, read every text node of the page. Each one shown gets its
-     label on that same screen or leaves the screen; a read-me board, a notes frame, or the final
-     message does not count. On the canvas the label is a Figma annotation on that node or its row
-     ("Prototype rule, not decided yet: the fee"), not a chip inside the UI, which competes with the
-     content; in code it is visible text beside the value. On a marketing surface (a landing page, a
-     store listing, an ad), nothing on the design says sample, example, or placeholder either (RX-AS-03).
-     Set the frame widths in the listing. Report it in the gate's CONTENT line.
-   - Count it, do not recall it: the CONTENT numbers come from a listing of the canvas, not from
-     memory, and the listing decides "labelled", not you. Every amount on a screen is a rule to place:
-     an open rule (a fee, a price, a deadline), a fact the brief sets, or sample data that is not a rule;
-     a fee the brief does not set (delivery, service, admin) is an open rule even when it reads like
-     cart data. In Figma, write RULES in this read-only listing, one entry per open rule: words that find
-     it in a row ("ongkos kirim") and a word its label must contain ("kirim"); facts and sample data get
-     label: null. A rule on a screen counts as labelled only when a label beside it (in its card or row,
-     or within NEAR px) contains that word (or an annotation on the text or its row whose label contains it); a
-     label naming another rule does not count. The unit is one
-     rule on one screen: <tagged>/<shown> is the listing's count, so a repeated value needs its label on
-     each screen. Fix every unlabelled pair and every amount without a rule, then run it again: the
-     listing is the last use_figma call before the gate, and any later edit means running it again.
-     Elsewhere, list the same from the rendered text.
-
-\`\`\`js
-const PAGE = "Page name", TAG = "Open-rule label component name", WIDTHS = [390, 360], NEAR = 48, SKIP = /^(caption|notes?)\\b/i;
+/** A read-only use_figma listing, shipped as scripts/open-rules.md; the delivery guide points at it. */
+export const OPEN_RULES_LISTING = `const PAGE = "Page name", TAG = "Open-rule label component name", WIDTHS = [390, 360], NEAR = 48, SKIP = /^(caption|notes?)\\b/i;
 // One entry per open rule: words that find it in a row's text, and a word its label must contain.
 // A fact the brief sets, or sample data that is not a rule, gets label: null.
 const RULES = [
@@ -466,16 +432,10 @@ for (const s of screens) {
 }
 // Unit: one rule on one screen. Labelled when a label naming it sits beside it there.
 const all = [...pairs], ok = all.filter(([, p]) => p.ok).length;
-return { screens: screens.length, count: ok + "/" + all.length, unlabelled: all.filter(([, p]) => !p.ok).map(([k, p]) => k + " · " + p.seen.join(" · ")), amountsWithoutRule: noRule };
-\`\`\`
-   - Library listing (RX-DS-01): in Figma, count from the canvas, not from memory, what the screen takes from the library:
-     instances of library components, instances of local ones, the \`Local/\` components created in this run and whether each
-     carries its mark, and frames drawn by hand under the name of a component the inventory has (a redraw). Fill KNOWN from
-     the inventory. Fix: replace each redraw with an instance, mark each unmarked local component, then run it again.
-     Report the numbers in the DESIGN SYSTEM line; redrawn is 0, or each one is explained there.
+return { screens: screens.length, count: ok + "/" + all.length, unlabelled: all.filter(([, p]) => !p.ok).map(([k, p]) => k + " · " + p.seen.join(" · ")), amountsWithoutRule: noRule };`;
 
-\`\`\`js
-const PAGE = "Page name", KNOWN = ["button", "input", "card"], LOCAL = /^Local\\//, MARK = /^Not in the library yet/i;
+/** A read-only use_figma listing, shipped as scripts/library-listing.md; the delivery guide points at it. */
+export const LIBRARY_LISTING = `const PAGE = "Page name", KNOWN = ["button", "input", "card"], LOCAL = /^Local\\//, MARK = /^Not in the library yet/i;
 await figma.loadAllPagesAsync();
 const page = figma.root.children.find((p) => p.name === PAGE);
 const names = new Set(KNOWN.map((k) => k.toLowerCase())), leaf = (n) => n.split("/").pop().trim().toLowerCase();
@@ -488,21 +448,10 @@ for (const n of page.findAll((x) => x.type === "INSTANCE")) {
 const created = figma.root.findAllWithCriteria({ types: ["COMPONENT", "COMPONENT_SET"] }).filter((c) => LOCAL.test(c.name))
   .map((c) => c.name + ((c.annotations ?? []).some((a) => MARK.test(a.label ?? "")) ? "" : " · unmarked"));
 const redrawn = page.findAll((x) => x.type === "FRAME" && names.has(leaf(x.name))).map((x) => x.name);
-return { libraryInstances: lib, localInstances: local, newLocal: [...created], redrawn };
-\`\`\`
-   - Design system listing (RX-UI-15, RX-DS-06): in Figma, the DESIGN SYSTEM numbers also come from a
-     read-only listing, not from memory. It measures what a look at the render misses: the stroke an icon
-     ends up with after it was scaled (a 24 px icon at 1.75 scaled to 16 px draws 1.17), every icon
-     colour, an icon whose colour changes in the same place (a row's icons grey, one ink), a variant that
-     changes size with its state (78 against 80 px moves the layout when it is picked), and property
-     combinations with no variant. Fix, then run
-     it again before the gate: resize icons, never scale them (or draw a master per size); give icons
-     colours from variables only; make the variants of one set the same size; draw each missing
-     combination or write why it is not needed in the set's description, under "Not drawn:"; put an instance of
-     each set beside it at its smallest width, with the longest label (RX-DS-12). Elsewhere, measure the same from the code or the render.
+return { libraryInstances: lib, localInstances: local, newLocal: [...created], redrawn };`;
 
-\`\`\`js
-const PAGE = "Page name", ICON = /^icons?[\\/ ]/i, STATE = /state|status|selected|checked|active|pressed|disabled/i;
+/** A read-only use_figma listing, shipped as scripts/ds-listing.md; the delivery guide points at it. */
+export const DS_LISTING = `const PAGE = "Page name", ICON = /^icons?[\\/ ]/i, STATE = /state|status|selected|checked|active|pressed|disabled/i;
 const page = figma.root.children.find((p) => p.name === PAGE); await page.loadAsync();
 const hex = (c) => "#" + [c.r, c.g, c.b].map((v) => Math.round(v * 255).toString(16).padStart(2, "0")).join("");
 const strokes = {}, colours = {}, unbound = new Set(), byPlace = new Map(), offCenter = new Set();
@@ -553,8 +502,59 @@ for (const set of page.findAll((x) => x.type === "COMPONENT_SET")) {
   for (const i of page.findAll((x) => x.type === "INSTANCE")) if ((await i.getMainComponentAsync())?.parent === set && !inComponent(i)) examples.push(i);
   if (!examples.length) noExample.push(set.name);
 }
-return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixedInOnePlace: mixed, offCenterIcons: [...offCenter], unevenSets: uneven, missingVariants: missing, notWrittenOff, noSmallestWidthExample: noExample };
-\`\`\`
+return { iconStrokes: strokes, iconColours: colours, unbound: [...unbound], mixedInOnePlace: mixed, offCenterIcons: [...offCenter], unevenSets: uneven, missingVariants: missing, notWrittenOff, noSmallestWidthExample: noExample };`;
+
+export const DESIGN_DELIVER_BODY = `# RYUX Design: verify and deliver
+
+Stage 6 of capabilities/design.md. Read it when the screens are built, not before: read earlier, it rides along in
+every later step. Stages 1 to 5 are in capabilities/design.md.
+
+6. **Verify and deliver.**
+   - Facts: check every product fact on the canvas (tool and command names, integrations,
+     platforms, pages, numbers) against the brief or the repo (RX-PR-02).
+   - Open-rule sweep (RX-PR-02): list every rule and number nobody decided (a fee, a minimum, a
+     time limit, a deadline). Start from Business rules in DESIGN.md: its Not decided list gives the
+     RULES entries, its Decided list gives label: null; then add what the Assumptions, the open
+     questions, and the canvas show that it does not list. When the project has a DESIGN.md, add each
+     new open rule under Not decided (a context change, listed in the final message). Search the text
+     of every screen for each one; in Figma, read every text node of the page. Each one shown gets its
+     label on that same screen or leaves the screen; a read-me board, a notes frame, or the final
+     message does not count. On the canvas the label is a Figma annotation on that node or its row
+     ("Prototype rule, not decided yet: the fee"), not a chip inside the UI, which competes with the
+     content; in code it is visible text beside the value. On a marketing surface (a landing page, a
+     store listing, an ad), nothing on the design says sample, example, or placeholder either (RX-AS-03).
+     Set the frame widths in the listing. Report it in the gate's CONTENT line.
+   - Count it, do not recall it: the CONTENT numbers come from a listing of the canvas, not from
+     memory, and the listing decides "labelled", not you. Every amount on a screen is a rule to place:
+     an open rule (a fee, a price, a deadline), a fact the brief sets, or sample data that is not a rule;
+     a fee the brief does not set (delivery, service, admin) is an open rule even when it reads like
+     cart data. In Figma, write RULES in this read-only listing, one entry per open rule: words that find
+     it in a row ("ongkos kirim") and a word its label must contain ("kirim"); facts and sample data get
+     label: null. A rule on a screen counts as labelled only when a label beside it (in its card or row,
+     or within NEAR px) contains that word (or an annotation on the text or its row whose label contains it); a
+     label naming another rule does not count. The unit is one
+     rule on one screen: <tagged>/<shown> is the listing's count, so a repeated value needs its label on
+     each screen. Fix every unlabelled pair and every amount without a rule, then run it again: the
+     listing is the last use_figma call before the gate, and any later edit means running it again.
+     Elsewhere, list the same from the rendered text.
+     In Figma, send the code block in scripts/open-rules.md, unchanged, as one use_figma call, with the names on its first line filled in.
+   - Library listing (RX-DS-01): in Figma, count from the canvas, not from memory, what the screen takes from the library:
+     instances of library components, instances of local ones, the \`Local/\` components created in this run and whether each
+     carries its mark, and frames drawn by hand under the name of a component the inventory has (a redraw). Fill KNOWN from
+     the inventory. Fix: replace each redraw with an instance, mark each unmarked local component, then run it again.
+     Report the numbers in the DESIGN SYSTEM line; redrawn is 0, or each one is explained there.
+     In Figma, send the code block in scripts/library-listing.md, unchanged, as one use_figma call, with the names on its first line filled in.
+   - Design system listing (RX-UI-15, RX-DS-06): in Figma, the DESIGN SYSTEM numbers also come from a
+     read-only listing, not from memory. It measures what a look at the render misses: the stroke an icon
+     ends up with after it was scaled (a 24 px icon at 1.75 scaled to 16 px draws 1.17), every icon
+     colour, an icon whose colour changes in the same place (a row's icons grey, one ink), a variant that
+     changes size with its state (78 against 80 px moves the layout when it is picked), and property
+     combinations with no variant. Fix, then run
+     it again before the gate: resize icons, never scale them (or draw a master per size); give icons
+     colours from variables only; make the variants of one set the same size; draw each missing
+     combination or write why it is not needed in the set's description, under "Not drawn:"; put an instance of
+     each set beside it at its smallest width, with the longest label (RX-DS-12). Elsewhere, measure the same from the code or the render.
+     In Figma, send the code block in scripts/ds-listing.md, unchanged, as one use_figma call, with the names on its first line filled in.
    - Passes when: one icon stroke (or one per drawn master size, written down), every icon colour on a
      variable and one colour per role (no two greys doing one job), one colour for the icons in one
      place unless the state changes it, no icon whose glyph is off the center of its box, no uneven set, every missing variant drawn or written off in its set's description under "Not drawn:" (notWrittenOff 0),
