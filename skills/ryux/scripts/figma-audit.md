@@ -79,6 +79,16 @@ const nm = (n) => names.get(n) || n.name;
 const PINNED = /\b(bar|footer|toolbar|tabbar|header|sticky|sheet|dialog|modal|toast|snackbar|popover|scrim|backdrop|dim|keyboard|status ?bar|home ?indicator|background|bg)\b/i;
 const CHROME = /\b(keyboard|status ?bar|home ?indicator)\b/i; // system chrome: its insides are not checked
 const fbox = box(frame);
+const kids = new Map();
+for (const e of nodes) {
+const p = e.ancestors[e.ancestors.length - 1];
+if (e.n !== frame && p)
+kids.set(p, [...(kids.get(p) || []), box(e.n)]);
+}
+const uneven = (v) => { v.sort((a, c) => a[0] - c[0]); if (v.length === 2)
+return Math.abs(v[0][1] - v[1][1]) > 2; const g = v.slice(1).map((w, i) => w[0] - (v[i][0] + v[i][1])); return g.some((x) => Math.abs(x - g[0]) > 2); };
+const byScale = (p) => { const b = kids.get(p) || []; if (b.length < 2)
+return false; const near = (x, y) => Math.abs(x - y) <= 1; return (b.every((r) => near(r.y, b[0].y) && near(r.height, b[0].height)) && uneven(b.map((r) => [r.x, r.width]))) || (b.every((r) => near(r.x, b[0].x) && near(r.width, b[0].width)) && uneven(b.map((r) => [r.y, r.height]))); };
 const loose = nodes.filter((e) => {
 if (e.n === frame || e.inInstance)
 return false;
@@ -88,6 +98,10 @@ if (!free || PINNED.test(nm(e.n)) || e.ancestors.some((a) => a !== frame && CHRO
 return false;
 if (e.n.layoutMode && e.n.layoutMode !== "NONE")
 return false; // an auto layout section placed on the screen
+if (byScale(parent))
+return false;
+if (parent !== frame && /^(RECTANGLE|ELLIPSE|LINE|VECTOR|POLYGON|STAR|BOOLEAN_OPERATION)$/.test(e.n.type))
+return false;
 const b = box(e.n);
 return !(b.width >= fbox.width * 0.9 && b.height >= fbox.height * 0.9);
 });
@@ -258,8 +272,8 @@ return { ...e, n: hit };
 const small = new Map();
 for (const e of [...targets.filter((t) => !heldByRow(t)), ...links]) {
 const b = box(e.n), m = Math.min(b.width, b.height);
-if (m >= 44)
-continue;
+if (m >= (fbox.width >= 1024 ? 24 : 44))
+continue; // 44 is for a finger; a desktop-width frame is held to 24
 if (m < 24)
 c.targetsUnder24++;
 else
@@ -489,11 +503,13 @@ if (n.type !== "TEXT" || [...name].length < 6 || !name.includes(" ") || !/^\p{Lu
 continue;
 if (a.layers.filter((e) => e.n.type === "TEXT" && e.n.characters.trim() === name).length > 1)
 continue;
+if (info.filter((b) => b.layers.some((e) => e.n.type === "TEXT" && e.n.characters.trim() === name)).length >= 3)
+continue;
 const card = [...anc].reverse().find((k) => k !== a.f && box(k).height <= a.fb.height * 0.4 && box(k).width >= a.fb.width * 0.6 && !FCHROME.test(k.name));
 if (!card)
 continue;
 const promised = findShown(card, (k) => k.type === "TEXT").flatMap((k) => [...k.characters.matchAll(TIME)].map((m) => m[1].replace(":", ".")));
-if (!promised.length)
+if (new Set(promised).size !== 1)
 continue;
 info.forEach((b, j) => {
 if (j === i)

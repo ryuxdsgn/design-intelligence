@@ -471,11 +471,22 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
             if a.layers.iter().filter(|(m, _)| t.ty(*m) == "TEXT" && t.chars(*m).trim() == name).count() > 1 {
                 continue;
             }
+            // a name on three or more screens is the product's own: the user in the header, a nav label, a room in every
+            // list. A person's card is on the list and on their own screen (ten runs, 2026-12-02: 36 to 45 false warns each
+            // in three of them, from the header's clock)
+            if info.iter().filter(|b| b.layers.iter().any(|(m, _)| t.ty(*m) == "TEXT" && t.chars(*m).trim() == name)).count() >= 3 {
+                continue;
+            }
             // the card: the nearest container well under the screen's height
             let Some(&card) = anc.iter().rev().find(|&&c| c != screens[i] && t.bx(c).h <= fa.h * 0.4 && t.bx(c).w >= fa.w * 0.6 && !r.chrome.is_match(&t.name(c))) else { continue };
             let promised: Vec<String> = t.find_shown(card, &mut |k| t.ty(k) == "TEXT").iter()
                 .flat_map(|&k| time.captures_iter(&t.chars(k)).map(|m| m[1].replace(':', ".")).collect::<Vec<_>>()).collect();
-            if promised.is_empty() {
+            // one card, one promised hour: a block with a start and an end, or a row of several hours, is a form or a
+            // schedule, and its labels ("Jam mulai") are not a person
+            let mut distinct = promised.clone();
+            distinct.sort();
+            distinct.dedup();
+            if distinct.len() != 1 {
                 continue;
             }
             for (j, b) in info.iter().enumerate() {
@@ -832,6 +843,33 @@ pub fn audit(input: &Value) -> Value {
 
         // Construction (RX-DS-12).
         let fbox = t.bx(frame);
+        // Blocks placed along a scale: the children of one frame share a row (or a column) and sit at uneven steps, as
+        // a timeline's bookings do by the hour. They are positioned by their value, not left loose; an even hand-placed
+        // row is still loose. (Ten runs, 2026-12-02: RX-DS-12 failed in eight, mostly on timeline blocks.)
+        let mut kids: std::collections::HashMap<usize, Vec<Rect>> = std::collections::HashMap::new();
+        for e in nodes.iter().filter(|e| e.n != frame) {
+            if let Some(&p) = e.anc.last() {
+                kids.entry(p).or_default().push(t.bx(e.n));
+            }
+        }
+        let by_scale = |parent: usize| -> bool {
+            let Some(b) = kids.get(&parent) else { return false };
+            if b.len() < 2 {
+                return false;
+            }
+            let near = |x: f64, y: f64| (x - y).abs() <= 1.0;
+            let uneven = |mut v: Vec<(f64, f64)>| -> bool {
+                v.sort_by(|a, c| a.0.partial_cmp(&c.0).unwrap_or(std::cmp::Ordering::Equal));
+                if v.len() == 2 {
+                    return (v[0].1 - v[1].1).abs() > 2.0;
+                }
+                let gaps: Vec<f64> = v.windows(2).map(|w| w[1].0 - (w[0].0 + w[0].1)).collect();
+                gaps.iter().any(|g| (g - gaps[0]).abs() > 2.0)
+            };
+            let row = b.iter().all(|r| near(r.y, b[0].y) && near(r.h, b[0].h));
+            let col = b.iter().all(|r| near(r.x, b[0].x) && near(r.w, b[0].w));
+            (row && uneven(b.iter().map(|r| (r.x, r.w)).collect())) || (col && uneven(b.iter().map(|r| (r.y, r.h)).collect()))
+        };
         let loose: Vec<usize> = nodes
             .iter()
             .filter(|e| {
@@ -843,7 +881,13 @@ pub fn audit(input: &Value) -> Value {
                 if !free || r.pinned.is_match(&nm(e.n)) || e.anc.iter().any(|&a| a != frame && r.chrome.is_match(&nm(a))) {
                     return false;
                 }
-                if !layout_none(e.n) {
+                if !layout_none(e.n) || by_scale(parent) {
+                    return false;
+                }
+                // a drawn graphic: shapes inside a frame of their own (a check mark's strokes, a progress track with its
+                // fill and markers). Auto layout places the frame; its strokes are not loose layers. Shapes put straight
+                // on the screen still are.
+                if parent != frame && matches!(t.ty(e.n), "RECTANGLE" | "ELLIPSE" | "LINE" | "VECTOR" | "POLYGON" | "STAR" | "BOOLEAN_OPERATION") {
                     return false;
                 }
                 let b = t.bx(e.n);
@@ -1144,7 +1188,9 @@ pub fn audit(input: &Value) -> Value {
         for n in hits {
             let b = t.bx(n);
             let m = min_js(b.w, b.h);
-            if m >= 44.0 {
+            // 44 px is the size for a finger; a frame as wide as a desktop window is used with a pointer and is held to
+            // the 24 px floor only (ten web runs: "under 44x44" was the most frequent finding in every one)
+            if m >= if fbox.w >= 1024.0 { 24.0 } else { 44.0 } {
                 continue;
             }
             if m < 24.0 { o.inc("targetsUnder24", 1) } else { o.inc("targetsUnder44", 1) }

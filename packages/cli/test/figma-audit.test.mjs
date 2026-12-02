@@ -631,3 +631,62 @@ test("REST: a link to a frame inside a section finds the frame's page in one req
     globalThis.fetch = real;
   }
 });
+
+test("across screens: a name in the header of every screen is not a person's card promising an hour", async () => {
+  // Ten five-screen runs, 2026-12-01 to 2026-12-02: the header's clock ("pukul 09.50") beside the user's name or a nav
+  // label drew 36 to 45 "promises 09.50, but 02-pesan-ruang offers…" warnings in three runs; each cost a fix round.
+  const header = (clock) => node("FRAME", "Kepala halaman", [0, 0, 390, 64], { fills: [white] }, [text("User", "Sari Wulandari", [16, 20, 160, 20]), text("Nav", "Pesan ruang", [190, 20, 90, 20]), text("Clock", `Pukul ${clock}`, [300, 20, 80, 20])]);
+  const slot = (h, x) => node("FRAME", "Slot", [x, 300, 100, 44], { fills: [white] }, [text("Time", h, [x + 30, 312, 40, 20])]);
+  const r = await audit([
+    screen("01-beranda", [header("09.40")]),
+    screen("02-pesan-ruang", [header("09.42"), slot("08.00", 16), slot("13.00", 140), slot("14.00", 264)]),
+    screen("03-detail", [header("09.50")]),
+  ]);
+  assert.deepEqual(r.findings.filter((f) => f.rule === "RX-AS-03").map((f) => f.message), []);
+  // a form block with a start and an end hour is not a card promising one hour: its labels ("Jam mulai") repeat on the
+  // booking screen, and the same runs drew 17 and 18 warnings from them
+  const quick = node("FRAME", "Pintasan pesan ruang", [16, 100, 358, 160], { fills: [white] }, [text("L1", "Jam mulai", [32, 116, 100, 20]), text("V1", "10.00", [32, 140, 60, 20]), text("L2", "Jam selesai", [200, 116, 100, 20]), text("V2", "11.00", [200, 140, 60, 20])]);
+  const form = await audit([
+    screen("01-beranda", [quick]),
+    screen("02-pesan-ruang", [text("L1", "Jam mulai", [16, 100, 100, 20]), text("L2", "Jam selesai", [200, 100, 100, 20]), slot("08.00", 16), slot("13.00", 140), slot("14.00", 264)]),
+  ]);
+  assert.deepEqual(form.findings.filter((f) => f.rule === "RX-AS-03").map((f) => f.message), []);
+});
+
+test("construction: blocks placed along a scale (a timeline's bookings) are not loose layers; an even hand-placed row still is", async () => {
+  // Ten five-screen runs, 2026-12-01 to 2026-12-02: RX-DS-12 failed in eight, mostly on timeline blocks set by the hour;
+  // one run ran the audit about six times before it found a way to mark them.
+  const block = (x, w, y) => node("RECTANGLE", "dipesan", [x, y, w, 24], { fills: [ink] });
+  const track = (y) => node("FRAME", "Garis waktu", [16, y, 358, 24], { layoutMode: "NONE" }, [block(16, 40, y), block(90, 90, y), block(250, 30, y), block(300, 60, y)]);
+  const board = node("FRAME", "Content", [0, 100, 390, 600], { layoutMode: "VERTICAL" }, [track(300), track(340), track(380)]);
+  assert.deepEqual(rules(await audit([screen("01", [board], { layoutMode: "VERTICAL" })])), []);
+  // six buttons at even steps in a frame without auto layout: still loose
+  const row = node("FRAME", "Aksi", [16, 300, 358, 44], { layoutMode: "NONE" }, Array.from({ length: 6 }, (_, i) => node("FRAME", `Tombol ${i}`, [16 + i * 58, 300, 50, 44], { fills: [ink], layoutMode: "NONE" })));
+  assert.deepEqual(rules(await audit([screen("02", [node("FRAME", "Content", [0, 100, 390, 600], { layoutMode: "VERTICAL" }, [row])], { layoutMode: "VERTICAL" })])), ["fail RX-DS-12"]);
+});
+
+test("construction: the strokes of a drawn graphic in its own frame are not loose layers", async () => {
+  // Three runs, 2026-12-02: RX-DS-12 failed on "Centang" (a check mark's strokes in each checkbox), "Lintasan" and
+  // "Garis" (a progress track with its fill and markers); one run rebuilt its timeline and ran the audit four times.
+  const check = (y) => node("FRAME", "Centang", [16, y, 20, 20], { layoutMode: "NONE" }, [node("VECTOR", "garis 1", [20, y + 8, 5, 5]), node("VECTOR", "garis 2", [24, y + 5, 9, 9])]);
+  const track = node("FRAME", "Lintasan", [16, 300, 358, 12], { layoutMode: "NONE" }, [node("RECTANGLE", "jalur", [16, 304, 358, 4], { fills: [ink] }), node("RECTANGLE", "isi", [16, 304, 120, 4], { fills: [ink] }), node("ELLIPSE", "titik", [130, 300, 12, 12], { fills: [ink] })]);
+  const content = node("FRAME", "Content", [0, 100, 390, 600], { layoutMode: "VERTICAL" }, [check(120), check(160), check(200), track]);
+  assert.deepEqual(rules(await audit([screen("01", [content], { layoutMode: "VERTICAL" })])), []);
+  // shapes placed straight on the screen are still loose: the screen itself is not a graphic
+  const cards = Array.from({ length: 6 }, (_, i) => node("RECTANGLE", `Kartu ${i}`, [16, 100 + i * 110, 358, 96], { fills: [ink] }));
+  assert.deepEqual(rules(await audit([screen("02", cards, { layoutMode: "NONE" })])), ["fail RX-DS-12"]);
+});
+
+test("targets: a desktop-width frame is held to 24 px, a phone frame to 44", async () => {
+  // Ten web runs at 1440 px, 2026-12-01 to 2026-12-03: "under 44x44" was the most frequent finding in every one (up to
+  // 24 in a run) for chips 28 px high and 24 px radios, which a pointer reaches; 44 is the size for a finger.
+  const btn = (w, h) => node("FRAME", "Button", [16, 300, w, h], { fills: [ink] }, [text("Label", "Pesan", [24, 304, 40, 16], { fills: [white] })]);
+  const wide = (kids) => node("FRAME", "01", [0, 0, 1440, 900], { fills: [white], clipsContent: true, layoutMode: "VERTICAL" }, kids);
+  assert.deepEqual(rules(await audit([wide([btn(100, 32)])])), []);
+  const small = await audit([wide([btn(100, 20)])]);
+  assert.deepEqual(rules(small), ["fail RX-A11Y-02"]);
+  assert.match(small.findings[0].message, /100x20, under 24x24/);
+  const phone = await audit([screen("02", [btn(100, 32)], { layoutMode: "VERTICAL" })]);
+  assert.deepEqual(rules(phone), ["warn RX-A11Y-02"]);
+  assert.match(phone.findings[0].message, /100x32, under 44x44/);
+});

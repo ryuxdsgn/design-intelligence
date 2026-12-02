@@ -27366,5 +27366,3311 @@
    "more": 0,
    "gate": "figma audit (Flow): screens 2 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 5, unbound spacing 0 · built in auto layout 2/2 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 1, small uppercase labels 0, section cards 0, text under 12 px 0/3, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
   }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01-beranda",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Kepala halaman",
+         "x": 0,
+         "y": 0,
+         "width": 390,
+         "height": 64,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 64
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "User",
+           "x": 16,
+           "y": 20,
+           "width": 160,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 20,
+            "width": 160,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Sari Wulandari",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Nav",
+           "x": 190,
+           "y": 20,
+           "width": 90,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 190,
+            "y": 20,
+            "width": 90,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pesan ruang",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Clock",
+           "x": 300,
+           "y": 20,
+           "width": 80,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 300,
+            "y": 20,
+            "width": 80,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pukul 09.40",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "FRAME",
+       "name": "02-pesan-ruang",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Kepala halaman",
+         "x": 0,
+         "y": 0,
+         "width": 390,
+         "height": 64,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 64
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "User",
+           "x": 16,
+           "y": 20,
+           "width": 160,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 20,
+            "width": 160,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Sari Wulandari",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Nav",
+           "x": 190,
+           "y": 20,
+           "width": 90,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 190,
+            "y": 20,
+            "width": 90,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pesan ruang",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Clock",
+           "x": 300,
+           "y": 20,
+           "width": 80,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 300,
+            "y": 20,
+            "width": 80,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pukul 09.42",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Slot",
+         "x": 16,
+         "y": 300,
+         "width": 100,
+         "height": 44,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 300,
+          "width": 100,
+          "height": 44
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Time",
+           "x": 46,
+           "y": 312,
+           "width": 40,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 46,
+            "y": 312,
+            "width": 40,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "08.00",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Slot",
+         "x": 140,
+         "y": 300,
+         "width": 100,
+         "height": 44,
+         "absoluteBoundingBox": {
+          "x": 140,
+          "y": 300,
+          "width": 100,
+          "height": 44
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Time",
+           "x": 170,
+           "y": 312,
+           "width": 40,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 170,
+            "y": 312,
+            "width": 40,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "13.00",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Slot",
+         "x": 264,
+         "y": 300,
+         "width": 100,
+         "height": 44,
+         "absoluteBoundingBox": {
+          "x": 264,
+          "y": 300,
+          "width": 100,
+          "height": 44
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Time",
+           "x": 294,
+           "y": 312,
+           "width": 40,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 294,
+            "y": 312,
+            "width": 40,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "14.00",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "FRAME",
+       "name": "03-detail",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Kepala halaman",
+         "x": 0,
+         "y": 0,
+         "width": 390,
+         "height": 64,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 64
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "User",
+           "x": 16,
+           "y": 20,
+           "width": 160,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 20,
+            "width": 160,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Sari Wulandari",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Nav",
+           "x": 190,
+           "y": 20,
+           "width": 90,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 190,
+            "y": 20,
+            "width": 90,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pesan ruang",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "Clock",
+           "x": 300,
+           "y": 20,
+           "width": 80,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 300,
+            "y": 20,
+            "width": 80,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pukul 09.50",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01-beranda",
+    "02-pesan-ruang",
+    "03-detail"
+   ],
+   "counts": {
+    "screens": 3,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 18,
+    "unboundSpacing": 0,
+    "layoutScreens": 3,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 1,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 12,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-UI-05",
+     "level": "warn",
+     "frame": "02-pesan-ruang",
+     "node": "",
+     "message": "an empty band 236 pt tall from y 64; move the blocks together, give the space a job, or let the content fill it"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 3 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 18, unbound spacing 0 · built in auto layout 3/3 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 1, small uppercase labels 0, section cards 0, text under 12 px 0/12, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01-beranda",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Pintasan pesan ruang",
+         "x": 16,
+         "y": 100,
+         "width": 358,
+         "height": 160,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 100,
+          "width": 358,
+          "height": 160
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "L1",
+           "x": 32,
+           "y": 116,
+           "width": 100,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 32,
+            "y": 116,
+            "width": 100,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Jam mulai",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "V1",
+           "x": 32,
+           "y": 140,
+           "width": 60,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 32,
+            "y": 140,
+            "width": 60,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "10.00",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "L2",
+           "x": 200,
+           "y": 116,
+           "width": 100,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 200,
+            "y": 116,
+            "width": 100,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Jam selesai",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          },
+          {
+           "type": "TEXT",
+           "name": "V2",
+           "x": 200,
+           "y": 140,
+           "width": 60,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 200,
+            "y": 140,
+            "width": 60,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "11.00",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "FRAME",
+       "name": "02-pesan-ruang",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "TEXT",
+         "name": "L1",
+         "x": 16,
+         "y": 100,
+         "width": 100,
+         "height": 20,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 100,
+          "width": 100,
+          "height": 20
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "characters": "Jam mulai",
+         "fontSize": 15,
+         "fontName": {
+          "family": "Inter",
+          "style": "Regular"
+         },
+         "textStyleId": "S:1"
+        },
+        {
+         "type": "TEXT",
+         "name": "L2",
+         "x": 200,
+         "y": 100,
+         "width": 100,
+         "height": 20,
+         "absoluteBoundingBox": {
+          "x": 200,
+          "y": 100,
+          "width": 100,
+          "height": 20
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "characters": "Jam selesai",
+         "fontSize": 15,
+         "fontName": {
+          "family": "Inter",
+          "style": "Regular"
+         },
+         "textStyleId": "S:1"
+        },
+        {
+         "type": "FRAME",
+         "name": "Slot",
+         "x": 16,
+         "y": 300,
+         "width": 100,
+         "height": 44,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 300,
+          "width": 100,
+          "height": 44
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Time",
+           "x": 46,
+           "y": 312,
+           "width": 40,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 46,
+            "y": 312,
+            "width": 40,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "08.00",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Slot",
+         "x": 140,
+         "y": 300,
+         "width": 100,
+         "height": 44,
+         "absoluteBoundingBox": {
+          "x": 140,
+          "y": 300,
+          "width": 100,
+          "height": 44
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Time",
+           "x": 170,
+           "y": 312,
+           "width": 40,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 170,
+            "y": 312,
+            "width": 40,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "13.00",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        },
+        {
+         "type": "FRAME",
+         "name": "Slot",
+         "x": 264,
+         "y": 300,
+         "width": 100,
+         "height": 44,
+         "absoluteBoundingBox": {
+          "x": 264,
+          "y": 300,
+          "width": 100,
+          "height": 44
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 1,
+            "g": 1,
+            "b": 1
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Time",
+           "x": 294,
+           "y": 312,
+           "width": 40,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 294,
+            "y": 312,
+            "width": 40,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 0.08,
+              "g": 0.07,
+              "b": 0.06
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "14.00",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01-beranda",
+    "02-pesan-ruang"
+   ],
+   "counts": {
+    "screens": 2,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 13,
+    "unboundSpacing": 0,
+    "layoutScreens": 2,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 1,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 9,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-UI-05",
+     "level": "warn",
+     "frame": "02-pesan-ruang",
+     "node": "",
+     "message": "an empty band 180 pt tall from y 120; move the blocks together, give the space a job, or let the content fill it"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 2 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 13, unbound spacing 0 · built in auto layout 2/2 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 1, small uppercase labels 0, section cards 0, text under 12 px 0/9, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "layoutMode": "VERTICAL",
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Content",
+         "x": 0,
+         "y": 100,
+         "width": 390,
+         "height": 600,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 100,
+          "width": 390,
+          "height": 600
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "FRAME",
+           "name": "Garis waktu",
+           "x": 16,
+           "y": 300,
+           "width": 358,
+           "height": 24,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 300,
+            "width": 358,
+            "height": 24
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "NONE",
+           "children": [
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 16,
+             "y": 300,
+             "width": 40,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 16,
+              "y": 300,
+              "width": 40,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 90,
+             "y": 300,
+             "width": 90,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 90,
+              "y": 300,
+              "width": 90,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 250,
+             "y": 300,
+             "width": 30,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 250,
+              "y": 300,
+              "width": 30,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 300,
+             "y": 300,
+             "width": 60,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 300,
+              "y": 300,
+              "width": 60,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "type": "FRAME",
+           "name": "Garis waktu",
+           "x": 16,
+           "y": 340,
+           "width": 358,
+           "height": 24,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 340,
+            "width": 358,
+            "height": 24
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "NONE",
+           "children": [
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 16,
+             "y": 340,
+             "width": 40,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 16,
+              "y": 340,
+              "width": 40,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 90,
+             "y": 340,
+             "width": 90,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 90,
+              "y": 340,
+              "width": 90,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 250,
+             "y": 340,
+             "width": 30,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 250,
+              "y": 340,
+              "width": 30,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 300,
+             "y": 340,
+             "width": 60,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 300,
+              "y": 340,
+              "width": 60,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "type": "FRAME",
+           "name": "Garis waktu",
+           "x": 16,
+           "y": 380,
+           "width": 358,
+           "height": 24,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 380,
+            "width": 358,
+            "height": 24
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "NONE",
+           "children": [
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 16,
+             "y": 380,
+             "width": 40,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 16,
+              "y": 380,
+              "width": 40,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 90,
+             "y": 380,
+             "width": 90,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 90,
+              "y": 380,
+              "width": 90,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 250,
+             "y": 380,
+             "width": 30,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 250,
+              "y": 380,
+              "width": 30,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "dipesan",
+             "x": 300,
+             "y": 380,
+             "width": 60,
+             "height": 24,
+             "absoluteBoundingBox": {
+              "x": 300,
+              "y": 380,
+              "width": 60,
+              "height": 24
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 12,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 0,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 12, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/0, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "02",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "layoutMode": "VERTICAL",
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Content",
+         "x": 0,
+         "y": 100,
+         "width": 390,
+         "height": 600,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 100,
+          "width": 390,
+          "height": 600
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "FRAME",
+           "name": "Aksi",
+           "x": 16,
+           "y": 300,
+           "width": 358,
+           "height": 44,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 300,
+            "width": 358,
+            "height": 44
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "NONE",
+           "children": [
+            {
+             "type": "FRAME",
+             "name": "Tombol 0",
+             "x": 16,
+             "y": 300,
+             "width": 50,
+             "height": 44,
+             "absoluteBoundingBox": {
+              "x": 16,
+              "y": 300,
+              "width": 50,
+              "height": 44
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "layoutMode": "NONE",
+             "children": []
+            },
+            {
+             "type": "FRAME",
+             "name": "Tombol 1",
+             "x": 74,
+             "y": 300,
+             "width": 50,
+             "height": 44,
+             "absoluteBoundingBox": {
+              "x": 74,
+              "y": 300,
+              "width": 50,
+              "height": 44
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "layoutMode": "NONE",
+             "children": []
+            },
+            {
+             "type": "FRAME",
+             "name": "Tombol 2",
+             "x": 132,
+             "y": 300,
+             "width": 50,
+             "height": 44,
+             "absoluteBoundingBox": {
+              "x": 132,
+              "y": 300,
+              "width": 50,
+              "height": 44
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "layoutMode": "NONE",
+             "children": []
+            },
+            {
+             "type": "FRAME",
+             "name": "Tombol 3",
+             "x": 190,
+             "y": 300,
+             "width": 50,
+             "height": 44,
+             "absoluteBoundingBox": {
+              "x": 190,
+              "y": 300,
+              "width": 50,
+              "height": 44
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "layoutMode": "NONE",
+             "children": []
+            },
+            {
+             "type": "FRAME",
+             "name": "Tombol 4",
+             "x": 248,
+             "y": 300,
+             "width": 50,
+             "height": 44,
+             "absoluteBoundingBox": {
+              "x": 248,
+              "y": 300,
+              "width": 50,
+              "height": 44
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "layoutMode": "NONE",
+             "children": []
+            },
+            {
+             "type": "FRAME",
+             "name": "Tombol 5",
+             "x": 306,
+             "y": 300,
+             "width": 50,
+             "height": 44,
+             "absoluteBoundingBox": {
+              "x": 306,
+              "y": 300,
+              "width": 50,
+              "height": 44
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "layoutMode": "NONE",
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "02"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 6,
+    "unboundSpacing": 0,
+    "layoutScreens": 0,
+    "looseLayers": 6,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 0,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-DS-12",
+     "level": "fail",
+     "frame": "02",
+     "node": "Tombol 0",
+     "message": "6 layers placed by x and y outside auto layout (e.g. \"Tombol 0\"); build the screen from auto layout sections"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 6, unbound spacing 0 · built in auto layout 0/1 screens, loose layers 6, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/0, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 1 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "layoutMode": "VERTICAL",
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Content",
+         "x": 0,
+         "y": 100,
+         "width": 390,
+         "height": 600,
+         "absoluteBoundingBox": {
+          "x": 0,
+          "y": 100,
+          "width": 390,
+          "height": 600
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [],
+         "strokes": [],
+         "effects": [],
+         "layoutMode": "VERTICAL",
+         "children": [
+          {
+           "type": "FRAME",
+           "name": "Centang",
+           "x": 16,
+           "y": 120,
+           "width": 20,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 120,
+            "width": 20,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "NONE",
+           "children": [
+            {
+             "type": "VECTOR",
+             "name": "garis 1",
+             "x": 20,
+             "y": 128,
+             "width": 5,
+             "height": 5,
+             "absoluteBoundingBox": {
+              "x": 20,
+              "y": 128,
+              "width": 5,
+              "height": 5
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "VECTOR",
+             "name": "garis 2",
+             "x": 24,
+             "y": 125,
+             "width": 9,
+             "height": 9,
+             "absoluteBoundingBox": {
+              "x": 24,
+              "y": 125,
+              "width": 9,
+              "height": 9
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "type": "FRAME",
+           "name": "Centang",
+           "x": 16,
+           "y": 160,
+           "width": 20,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 160,
+            "width": 20,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "NONE",
+           "children": [
+            {
+             "type": "VECTOR",
+             "name": "garis 1",
+             "x": 20,
+             "y": 168,
+             "width": 5,
+             "height": 5,
+             "absoluteBoundingBox": {
+              "x": 20,
+              "y": 168,
+              "width": 5,
+              "height": 5
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "VECTOR",
+             "name": "garis 2",
+             "x": 24,
+             "y": 165,
+             "width": 9,
+             "height": 9,
+             "absoluteBoundingBox": {
+              "x": 24,
+              "y": 165,
+              "width": 9,
+              "height": 9
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "type": "FRAME",
+           "name": "Centang",
+           "x": 16,
+           "y": 200,
+           "width": 20,
+           "height": 20,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 200,
+            "width": 20,
+            "height": 20
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "NONE",
+           "children": [
+            {
+             "type": "VECTOR",
+             "name": "garis 1",
+             "x": 20,
+             "y": 208,
+             "width": 5,
+             "height": 5,
+             "absoluteBoundingBox": {
+              "x": 20,
+              "y": 208,
+              "width": 5,
+              "height": 5
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "VECTOR",
+             "name": "garis 2",
+             "x": 24,
+             "y": 205,
+             "width": 9,
+             "height": 9,
+             "absoluteBoundingBox": {
+              "x": 24,
+              "y": 205,
+              "width": 9,
+              "height": 9
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            }
+           ]
+          },
+          {
+           "type": "FRAME",
+           "name": "Lintasan",
+           "x": 16,
+           "y": 300,
+           "width": 358,
+           "height": 12,
+           "absoluteBoundingBox": {
+            "x": 16,
+            "y": 300,
+            "width": 358,
+            "height": 12
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [],
+           "strokes": [],
+           "effects": [],
+           "layoutMode": "NONE",
+           "children": [
+            {
+             "type": "RECTANGLE",
+             "name": "jalur",
+             "x": 16,
+             "y": 304,
+             "width": 358,
+             "height": 4,
+             "absoluteBoundingBox": {
+              "x": 16,
+              "y": 304,
+              "width": 358,
+              "height": 4
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "RECTANGLE",
+             "name": "isi",
+             "x": 16,
+             "y": 304,
+             "width": 120,
+             "height": 4,
+             "absoluteBoundingBox": {
+              "x": 16,
+              "y": 304,
+              "width": 120,
+              "height": 4
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            },
+            {
+             "type": "ELLIPSE",
+             "name": "titik",
+             "x": 130,
+             "y": 300,
+             "width": 12,
+             "height": 12,
+             "absoluteBoundingBox": {
+              "x": 130,
+              "y": 300,
+              "width": 12,
+              "height": 12
+             },
+             "visible": true,
+             "opacity": 1,
+             "fills": [
+              {
+               "type": "SOLID",
+               "color": {
+                "r": 0.08,
+                "g": 0.07,
+                "b": 0.06
+               }
+              }
+             ],
+             "strokes": [],
+             "effects": [],
+             "children": []
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 3,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 0,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 3, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/0, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "02",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "layoutMode": "NONE",
+       "children": [
+        {
+         "type": "RECTANGLE",
+         "name": "Kartu 0",
+         "x": 16,
+         "y": 100,
+         "width": 358,
+         "height": 96,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 100,
+          "width": 358,
+          "height": 96
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        },
+        {
+         "type": "RECTANGLE",
+         "name": "Kartu 1",
+         "x": 16,
+         "y": 210,
+         "width": 358,
+         "height": 96,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 210,
+          "width": 358,
+          "height": 96
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        },
+        {
+         "type": "RECTANGLE",
+         "name": "Kartu 2",
+         "x": 16,
+         "y": 320,
+         "width": 358,
+         "height": 96,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 320,
+          "width": 358,
+          "height": 96
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        },
+        {
+         "type": "RECTANGLE",
+         "name": "Kartu 3",
+         "x": 16,
+         "y": 430,
+         "width": 358,
+         "height": 96,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 430,
+          "width": 358,
+          "height": 96
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        },
+        {
+         "type": "RECTANGLE",
+         "name": "Kartu 4",
+         "x": 16,
+         "y": 540,
+         "width": 358,
+         "height": 96,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 540,
+          "width": 358,
+          "height": 96
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        },
+        {
+         "type": "RECTANGLE",
+         "name": "Kartu 5",
+         "x": 16,
+         "y": 650,
+         "width": 358,
+         "height": 96,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 650,
+          "width": 358,
+          "height": 96
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": []
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "02"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 6,
+    "unboundSpacing": 0,
+    "layoutScreens": 0,
+    "looseLayers": 6,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 0,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-DS-12",
+     "level": "fail",
+     "frame": "02",
+     "node": "Kartu 0",
+     "message": "6 layers placed by x and y outside auto layout (e.g. \"Kartu 0\"); build the screen from auto layout sections"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 6, unbound spacing 0 · built in auto layout 0/1 screens, loose layers 6, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/0, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 1 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01",
+       "x": 0,
+       "y": 0,
+       "width": 1440,
+       "height": 900,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "layoutMode": "VERTICAL",
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Button",
+         "x": 16,
+         "y": 300,
+         "width": 100,
+         "height": 32,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 300,
+          "width": 100,
+          "height": 32
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Label",
+           "x": 24,
+           "y": 304,
+           "width": 40,
+           "height": 16,
+           "absoluteBoundingBox": {
+            "x": 24,
+            "y": 304,
+            "width": 40,
+            "height": 16
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pesan",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 2,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 1,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 2, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/1, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01",
+       "x": 0,
+       "y": 0,
+       "width": 1440,
+       "height": 900,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 900
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "layoutMode": "VERTICAL",
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Button",
+         "x": 16,
+         "y": 300,
+         "width": 100,
+         "height": 20,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 300,
+          "width": 100,
+          "height": 20
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Label",
+           "x": 24,
+           "y": 304,
+           "width": 40,
+           "height": 16,
+           "absoluteBoundingBox": {
+            "x": 24,
+            "y": 304,
+            "width": 40,
+            "height": 16
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pesan",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 1,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 2,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 1,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-A11Y-02",
+     "level": "fail",
+     "frame": "01",
+     "node": "Button",
+     "message": "\"Button\" 100x20, under 24x24"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 1, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 2, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/1, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 1 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "02",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "layoutMode": "VERTICAL",
+       "children": [
+        {
+         "type": "FRAME",
+         "name": "Button",
+         "x": 16,
+         "y": 300,
+         "width": 100,
+         "height": 32,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 300,
+          "width": 100,
+          "height": 32
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "children": [
+          {
+           "type": "TEXT",
+           "name": "Label",
+           "x": 24,
+           "y": 304,
+           "width": 40,
+           "height": 16,
+           "absoluteBoundingBox": {
+            "x": 24,
+            "y": 304,
+            "width": 40,
+            "height": 16
+           },
+           "visible": true,
+           "opacity": 1,
+           "fills": [
+            {
+             "type": "SOLID",
+             "color": {
+              "r": 1,
+              "g": 1,
+              "b": 1
+             }
+            }
+           ],
+           "strokes": [],
+           "effects": [],
+           "characters": "Pesan",
+           "fontSize": 15,
+           "fontName": {
+            "family": "Inter",
+            "style": "Regular"
+           },
+           "textStyleId": "S:1"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "02"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 1,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 2,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 1,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-A11Y-02",
+     "level": "warn",
+     "frame": "02",
+     "node": "Button",
+     "message": "\"Button\" 100x32, under 44x44"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 1 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 2, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/1, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
+  }
  }
 ]
