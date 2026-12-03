@@ -633,7 +633,7 @@ every later step. Stages 1 to 5 are in capabilities/design.md.
      under 12 px, and each text colour against the fill behind it (4.5:1, or 3:1 from 24 px or 18.66 px bold); fix what
      fails. VISUAL QA then says it was checked by hand, that the other audit checks did not run and why, and names
      \`ryux install --save-dev\` so the user can add the audit.
-   - Close with the Delivery Gate, saying what was not designed, such as other widths or states. If
+   - Close with the Delivery Gate (capabilities/gate.md), saying what was not designed, such as other widths or states. If
      you wrote DESIGN.md, say so in the final message: which file, and each change as old → new ("(none) → …" for
      an added line).
    - Corrections: a correction the user makes for this product (copy, a pattern, a visual choice) goes

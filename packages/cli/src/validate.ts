@@ -15,7 +15,7 @@ export interface BundleReport {
 export function expectedFiles(): string[] {
   return [
     "SKILL.md",
-    ...["analyze", "analyze-research", "design", "design-direction", "design-deliver", "design-md", "build", "critique", "qa"].map((c) => `capabilities/${c}.md`),
+    ...["analyze", "analyze-research", "design", "design-direction", "design-deliver", "design-md", "build", "critique", "qa", "gate"].map((c) => `capabilities/${c}.md`),
     ...SKILLS.filter((s) => s.id !== "visual-qa").map((s) => `knowledge/${s.id}.md`),
     ...BRIEFED.map((id) => `knowledge/${id}.brief.md`),
     ...COMPONENT_CATALOG.map((c) => `knowledge/design-system/${c.id}.md`),
@@ -33,7 +33,7 @@ export function expectedFiles(): string[] {
  * or merging text. Raise a number only with a measured reason in the pull request.
  */
 export const SIZE_BUDGETS: Record<string, number> = {
-  "SKILL.md": 24100,
+  "SKILL.md": 19700,
   "capabilities/analyze.md": 9400,
   "capabilities/analyze-research.md": 5300,
   "capabilities/design.md": 28900,
@@ -43,6 +43,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "capabilities/build.md": 10000,
   "capabilities/critique.md": 20900,
   "capabilities/qa.md": 13800,
+  "capabilities/gate.md": 5600,
   "report.md": 5800,
   "knowledge/product.md": 28900,
   "knowledge/ux.md": 50400,

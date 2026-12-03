@@ -48,6 +48,7 @@ framework (questions, decision trees, templates) followed by its rules.
 | `capabilities/design-md.md` | Design: write or update DESIGN.md | |
 | `capabilities/build.md` | Build: implement in the repo's own stack | |
 | `capabilities/critique.md` | Critique: Design Read and evidence-backed findings | |
+| `capabilities/gate.md` | The Delivery Gate block and how each area is judged, read when the work is done | |
 | `knowledge/product.md` | Product thinking: user, task, goal, primary action, constraints, assumptions, and decisions backed by evidence | RX-PR |
 | `knowledge/ux.md` | UX architecture: information architecture, navigation, flows, grouping, disclosure, search and filters | RX-UX |
 | `knowledge/interaction.md` | Interaction design: before, during, result, recovery; feedback, confirmation, navigation, gestures, states, keyboard, local payments | RX-IX |

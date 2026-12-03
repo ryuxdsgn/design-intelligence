@@ -36,7 +36,7 @@ test("the bundle has every expected file and passes validation", () => {
 test("the router stays short enough to read on every task", async () => {
   // Held by characters, not lines: a line count let a 1,600-character line through (audit 2026-12-02).
   const { SIZE_BUDGETS } = await import("../dist/validate.js");
-  assert.ok(renderBundle()["SKILL.md"].length <= SIZE_BUDGETS["SKILL.md"] && SIZE_BUDGETS["SKILL.md"] <= 24100);
+  assert.ok(renderBundle()["SKILL.md"].length <= SIZE_BUDGETS["SKILL.md"] && SIZE_BUDGETS["SKILL.md"] <= 19700);
 });
 
 test("Build with no design asks Design's stage 1 questions, even for a prototype", () => {
@@ -123,7 +123,7 @@ test("critique findings keep the fields that make them actionable", () => {
 });
 
 test("the Delivery Gate separates verified from assumed", () => {
-  const router = renderBundle()["SKILL.md"];
+  const router = renderBundle()["capabilities/gate.md"]; // the gate's rules moved out of the router (2026-12-03)
   assert.match(router, /NOT VERIFIED \(it applies, but the evidence was not available/);
   assert.match(router, /FINAL is FAIL if any area fails/);
   assert.match(router, /VISUAL QA without a render is NOT VERIFIED/);
@@ -241,7 +241,7 @@ test("Design can write or update a full DESIGN.md that answers five questions", 
   assert.match(flat("capabilities/design.md"), /Design system listing \(RX-UI-15, RX-DS-06\)/);
   assert.match(flat("capabilities/design.md"), /resize icons, never scale them/);
   assert.match(flat("scripts/ds-listing.md"), /return \{ iconStrokes: strokes, iconColours: colours, unbound: \[\.\.\.unbound\], mixedInOnePlace: mixed, offCenterIcons: \[\.\.\.offCenter\], unevenSets: uneven, missingVariants: missing, notWrittenOff, noSmallestWidthExample: noExample \};/);
-  assert.match(flat("SKILL.md"), /DESIGN SYSTEM +PASS \| FAIL \| NOT VERIFIED \| N\/A +· one-line reason · icon strokes <n>, icon colours <n>/);
+  assert.match(flat("capabilities/gate.md"), /DESIGN SYSTEM +PASS \| FAIL \| NOT VERIFIED \| N\/A +· one-line reason · icon strokes <n>, icon colours <n>/);
   assert.match(flat("knowledge/ui.md"), /the same stroke at every icon size \(resize an icon, never scale it, or draw a master per size\)/);
   assert.match(flat("capabilities/design.md"), /A RYUX rule ID, name, or title \("one-way door", "full cost before commitment"\) is not a principle/);
   assert.match(flat("capabilities/design.md"), /A cost that a decided fact forced \(a price known only after the check\) names that fact in place of the design principle; the UX principle stays on the line/);
@@ -271,7 +271,7 @@ test("an undecided rule shown on screen is labelled on that screen", () => {
   const design = files["capabilities/design.md"].replace(/\s+/g, " ");
   assert.match(design, /Open-rule sweep \(RX-PR-02\)/);
   assert.match(design, /a read-me board, a notes frame, or the final message does not count/);
-  assert.match(files["SKILL.md"], /open rules on screen <tagged>\/<shown> \| none/);
+  assert.match(files["capabilities/gate.md"], /open rules on screen <tagged>\/<shown> \| none/);
   assert.match(files["capabilities/qa.md"].replace(/\s+/g, " "), /\*\*Open rules\*\*/);
   // laundry and Pasarku Figma runs, 2026-11-05/06: counts recalled, then a label naming another fee judged as labelled
   assert.match(design, /the listing decides "labelled", not you/);
@@ -357,7 +357,7 @@ test("design rationale: every shaping decision has a reason, and a design-tool c
   const design = files["capabilities/design.md"].replace(/\s+/g, " ");
   assert.match(design, /decision → because \(user, brief, or evidence, with its strength\) → principle/);
   assert.match(design, /Figma, pen\.dev, Penpot, Framer, or another\), annotate three to five of those decisions beside the frames/);
-  assert.match(files["SKILL.md"], /rationale <n> lines, annotations <n> \| none/);
+  assert.match(files["capabilities/gate.md"], /rationale <n> lines, annotations <n> \| none/);
   // owner review 2026-11-02 of trial T12: a notes frame first; native annotations only after the owner asked
   assert.match(design, /in Figma, native annotations in a "Design rationale" category/);
   assert.match(design, /The final message says how many annotations there are, on which frames, and how to see them/);
@@ -494,7 +494,7 @@ test("Design in Figma reads the libraries added to the file before the first fra
   // the gate measures it: a read-only listing, numbers in the DESIGN SYSTEM line
   assert.match(design, /Library listing \(RX-DS-01\): in Figma, count from the canvas, not from memory/);
   assert.match(renderFiles()["scripts/library-listing.md"], /return \{ libraryInstances: lib, localInstances: local, newLocal: \[\.\.\.created\], redrawn \}/);
-  assert.match(f("SKILL.md"), /missing variants <n> \(<n> not written off\), sets without a smallest-width example <n> · library instances <n>, new local <n> \(marked <n>\), redrawn <n> \| not drawn/);
+  assert.match(f("capabilities/gate.md"), /missing variants <n> \(<n> not written off\), sets without a smallest-width example <n> · library instances <n>, new local <n> \(marked <n>\), redrawn <n> \| not drawn/);
 });
 
 test("Figma→DESIGN.md generation serves frontend handoff and onboarding, with a resolved token matrix and system do's and don'ts", () => {
@@ -805,7 +805,7 @@ test("review fixes: the report is for Build, Critique, QA only; Why keeps would-
   const b = renderBundle();
   const router = b["SKILL.md"].replace(/\s+/g, " ");
   assert.match(router, /End Build, Critique, and QA with the report in `report\.md`/);
-  assert.match(router, /other work ends with this block/);
+  assert.match(b["capabilities/gate.md"].replace(/\s+/g, " "), /other work ends with this block/);
   const r = b["report.md"].replace(/\s+/g, " ");
   assert.match(r, /would change if/);
   assert.match(r, /full rationale lines \(RX-PR-14\)[^.]*under Detail/);
@@ -868,7 +868,7 @@ test("Delivery Gate: all areas in order, FINAL last, and the extra fields the re
   field("UI", /directions shown <n>/);
   field("DESIGN SYSTEM", /library instances <n>/);
   field("EDGE CASES", /view × state matrix \(RX-EC-01\)/);
-  assert.ok(renderFiles()["SKILL.md"].includes(deliveryGateTemplate()), "the router carries the template as rendered");
+  assert.ok(renderFiles()["capabilities/gate.md"].includes(deliveryGateTemplate()), "gate.md carries the template as rendered");
 });
 
 test("every gate area can be graded: some task row loads a module of that area", () => {
@@ -925,6 +925,7 @@ const CROSS_REFERENCES = {
   "capabilities/design-deliver.md": ["RX-AS-03", "RX-UI-15"],
   "capabilities/design-md.md": ["RX-AS-03", "RX-DS-13", "RX-DS-14", "RX-IX-05", "RX-PR-02", "RX-PR-12", "RX-PR-14", "RX-UI-17"],
   "capabilities/build.md": ["RX-A11Y-08", "RX-AS-10", "RX-AS-11", "RX-PR-02", "RX-PR-14", "RX-UX-12", "RX-UX-20"],
+  "capabilities/gate.md": ["RX-EC-01", "RX-UI-26"],
   "capabilities/qa.md": ["RX-A11Y-08", "RX-IX-15", "RX-PR-02", "RX-RD-01", "RX-UI-11"],
 };
 
@@ -950,9 +951,10 @@ test("a capability links the module of each rule it cites, or the citation is a 
 
 test("an unread required module is read before the gate, and FAILS if it stays unread (routing eval run 1, 2026-11-26)", () => {
   const router = renderFiles()["SKILL.md"];
-  assert.match(router, /Before filling the gate, read each module the task's row requires that this run has not read/);
-  assert.match(router, /a required module still unread FAILS the areas it serves/);
-  assert.doesNotMatch(router, /did not read leaves the areas it serves NOT VERIFIED/);
+  const gate = renderFiles()["capabilities/gate.md"];
+  assert.match(gate, /Before filling the gate, read each module the task's row requires that this run has not read/);
+  assert.match(gate, /a required module still unread FAILS the areas it serves/);
+  assert.doesNotMatch(gate, /did not read leaves the areas it serves NOT VERIFIED/);
   assert.match(router, /A new form, screen, or illustration, or a fix across a page, is never Quick/);
 });
 
@@ -1156,4 +1158,22 @@ test("choosing a direction lives in its own file, opened only when no direction 
   assert.match(dir, /\*\*Write the foundation\.\*\*/);
   assert.ok(files["capabilities/design.md"].length < 29000, `design.md is ${files["capabilities/design.md"].length}`);
   assert.ok(expectedFiles().includes("capabilities/design-direction.md"));
+});
+
+test("the Delivery Gate block and its rules live in capabilities/gate.md, read when the work is done", () => {
+  // Two reviews of the reading layer, 2026-12-02: about 4,300 characters of gate fields and filling rules rode in the
+  // router through every call of every task, and were used once, at the end.
+  const files = renderFiles();
+  const router = files["SKILL.md"].replace(/\s+/g, " ");
+  const gate = files["capabilities/gate.md"];
+  assert.match(router, /## Delivery Gate Every task ends with the gate\. When the work is done, before the final message, read `capabilities\/gate\.md`/);
+  assert.match(router, /Areas: PATH, PRODUCT, UX, CONTENT, UI, DESIGN SYSTEM, ACCESSIBILITY, RESPONSIVE, EDGE CASES, CODE QUALITY, VISUAL QA, UNSLOP, FINAL/);
+  assert.match(router, /RYUX commands run from this skill's folder when it holds bin\/dist\/cli\/index\.js/);
+  assert.doesNotMatch(files["SKILL.md"], /^PRODUCT\s+PASS \| FAIL/m);
+  assert.ok(gate.includes(deliveryGateTemplate()), "gate.md does not hold the block");
+  assert.match(gate, /Before filling the gate, read each module the task's row requires that this run has not read/);
+  assert.match(gate, /FINAL is FAIL if any area fails, NOT VERIFIED if none fails but one is not verified, else PASS/);
+  assert.ok(files["SKILL.md"].length < 20500, `router is ${files["SKILL.md"].length}`);
+  assert.ok(expectedFiles().includes("capabilities/gate.md"));
+  assert.match(files["capabilities/design-deliver.md"], /Close with the Delivery Gate \(capabilities\/gate\.md\)/);
 });
