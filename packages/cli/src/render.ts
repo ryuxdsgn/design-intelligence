@@ -148,11 +148,7 @@ ${activationTable()}
 
 ## Delivery Gate
 
-End Build, Critique, and QA with the report in \`report.md\`, with this block under its Detail heading; other work ends with this block:
-
-${deliveryGateTemplate()}
-
-${GATE_RULES}
+Every task ends with the gate. When the work is done, before the final message, read \`capabilities/gate.md\`: it holds the block to fill and how each area is judged. Areas: ${["PATH", ...GATE_AREAS, "FINAL"].join(", ")}; each is PASS, FAIL, NOT VERIFIED, or N/A, and a Hard Gate failure cannot be excepted. End Build, Critique, and QA with the report in \`report.md\`, with the block under its Detail heading; other work ends with the block. RYUX commands run from this skill's folder when it holds bin/dist/cli/index.js (the installer puts the same version there): \`node <this skill's folder>/bin/dist/cli/index.js scan|audit|pick ...\` in place of \`npx --no-install @ryuxdsgn/design-intelligence ...\`, nothing downloaded; only without it is there "no copy".
 
 ## Honest claims
 
@@ -273,6 +269,7 @@ export function renderBundle(): Record<string, string> {
     "capabilities/build.md": `${BUILD_BODY}\n`,
     "capabilities/critique.md": `${CRITIQUE_BODY}\n`,
     "capabilities/qa.md": `${knowledgeModule("visual-qa")}\n`,
+    "capabilities/gate.md": `# RYUX Delivery Gate\n\nRead this when the work is done, before the final message (SKILL.md, Delivery Gate). End Build, Critique, and QA with the report in \`report.md\`, with this block under its Detail heading; other work ends with this block:\n\n${deliveryGateTemplate()}\n\n${GATE_RULES}\n`,
     "report.md": `${CORE_REPORT}\n`,
   };
   for (const s of SKILLS) if (s.id !== "visual-qa") files[`knowledge/${s.id}.md`] = `${knowledgeModule(s.id)}\n`;
@@ -385,6 +382,7 @@ export function groupsTable(): string {
     "| `capabilities/design-md.md` | Design: write or update DESIGN.md | |",
     "| `capabilities/build.md` | Build: implement in the repo's own stack | |",
     "| `capabilities/critique.md` | Critique: Design Read and evidence-backed findings | |",
+    "| `capabilities/gate.md` | The Delivery Gate block and how each area is judged, read when the work is done | |",
     ...SKILLS.map((x) => `| \`${modulePath(x.id)}\` | ${x.label}: ${x.summary} | RX-${x.abbr} |`),
   ];
   return ["| File | What it holds | Rules |", "| --- | --- | --- |", ...rows].join("\n");
