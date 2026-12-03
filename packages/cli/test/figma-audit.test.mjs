@@ -702,3 +702,18 @@ test("construction: hour or number labels along an axis are not loose layers; a 
   const words = node("FRAME", "Deret label", [16, 300, 600, 16], { layoutMode: "NONE" }, ["Beranda", "Pesan ruang", "Semua pemesanan", "Pemberitahuan", "Bantuan", "Akun"].map((s, i) => text("Item", s, [16 + i * 100, 300, 90, 16])));
   assert.deepEqual(rules(await audit([wide("02", [content([words])])])), ["fail RX-DS-12"]);
 });
+
+test("motif: a motif named on one screen of three or more is asked to repeat; on two it passes, and a file that names none is left alone", async () => {
+  // Owner blind notes, 2026-12-04: the higher-rated sets repeated one thing from the product's world across the work.
+  const body = (kids) => [node("FRAME", "Content", [0, 0, 390, 844], { layoutMode: "VERTICAL" }, kids)];
+  const mark = () => node("FRAME", "motif/renceng", [0, 0, 390, 40], { layoutMode: "HORIZONTAL" }, []);
+  const s = (name, withMotif) => screen(name, body(withMotif ? [mark()] : []), { layoutMode: "VERTICAL" });
+  const motif = (r) => rules(r).filter((x) => x.endsWith("RX-UI-12"));
+  const one = await audit([s("01", true), s("02", false), s("03", false)]);
+  assert.deepEqual(motif(one), ["warn RX-UI-12"]);
+  assert.equal(one.counts.motifScreens, 1);
+  assert.match(one.findings.find((f) => f.rule === "RX-UI-12").message, /"motif\/renceng" is on 1 of 3 screens/);
+  assert.deepEqual(motif(await audit([s("01", true), s("02", true), s("03", false)])), []);
+  assert.deepEqual(motif(await audit([s("01", false), s("02", false), s("03", false)])), []);
+  assert.deepEqual(motif(await audit([s("01", true), s("02", false)])), []);
+});
