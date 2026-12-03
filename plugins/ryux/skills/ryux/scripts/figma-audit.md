@@ -89,6 +89,7 @@ const uneven = (v) => { v.sort((a, c) => a[0] - c[0]); if (v.length === 2)
 return Math.abs(v[0][1] - v[1][1]) > 2; const g = v.slice(1).map((w, i) => w[0] - (v[i][0] + v[i][1])); return g.some((x) => Math.abs(x - g[0]) > 2); };
 const byScale = (p) => { const b = kids.get(p) || []; if (b.length < 2)
 return false; const near = (x, y) => Math.abs(x - y) <= 1; return (b.every((r) => near(r.y, b[0].y) && near(r.height, b[0].height)) && uneven(b.map((r) => [r.x, r.width]))) || (b.every((r) => near(r.x, b[0].x) && near(r.width, b[0].width)) && uneven(b.map((r) => [r.y, r.height]))); };
+const isTick = (n) => n.type === "TEXT" && /\d{1,2}[.:]\d{2}|^\s*\d{1,3}\s*$/.test(n.characters || "");
 const loose = nodes.filter((e) => {
 if (e.n === frame || e.inInstance)
 return false;
@@ -99,6 +100,8 @@ return false;
 if (e.n.layoutMode && e.n.layoutMode !== "NONE")
 return false; // an auto layout section placed on the screen
 if (byScale(parent))
+return false;
+if (parent !== frame && isTick(e.n) && nodes.filter((o) => o.ancestors[o.ancestors.length - 1] === parent && isTick(o.n)).length >= 2)
 return false;
 if (parent !== frame && /^(RECTANGLE|ELLIPSE|LINE|VECTOR|POLYGON|STAR|BOOLEAN_OPERATION)$/.test(e.n.type))
 return false;

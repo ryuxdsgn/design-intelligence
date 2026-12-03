@@ -690,3 +690,15 @@ test("targets: a desktop-width frame is held to 24 px, a phone frame to 44", asy
   assert.deepEqual(rules(phone), ["warn RX-A11Y-02"]);
   assert.match(phone.findings[0].message, /100x32, under 44x44/);
 });
+
+test("construction: hour or number labels along an axis are not loose layers; a row of word labels placed by hand still is", async () => {
+  // Nine runs, 2026-12-02 to 2026-12-03: five still drew RX-DS-12 for a timeline's tick labels ("08.00", "08",
+  // "Sekarang 09.22"), four to nine layers each, a fail in two. Ticks sit where their hour is on the track.
+  const tick = (s, x) => text("Tick", s, [16 + x, 300, 40, 16]);
+  const axis = node("FRAME", "Sumbu jam", [16, 300, 600, 16], { layoutMode: "NONE" }, [tick("08.00", 0), tick("10.00", 100), tick("12.00", 200), tick("14.00", 300), tick("16.00", 400), tick("18.00", 500), tick("Sekarang 09.22", 70)]);
+  const content = (kids) => node("FRAME", "Content", [0, 100, 1440, 600], { layoutMode: "VERTICAL" }, kids);
+  const wide = (name, kids) => node("FRAME", name, [0, 0, 1440, 900], { fills: [white], clipsContent: true, layoutMode: "VERTICAL" }, kids);
+  assert.deepEqual(rules(await audit([wide("01", [content([axis])])])), []);
+  const words = node("FRAME", "Deret label", [16, 300, 600, 16], { layoutMode: "NONE" }, ["Beranda", "Pesan ruang", "Semua pemesanan", "Pemberitahuan", "Bantuan", "Akun"].map((s, i) => text("Item", s, [16 + i * 100, 300, 90, 16])));
+  assert.deepEqual(rules(await audit([wide("02", [content([words])])])), ["fail RX-DS-12"]);
+});

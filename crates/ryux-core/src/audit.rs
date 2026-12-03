@@ -870,6 +870,19 @@ pub fn audit(input: &Value) -> Value {
             let col = b.iter().all(|r| near(r.x, b[0].x) && near(r.w, b[0].w));
             (row && uneven(b.iter().map(|r| (r.x, r.w)).collect())) || (col && uneven(b.iter().map(|r| (r.y, r.h)).collect()))
         };
+        // Tick labels along an axis: two or more texts in one frame that each name an hour or a bare number ("08.00",
+        // "08", "Sekarang 09.22"). They sit where their value is on the track. (Nine runs, 2026-12-03: five drew
+        // RX-DS-12 for them.)
+        let tick = |n: usize| -> bool {
+            static T: OnceLock<Regex> = OnceLock::new();
+            t.ty(n) == "TEXT" && T.get_or_init(|| Regex::new(r"\d{1,2}[.:]\d{2}|^\s*\d{1,3}\s*$").unwrap()).is_match(&t.chars(n))
+        };
+        let mut ticks: std::collections::HashMap<usize, usize> = std::collections::HashMap::new();
+        for e in nodes.iter().filter(|e| e.n != frame && tick(e.n)) {
+            if let Some(&p) = e.anc.last() {
+                *ticks.entry(p).or_default() += 1;
+            }
+        }
         let loose: Vec<usize> = nodes
             .iter()
             .filter(|e| {
@@ -882,6 +895,9 @@ pub fn audit(input: &Value) -> Value {
                     return false;
                 }
                 if !layout_none(e.n) || by_scale(parent) {
+                    return false;
+                }
+                if parent != frame && tick(e.n) && ticks.get(&parent).copied().unwrap_or(0) >= 2 {
                     return false;
                 }
                 // a drawn graphic: shapes inside a frame of their own (a check mark's strokes, a progress track with its
