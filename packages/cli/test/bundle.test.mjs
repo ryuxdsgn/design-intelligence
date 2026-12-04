@@ -1177,3 +1177,10 @@ test("the Delivery Gate block and its rules live in capabilities/gate.md, read w
   assert.ok(expectedFiles().includes("capabilities/gate.md"));
   assert.match(files["capabilities/design-deliver.md"], /Close with the Delivery Gate \(capabilities\/gate\.md\)/);
 });
+
+test("the gate asks for imagery and illustration only when the work has images, illustration, or motion", () => {
+  // Owner's futsal run, 2026-12-04: five task screens with no image; the run read both modules in full (79,000
+  // characters) at the end because the gate said they serve UI.
+  const gate = renderBundle()["capabilities/gate.md"];
+  assert.match(gate, /imagery and illustration serve UI, and only work with images, illustration, or motion requires them/);
+});
