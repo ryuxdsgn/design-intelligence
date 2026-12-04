@@ -93,6 +93,9 @@ test("text cut by a bar fails; text fully under it (scroll content) and text abo
   const bar = node("FRAME", "Bottom bar", [0, 760, 390, 84], { fills: [white] });
   const cut = await audit([screen("06", [text("Total", "Total Rp1.250.000", [16, 750, 200, 24]), bar])]);
   assert.deepEqual(rules(cut), ["fail RX-QA-03"]);
+  // the finding names the fix in one step: the futsal run (2026-12-04) fixed four cut texts one by one, cut two more
+  // doing it, and needed a third audit
+  assert.match(cut.findings[0].message, /is cut by "Bottom bar" \(58% covered\): pad the content by the bar's height \(84 px\) on that side so every item clears it/);
   const fine = await audit([screen("06", [text("Total", "Total Rp1.250.000", [16, 700, 200, 24]), text("Row", "Under", [16, 800, 200, 20]), bar])]);
   assert.deepEqual(rules(fine), []);
 });
@@ -716,4 +719,16 @@ test("motif: a motif named on one screen of three or more is asked to repeat; on
   assert.deepEqual(motif(await audit([s("01", true), s("02", true), s("03", false)])), []);
   assert.deepEqual(motif(await audit([s("01", false), s("02", false), s("03", false)])), []);
   assert.deepEqual(motif(await audit([s("01", true), s("02", false)])), []);
+});
+
+test("targets: a chip that shows a status is not a touch target; a chip that is tapped still is, and its finding says how to name one that is not", async () => {
+  // Owner's futsal run, 2026-12-04: three of the first audit's eight fails were status chips 22 px high
+  // ("chip/count", "chip/lunas", "chip/belum"), and nine warns stayed to the end for chips nobody taps.
+  const chip = (name) => node("FRAME", name, [16, 300, 97, 22], { fills: [ink] }, [text("Label", "Lunas", [24, 303, 40, 16], { fills: [white] })]);
+  const one = (name) => audit([screen("01", [chip(name)], { layoutMode: "VERTICAL" })]);
+  for (const name of ["chip/status", "chip/count", "status chip", "badge/lunas", "chip/level", "tag/chip"]) assert.deepEqual(rules(await one(name)), [], name);
+  const tapped = await one("chip/filter");
+  assert.deepEqual(rules(tapped), ["fail RX-A11Y-02"]);
+  assert.match(tapped.findings[0].message, /97x22, under 24x24; a chip nobody taps is named badge\/<state> and is not checked/);
+  assert.doesNotMatch((await audit([screen("02", [node("FRAME", "Button", [16, 300, 100, 20], { fills: [ink] }, [text("Label", "Pesan", [24, 302, 40, 16], { fills: [white] })])], { layoutMode: "VERTICAL" })])).findings[0].message, /badge/);
 });

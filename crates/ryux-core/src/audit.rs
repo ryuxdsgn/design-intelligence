@@ -24,6 +24,7 @@ struct Res {
     chrome: Regex,
     scrim: Regex,
     row: Regex,
+    status: Regex,
     link: Regex,
     button: Regex,
     button_loose: Regex,
@@ -60,6 +61,8 @@ impl Res {
             chrome: re(r"\b(keyboard|status ?bar|home ?indicator)\b"),
             scrim: re(r"\b(scrim|backdrop|dim)\b"),
             row: re(r"\b(row|item|option|cell|card|method|list ?item)\b"),
+            // a chip that shows a state is read, not tapped (futsal run 2026-12-04: three fails for 22 px status chips)
+            status: re(r"\b(status|badge|tag|label|count|state|level|indicator)\b"),
             link: re(r"^(remove|change|edit|delete|cancel|see all|view all|view bag|hapus|ubah|ganti|batal|lihat semua)$"),
             button: re(r"\b(button|btn|cta)\b"),
             button_loose: re(r"button|btn|cta"),
@@ -1093,7 +1096,7 @@ pub fn audit(input: &Value) -> Value {
                 let f = overlap(b, t.bx(bar.n)) / area;
                 if f > 0.02 && f < 0.98 {
                     o.inc("cutText", 1);
-                    o.add("RX-QA-03", "fail", &fname, &t.name(n), format!("\"{}\" is cut by \"{}\" ({}% covered)", short(&t.chars(n), 40), t.name(bar.n), num_str(round(f * 100.0))));
+                    o.add("RX-QA-03", "fail", &fname, &t.name(n), format!("\"{}\" is cut by \"{}\" ({}% covered): pad the content by the bar's {} ({} px) on that side so every item clears it", short(&t.chars(n), 40), t.name(bar.n), num_str(round(f * 100.0)), if t.bx(bar.n).w >= t.bx(bar.n).h { "height" } else { "width" }, num_str(round(min_js(t.bx(bar.n).w, t.bx(bar.n).h)))));
                     break;
                 }
             }
@@ -1178,7 +1181,7 @@ pub fn audit(input: &Value) -> Value {
         }
 
         // Targets and text links (RX-A11Y-02).
-        let is_target = |m: usize| r.target.is_match(&nm(m)) && !r.row.is_match(&nm(m));
+        let is_target = |m: usize| r.target.is_match(&nm(m)) && !r.row.is_match(&nm(m)) && !r.status.is_match(&nm(m));
         let candidates: Vec<usize> = (0..nodes.len()).filter(|&i| nodes[i].n != frame && t.ty(nodes[i].n) != "TEXT" && is_target(nodes[i].n)).collect();
         let group = |n: usize| candidates.iter().filter(|&&k| nodes[k].anc.contains(&n)).count() >= 2;
         let is_one = |n: usize| is_target(n) && !group(n);
@@ -1238,7 +1241,7 @@ pub fn audit(input: &Value) -> Value {
         for (_, g) in &small {
             let who = if g.count > 1 { format!("\"{}\" and {} more ({})", t.name(g.n), g.count - 1, g.kind) } else { format!("\"{}\"", t.name(g.n)) };
             let lim = if g.m < 24.0 { 24 } else { 44 };
-            o.add("RX-A11Y-02", if g.m < 24.0 { "fail" } else { "warn" }, &fname, &t.name(g.n), format!("{} {}, under {}x{}", who, g.size, lim, lim));
+            o.add("RX-A11Y-02", if g.m < 24.0 { "fail" } else { "warn" }, &fname, &t.name(g.n), format!("{} {}, under {}x{}{}", who, g.size, lim, lim, if re(r"\bchip\b").is_match(&nm(g.n)) { "; a chip nobody taps is named badge/<state> and is not checked" } else { "" }));
         }
 
         // Visual tells.

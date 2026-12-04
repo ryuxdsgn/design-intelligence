@@ -51,6 +51,7 @@ const OVERLAY = /\b(sheet|dialog|modal|toast|snackbar|popover|alert|popup|pop-up
 const FLOATING = /\b(sheet|dialog|modal|toast|snackbar|popover|popup|pop-up|tooltip|menu)\b/i;
 const BAR = /\b(bar|footer|toolbar|tabbar|header|sticky)\b/i;
 const TARGET = /\b(button|btn|cta|chip|tab|toggle|switch|checkbox|radio|seat|link|stepper|icon ?button|back|close)\b/i;
+const STATUS = /\b(status|badge|tag|label|count|state|level|indicator)\b/i; // a chip that shows a state is read, not tapped
 for (const frame of screens) {
 const nodes = [];
 const walk = (n, alpha, inInstance, ancestors) => {
@@ -200,7 +201,7 @@ continue;
 const f = overlap(b, box(bar.n)) / area;
 if (f > 0.02 && f < 0.98) {
 c.cutText++;
-add("RX-QA-03", "fail", frame, t, `"${short(t.characters)}" is cut by "${bar.n.name}" (${Math.round(f * 100)}% covered)`);
+add("RX-QA-03", "fail", frame, t, `"${short(t.characters)}" is cut by "${bar.n.name}" (${Math.round(f * 100)}% covered): pad the content by the bar's ${box(bar.n).width >= box(bar.n).height ? "height" : "width"} (${Math.round(Math.min(box(bar.n).width, box(bar.n).height))} px) on that side so every item clears it`);
 break;
 }
 }
@@ -257,7 +258,7 @@ add("RX-UI-15", "warn", frame, n, `overlay "${n.name}" has no shadow or border t
 }
 }
 const ROW = /\b(row|item|option|cell|card|method|list ?item)\b/i;
-const isTarget = (m) => TARGET.test(nm(m)) && !ROW.test(nm(m)); // "Seat row" is a row of targets, not one
+const isTarget = (m) => TARGET.test(nm(m)) && !ROW.test(nm(m)) && !STATUS.test(nm(m)); // "Seat row" is a row of targets, not one
 const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
 const candidates = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && isTarget(e.n));
 const group = (n) => candidates.filter((k) => k.ancestors.includes(n)).length >= 2;
@@ -290,7 +291,7 @@ small.get(key).n++;
 }
 for (const g of small.values()) {
 const who = g.n > 1 ? `"${g.e.n.name}" and ${g.n - 1} more (${g.kind})` : `"${g.e.n.name}"`;
-add("RX-A11Y-02", g.m < 24 ? "fail" : "warn", frame, g.e.n, `${who} ${g.size}, under ${g.m < 24 ? 24 : 44}x${g.m < 24 ? 24 : 44}`);
+add("RX-A11Y-02", g.m < 24 ? "fail" : "warn", frame, g.e.n, `${who} ${g.size}, under ${g.m < 24 ? 24 : 44}x${g.m < 24 ? 24 : 44}${/\bchip\b/i.test(nm(g.e.n)) ? "; a chip nobody taps is named badge/<state> and is not checked" : ""}`);
 }
 const own = nodes.filter((e) => e.n !== frame && !e.inInstance);
 const texts = own.filter((e) => e.n.type === "TEXT" && e.n.characters.trim() && !MIXED(e.n.fontSize));
