@@ -154,3 +154,27 @@ test("recommendation flags: --recommend only marks; the wait is the usual 240 s,
   assert.deepEqual(parsePickArgs(["p.html", "--recommend", "2", "--timeout", "30"]), { path: "p.html", recommend: 2, timeoutMs: 30000 });
   assert.deepEqual(parsePickArgs(["p.html"]), { path: "p.html", recommend: undefined, timeoutMs: 240000 });
 });
+
+test("injectHooks adds the RYUX header with the logo and a live connection status, in the page's language", () => {
+  const out = injectHooks("<html lang='id'><body></body></html>");
+  assert.match(out, /ryux-pick-header/);
+  assert.match(out, /aria-label="RYUX"/);
+  assert.match(out, /\/status/);
+  assert.match(out, /Terhubung ke terminal/);
+  assert.match(out, /Connected to the terminal/);
+});
+
+test("serveAndWait answers /status while waiting, and stops once a choice arrives", async () => {
+  let port;
+  const p = serveAndWait({ html: "<i>x</i>", timeoutMs: 5000, open: false, onListening: (x) => (port = x) });
+  await new Promise((r) => setTimeout(r, 50));
+  const s = await fetch(`http://127.0.0.1:${port}/status`);
+  assert.equal(s.status, 204);
+  await fetch(`http://127.0.0.1:${port}/pick`, {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ choice: "1" }),
+  });
+  await p;
+  await assert.rejects(fetch(`http://127.0.0.1:${port}/status`));
+});
