@@ -3,7 +3,7 @@
 Read this when neither the prompt, DESIGN.md, nor a product that exists sets the UI direction (capabilities/design.md,
 stage 1, "Direction is the user's call"). With a direction already set, it is not needed.
 
-   **Draw them first, in one call:** `node <this skill's folder>/bin/dist/cli/index.js directions --project <name> --context "<owner, city, audience>" --tags <product>,<audience>,<glance|session>`
+   **Draw them first, in one call:** `node <this skill's folder>/bin/dist/cli/index.js directions --project <name> --context "<owner, city, audience>" --tags <product>,<audience>,<glance|session>,<what the business needs the user to feel: trust|calm|energy|warm|playful|focus>`
    (nothing downloaded; it lists the tags it knows; the context is who this is for, in the brief's words, so two products of one name draw apart) gives each direction a surface, an accent hue range, a type category with fonts,
    a layout, a weight carrier, a material, an idea source, a page skeleton (for a landing or marketing page: story, flow spine, product
    in the middle, the visitor's questions, a timeline, without and with, editorial, a poster; three directions, three skeletons, and

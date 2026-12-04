@@ -32,6 +32,14 @@
   "use": [
    "glance",
    "session"
+  ],
+  "goal": [
+   "trust",
+   "calm",
+   "energy",
+   "warm",
+   "playful",
+   "focus"
   ]
  },
  "dimensions": {
@@ -161,7 +169,9 @@
     "id": "red",
     "name": "Merah",
     "note": "~0°; mendesak, berani; bersaing dengan warna error",
-    "fit": [],
+    "fit": [
+     "energy"
+    ],
     "avoid": [
      "health",
      "finance",
@@ -179,7 +189,8 @@
     "fit": [
      "food",
      "commerce",
-     "home-service"
+     "home-service",
+     "warm"
     ],
     "avoid": [],
     "hue": 30,
@@ -193,7 +204,8 @@
     "fit": [
      "food",
      "logistics",
-     "kids"
+     "kids",
+     "playful"
     ],
     "avoid": [
      "senior"
@@ -208,7 +220,8 @@
     "note": "~80°; segar, muda, energik",
     "fit": [
      "youth",
-     "social"
+     "social",
+     "energy"
     ],
     "avoid": [
      "finance",
@@ -224,7 +237,8 @@
     "note": "~130°; tumbuh, aman, uang masuk",
     "fit": [
      "finance",
-     "food"
+     "food",
+     "trust"
     ],
     "avoid": [],
     "hue": 130,
@@ -237,7 +251,8 @@
     "note": "~160°; tenang, kesehatan, alam",
     "fit": [
      "health",
-     "beauty"
+     "beauty",
+     "calm"
     ],
     "avoid": [],
     "hue": 160,
@@ -250,7 +265,8 @@
     "note": "~185°; bersih, teknis, air",
     "fit": [
      "home-service",
-     "logistics"
+     "logistics",
+     "focus"
     ],
     "avoid": [],
     "hue": 185,
@@ -263,7 +279,8 @@
     "note": "~205°; ringan, terbuka, perjalanan",
     "fit": [
      "travel",
-     "logistics"
+     "logistics",
+     "calm"
     ],
     "avoid": [],
     "hue": 205,
@@ -277,7 +294,8 @@
     "fit": [
      "finance",
      "public",
-     "property"
+     "property",
+     "trust"
     ],
     "avoid": [
      "food"
@@ -296,7 +314,8 @@
     "fit": [
      "productivity",
      "creative-tool",
-     "pro"
+     "pro",
+     "focus"
     ],
     "avoid": [
      "food"
@@ -331,7 +350,8 @@
     "fit": [
      "media",
      "beauty",
-     "social"
+     "social",
+     "playful"
     ],
     "avoid": [
      "public",
@@ -1436,16 +1456,20 @@
    "consumer"
   ],
   "dental": [
-   "health", "booking"
+   "health",
+   "booking"
   ],
   "dentist": [
-   "health", "booking"
+   "health",
+   "booking"
   ],
   "gigi": [
-   "health", "booking"
+   "health",
+   "booking"
   ],
   "clinic-booking": [
-   "health", "booking"
+   "health",
+   "booking"
   ],
   "doctor": [
    "health"
@@ -1463,7 +1487,8 @@
    "booking"
   ],
   "shift-workers": [
-   "pro", "consumer"
+   "pro",
+   "consumer"
   ],
   "tutoring": [
    "education"
@@ -1559,6 +1584,63 @@
   ],
   "work": [
    "session"
+  ],
+  "dipercaya": [
+   "trust"
+  ],
+  "percaya": [
+   "trust"
+  ],
+  "terpercaya": [
+   "trust"
+  ],
+  "trusted": [
+   "trust"
+  ],
+  "aman": [
+   "trust"
+  ],
+  "tenang": [
+   "calm"
+  ],
+  "relaxed": [
+   "calm"
+  ],
+  "semangat": [
+   "energy"
+  ],
+  "energik": [
+   "energy"
+  ],
+  "energetic": [
+   "energy"
+  ],
+  "sporty": [
+   "energy"
+  ],
+  "hangat": [
+   "warm"
+  ],
+  "ramah": [
+   "warm"
+  ],
+  "friendly": [
+   "warm"
+  ],
+  "ceria": [
+   "playful"
+  ],
+  "fun": [
+   "playful"
+  ],
+  "seru": [
+   "playful"
+  ],
+  "fokus": [
+   "focus"
+  ],
+  "focused": [
+   "focus"
   ]
  }
 }
