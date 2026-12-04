@@ -854,6 +854,21 @@ fn rule_cd21_sentence(s: &Source, _: &Ctx) -> Vec<Hit> {
     }).collect()
 }
 
+/// Copy joined by a middle dot or a long dash ("4 Des · 3 barang", "Bu Sri — kasbon"): once per file, with the
+/// count. A range without spaces ("08.00–21.00") and a minus are not joins. (Owner, 2026-12-04: it reads as slop.)
+fn rule_cd21_join(s: &Source, _: &Ctx) -> Vec<Hit> {
+    let sep = r"(?:\s|&nbsp;)+(·|—|–|&middot;|&mdash;|&ndash;)(?:\s|&nbsp;)+";
+    let count = re(&format!(r"[\p{{L}}\d)]{sep}(?=[\p{{L}}\d(])"), "gu");
+    let show = re(&format!(r"((?:[^\s·—–]+\s+)?[^\s·—–]*[\p{{L}}\d)]){sep}([\p{{L}}\d(][^\s·—–]*(?:\s+[^\s·—–&]+)?)"), "u");
+    let pieces = copy_pieces(s);
+    let n: usize = pieces.iter().map(|(_, t)| count.match_all(t).len()).sum();
+    let first = pieces.iter().find_map(|(at, t)| show.exec(t).map(|m| (*at, format!("{} {} {}", m.g(1), m.g(2), m.g(3)))));
+    match first {
+        Some((at, eg)) if n > 0 => vec![hit(at, format!("{n} join{} by a middle dot or a long dash (\"{eg}\"): the mark of generated copy; use a comma, a label with its value, a new line, or words", if n == 1 { "" } else { "s" }))],
+        _ => vec![],
+    }
+}
+
 fn rule_cd18(s: &Source, _: &Ctx) -> Vec<Hit> {
     in_copy(s, r"(memungkinkan (?:anda|kamu)|kami memahami bahwa|perlu diketahui bahwa|allows you to|enables you to|we understand that)(?![\p{L}\d])").into_iter()
         .map(|(at, p)| hit(at, format!("\"{p}\": filler that adds words, not meaning; say what the user can do (\"Bayar dengan QRIS\", not \"memungkinkan Anda membayar dengan QRIS\")")))
@@ -1630,6 +1645,7 @@ fn detectors() -> &'static [Detector] {
         Detector { rule: "RX-CD-12", level: "warn", exts: markup, folder: false, find: rule_cd12_label },
         Detector { rule: "RX-CD-12", level: "warn", exts: markup, folder: false, find: rule_cd12_heading },
         Detector { rule: "RX-CD-21", level: "warn", exts: markup, folder: false, find: rule_cd21_sentence },
+        Detector { rule: "RX-CD-21", level: "warn", exts: markup, folder: false, find: rule_cd21_join },
         Detector { rule: "RX-CD-18", level: "warn", exts: markup, folder: false, find: rule_cd18 },
         Detector { rule: "RX-CD-19", level: "warn", exts: markup, folder: false, find: rule_cd19 },
         Detector { rule: "RX-AS-03", level: "fail", exts: code, folder: false, find: rule_as03_lorem },

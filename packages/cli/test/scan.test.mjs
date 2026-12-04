@@ -337,6 +337,17 @@ test("RX-CD-21: a visible sentence over 20 words warns; short sentences, prices,
   assert.deepEqual(rules(scan("a.html", "<script>const steps = ['Masukkan nomor virtual account dan nominal yang ingin kamu bayarkan lalu tekan tombol bayar untuk melanjutkan transaksi ini sekarang juga'];</script>")), []);
 });
 
+test("RX-CD-21: copy joined by a middle dot or a long dash warns once per file; a range, a minus, and code do not", () => {
+  // Owner, 2026-12-04, after rating the Kasir Warung sheets: "Tanggal · Desember" and "Tanggal — Desember" read as slop.
+  const dot = scan("a.html", "<p>4 Des · 3 barang · Rp45.000</p><p>Bu Sri — kasbon sejak 2 Des</p>");
+  assert.deepEqual(rules(dot), ["warn RX-CD-21"]);
+  assert.match(dot[0].message, /3 joins by a middle dot or a long dash \("4 Des · 3 barang"\)/);
+  assert.deepEqual(rules(scan("a.tsx", "<p>Tiba Senin – Rabu</p>")), ["warn RX-CD-21"]);
+  assert.deepEqual(rules(scan("a.html", "<p>Kirim&nbsp;&middot;&nbsp;Gratis</p><p>Lunas &mdash; terima kasih</p>")), ["warn RX-CD-21"]);
+  assert.deepEqual(rules(scan("a.html", "<p>Buka 08.00–21.00, Senin–Sabtu. Saldo -Rp5.000. Tunai, QRIS, dan kasbon.</p>")), []);
+  assert.deepEqual(rules(scan("a.html", "<script>const sep = ' · '; const t = a + ' — ' + b;</script><p>Stok aman</p>")), []);
+});
+
 // Copy read from the parsed file, 2026-11-27: the patterns read only the text between ">" and "<", so a sentence
 // with a bold phrase or a {value} in it, or a label wrapped in a <span>, was never judged, and JavaScript between a
 // ">" and a "<" was. On six real folders (162 files) the parser dropped two such code findings and added none.

@@ -2876,6 +2876,103 @@
    "sources": [
     {
      "path": "a.html",
+     "raw": "<p>4 Des · 3 barang · Rp45.000</p><p>Bu Sri — kasbon sejak 2 Des</p>"
+    }
+   ],
+   "folder": false,
+   "skip": [],
+   "design": null
+  },
+  "output": [
+   {
+    "level": "warn",
+    "rule": "RX-CD-21",
+    "file": "a.html",
+    "line": 1,
+    "column": 1,
+    "message": "3 joins by a middle dot or a long dash (\"4 Des · 3 barang\"): the mark of generated copy; use a comma, a label with its value, a new line, or words"
+   }
+  ]
+ },
+ {
+  "input": {
+   "sources": [
+    {
+     "path": "a.tsx",
+     "raw": "<p>Tiba Senin – Rabu</p>"
+    }
+   ],
+   "folder": false,
+   "skip": [],
+   "design": null
+  },
+  "output": [
+   {
+    "level": "warn",
+    "rule": "RX-CD-21",
+    "file": "a.tsx",
+    "line": 1,
+    "column": 1,
+    "message": "1 join by a middle dot or a long dash (\"Tiba Senin – Rabu\"): the mark of generated copy; use a comma, a label with its value, a new line, or words"
+   }
+  ]
+ },
+ {
+  "input": {
+   "sources": [
+    {
+     "path": "a.html",
+     "raw": "<p>Kirim&nbsp;&middot;&nbsp;Gratis</p><p>Lunas &mdash; terima kasih</p>"
+    }
+   ],
+   "folder": false,
+   "skip": [],
+   "design": null
+  },
+  "output": [
+   {
+    "level": "warn",
+    "rule": "RX-CD-21",
+    "file": "a.html",
+    "line": 1,
+    "column": 1,
+    "message": "2 joins by a middle dot or a long dash (\"Kirim · Gratis\"): the mark of generated copy; use a comma, a label with its value, a new line, or words"
+   }
+  ]
+ },
+ {
+  "input": {
+   "sources": [
+    {
+     "path": "a.html",
+     "raw": "<p>Buka 08.00–21.00, Senin–Sabtu. Saldo -Rp5.000. Tunai, QRIS, dan kasbon.</p>"
+    }
+   ],
+   "folder": false,
+   "skip": [],
+   "design": null
+  },
+  "output": []
+ },
+ {
+  "input": {
+   "sources": [
+    {
+     "path": "a.html",
+     "raw": "<script>const sep = ' · '; const t = a + ' — ' + b;</script><p>Stok aman</p>"
+    }
+   ],
+   "folder": false,
+   "skip": [],
+   "design": null
+  },
+  "output": []
+ },
+ {
+  "input": {
+   "sources": [
+    {
+     "path": "a.html",
      "raw": "<p>Dana akan kembali ke saldo Anda dalam <b>tiga sampai lima hari kerja</b> setelah permintaan pengembalian disetujui oleh tim kami dan bank penerbit kartu Anda.</p>"
     }
    ],
