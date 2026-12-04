@@ -37,7 +37,7 @@ export async function figmaAudit(figma, pageName) {
 
   const findings = [];
   const add = (rule, level, frame, node, message) => findings.push({ rule, level, frame: frame.name, node: node ? node.name : "", message });
-  const c = { screens: screens.length, imageFills: 0, distinctImages: 0, reusedImages: 0, contrastFails: 0, contrastUnknown: 0, targetsUnder24: 0, targetsUnder44: 0, cutText: 0, clippedText: 0, flatOverlays: 0, idleBusyButtons: 0, unstyledText: 0, unboundFills: 0, unboundSpacing: 0, layoutScreens: 0, looseLayers: 0, strayLayers: 0, rawEffects: 0, emptyBands: 0, capsLabels: 0, cards: 0, smallText: 0, texts: 0, closeSizes: 0, unevenRows: 0, flowBreaks: 0, listCounts: 0 };
+  const c = { screens: screens.length, imageFills: 0, distinctImages: 0, reusedImages: 0, contrastFails: 0, contrastUnknown: 0, targetsUnder24: 0, targetsUnder44: 0, cutText: 0, clippedText: 0, flatOverlays: 0, idleBusyButtons: 0, unstyledText: 0, unboundFills: 0, unboundSpacing: 0, layoutScreens: 0, looseLayers: 0, strayLayers: 0, rawEffects: 0, emptyBands: 0, capsLabels: 0, cards: 0, smallText: 0, texts: 0, closeSizes: 0, unevenRows: 0, flowBreaks: 0, listCounts: 0, motifScreens: 0 };
   const images = new Map();
 
   // WCAG relative luminance and contrast, on 0-1 channels.
@@ -665,6 +665,14 @@ export async function figmaAudit(figma, pageName) {
       const hx = (k) => "#" + [k.r, k.g, k.b].map((v) => Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16).padStart(2, "0")).join("");
       add("RX-UI-26", "warn", on[0].f, on[0].f, `${on.length} of ${screens.length} screens sit on cream (${hx(on[0].c)}): the paper look generated designs fall back to; use the surface the direction drew, and keep cream only when the direction chose paper for a reason`);
     }
+  }
+
+  // A motif named on one screen only (RX-UI-12): "motif/<name>" marks the direction's motif, which repeats.
+  {
+    const find = (n) => (n.visible === false ? null : /^motif\//i.test(n.name || "") ? n : (n.children || []).reduce((hit, k) => hit || find(k), null));
+    const on = screens.map((f) => ({ f, n: find(f) })).filter((x) => x.n);
+    c.motifScreens = on.length;
+    if (on.length === 1 && screens.length >= 3) add("RX-UI-12", "warn", on[0].f, on[0].n, `"${short(on[0].n.name, 30)}" is on 1 of ${screens.length} screens: a motif repeats (an empty state, a status mark, a header, a confirmation), or it is decoration; carry it to at least one more screen`);
   }
 
   // Nothing on the page outside the screens but components and the frames or sections that hold them.

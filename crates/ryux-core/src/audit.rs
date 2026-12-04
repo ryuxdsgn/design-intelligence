@@ -282,10 +282,10 @@ struct Entry {
     anc: Vec<usize>,
 }
 
-const COUNTS: [&str; 28] = [
+const COUNTS: [&str; 29] = [
     "screens", "imageFills", "distinctImages", "reusedImages", "contrastFails", "contrastUnknown", "targetsUnder24", "targetsUnder44", "cutText", "clippedText",
     "flatOverlays", "idleBusyButtons", "unstyledText", "unboundFills", "unboundSpacing", "layoutScreens", "looseLayers", "strayLayers", "rawEffects", "emptyBands",
-    "capsLabels", "cards", "smallText", "texts", "closeSizes", "unevenRows", "flowBreaks", "listCounts",
+    "capsLabels", "cards", "smallText", "texts", "closeSizes", "unevenRows", "flowBreaks", "listCounts", "motifScreens",
 ];
 
 struct Out {
@@ -689,6 +689,22 @@ fn flow_checks(t: &Tree, screens: &[usize], r: &Res, o: &mut Out) {
 
 /// Screens on cream (RX-UI-26): the paper look generated pages fall back to. Five of five H2 diversity runs
 /// (2026-11-25) put the page on cream, two against a draw that said a saturated colour field.
+/// A motif named on one screen only (RX-UI-12): a layer named "motif/<name>" marks the direction's motif, which
+/// repeats across the work. A file that names none is left alone: it may not have been drawn from a direction.
+fn motif_check(t: &Tree, screens: &[usize], o: &mut Out) {
+    fn find(t: &Tree, n: usize) -> Option<usize> {
+        if !t.visible(n) { return None; }
+        if t.name(n).to_lowercase().starts_with("motif/") { return Some(n); }
+        t.kids[n].as_ref().and_then(|k| k.iter().find_map(|&c| find(t, c)))
+    }
+    let on: Vec<(usize, usize)> = screens.iter().filter_map(|&f| find(t, f).map(|n| (f, n))).collect();
+    o.c.insert("motifScreens", on.len() as i64);
+    if on.len() == 1 && screens.len() >= 3 {
+        let (f, n) = on[0];
+        o.add("RX-UI-12", "warn", &t.name(f), &t.name(n), format!("\"{}\" is on 1 of {} screens: a motif repeats (an empty state, a status mark, a header, a confirmation), or it is decoration; carry it to at least one more screen", short(&t.name(n), 30), screens.len()));
+    }
+}
+
 fn cream_check(t: &Tree, screens: &[usize], o: &mut Out) {
     let on: Vec<(usize, Rgb)> = screens.iter().filter_map(|&f| solid(t, f).filter(|&c| is_cream(c)).map(|c| (f, c))).collect();
     if on.is_empty() || on.len() * 2 < screens.len() {
@@ -1401,6 +1417,7 @@ pub fn audit(input: &Value) -> Value {
     flow_checks(&t, &screens, r, &mut o);
     accent_error_check(&t, &screens, &mut o);
     cream_check(&t, &screens, &mut o);
+    motif_check(&t, &screens, &mut o);
 
     // Layers on the page outside the screens.
     for &n in &flat {

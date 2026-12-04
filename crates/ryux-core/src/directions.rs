@@ -414,6 +414,17 @@ pub fn directions(input: &Value) -> Value {
         m.insert("n".into(), json!(i + 1));
         m.insert("ramp".into(), ramp(&id(&d[2]), session, tags.iter().any(|t| t == "senior")));
         m.insert("colours".into(), colours(&id(&d[0]), &d[1]));
+        // one thing from the product's world, repeated: what the owner's highest blind ratings had in common
+        // (2026-12-04). The draw names where it can go and the layer prefix the audit counts.
+        m.insert("motif".into(), json!({
+            "from": d[6]["note"],
+            "places": {
+                "page": ["the hero", "one chart or data visual", "the step or list markers", "a section edge or divider", "the closing call to action"],
+                "task": ["the header or top band", "the empty state", "a status or progress mark", "the confirmation or receipt"],
+            },
+            "least": 3,
+            "mark": "motif/",
+        }));
         // why this direction, and what it costs: the owner wants the choice explained, pros and cons (2026-11-25).
         // "why" names the product tags an entry fits; an entry drawn with no fit says so, so it is never dressed up.
         let mut why = Vec::new();
@@ -795,6 +806,23 @@ mod tests {
                     }
                 }
             }
+        }
+    }
+
+    #[test]
+    fn every_direction_names_where_its_motif_repeats() {
+        // owner blind notes, Kasir Warung 2026-12-04 and Ruang Rapat: the sets rated highest repeated one thing from
+        // the product's world (a strip of sachets in the hero, the stock chart, the step numbers, the closing edge)
+        let r = draw(json!({ "project": "Kasir Warung", "tags": ["commerce", "umkm"] }));
+        for d in r["directions"].as_array().unwrap() {
+            let m = &d["motif"];
+            assert_eq!(m["from"], d["idea"]["note"]);
+            for k in ["page", "task"] {
+                let places = m["places"][k].as_array().unwrap();
+                assert!(places.len() >= 4, "{k}");
+            }
+            assert_eq!(m["least"], json!(3));
+            assert_eq!(m["mark"], json!("motif/"));
         }
     }
 }

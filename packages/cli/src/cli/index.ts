@@ -464,6 +464,8 @@ function runDirections(args: string[]): void {
     if (d.signature) console.log(`   signature ${d.signature}`);
     const bt = d.buttons;
     if (bt) console.log(`   buttons radius ${bt.radius === "pill" ? "pill" : `${bt.radius} px`} · height ${bt.height} px · primary ${bt.primary} · secondary ${bt.secondary}; every call to action uses these two, nothing else. ${bt.store}`);
+    const mo = d.motif;
+    if (mo) console.log(`   motif one object or mark from ${mo.from}: name it, draw it once, and repeat it in at least ${mo.least} places. On a landing page: ${mo.places.page.join(", ")}. On task screens: ${mo.places.task.join(", ")}, on two screens or more. It does a job where it sits (it counts, marks, or separates) and never covers text or a control. Name each layer that carries it "${mo.mark}<name>" (in code, data-motif="<name>"): ryux audit counts the screens.`);
     const c = d.colours;
     if (c) console.log(`   colours page ${c.page} · section ${c.section} · ink ${c.ink} · muted ${c.muted} · accent ${c.accent} on ${c.onAccent}${c.field ? ` · field ${c.field} (at least a third of the page) on ${c.onField}` : ""}`);
   }
