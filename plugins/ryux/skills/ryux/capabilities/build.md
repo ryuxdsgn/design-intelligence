@@ -11,7 +11,7 @@ workflow (SKILL.md); Frame, Explore, and Evaluate happen in Design.
 2. **Find the design source**: the Design Direction, a Figma or pen.dev design, a DESIGN.md, or an
    approved mockup; it is the spec. **With no visual direction** (none of those, no product that exists, nothing in
    the prompt) and a new product or a new look, draw before any code, even for a one-file or quick build:
-   `node <this skill's folder>/bin/dist/cli/index.js directions --project <name> --context "<owner, city, audience>" --tags <product>,<audience>,<glance|session>`
+   `node <this skill's folder>/bin/dist/cli/index.js directions --project <name> --context "<owner, city, audience>" --tags <product>,<audience>,<glance|session>,<what the business needs the user to feel: trust|calm|energy|warm|playful|focus>`
    (capabilities/design.md, "Draw them first"). With the user there, offer the three as Design does; in a run with
    no questions, build direction 1 on its draw (surface, accent hue range, type category and ramp, layout, material,
    idea source, treatment, page skeleton for a landing page, and base colours; the hero takes the form its skeleton gives the product's proof: centred with a wide visual below, a split with the visual at half the width or more, or the proof itself as the hero, all fine; not the proof in a small card beside the heading, which `ryux scan` warns on (RX-UI-29), answered with a reason from the product when it is right), mark it provisional in Assumptions with why it fits and its pros and cons for

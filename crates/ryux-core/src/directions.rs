@@ -146,13 +146,21 @@ fn readable(l: f64, c: f64, h: f64, against: &str, min: f64, need: f64, text: bo
 }
 
 pub fn colours(surface: &str, accent: &Value) -> Value {
+    colours_at(surface, accent, 0.5, 0.5)
+}
+
+/// The same, at a place inside the accent's own range: `u` (0 to 1) picks the hue between the range's ends and `v`
+/// the tone, so two projects that draw one accent name do not get one colour (owner 2026-12-04: 90 draws gave 26
+/// primaries, each name always the same hex). Contrast is still made to pass after the tone is set.
+pub fn colours_at(surface: &str, accent: &Value, u: f64, v: f64) -> Value {
     let hsl_h = match (accent["hues"][0].as_f64(), accent["hues"][1].as_f64()) {
-        (Some(a), Some(b)) => { let w = if b < a { b + 360.0 } else { b }; ((a + w) / 2.0).rem_euclid(360.0) }
+        (Some(a), Some(b)) => { let w = if b < a { b + 360.0 } else { b }; (a + (w - a) * u).rem_euclid(360.0) }
         _ => accent["hue"].as_f64().unwrap_or(250.0),
     };
     // a warm field takes brick to turmeric: the accent's hue when it is warm, else one of four warm hues
     // (brick 8, terracotta 18, orange 30, turmeric 45), picked from the accent's hue so each project draws its own
-    let hsl_h = if surface == "warm-field" && !(0.0..=55.0).contains(&hsl_h) { [8.0, 18.0, 30.0, 45.0][((hsl_h / 45.0) as usize) % 4] } else { hsl_h };
+    // any warm hue from brick to turmeric, not four fixed ones: the four gave the same peach and yellow on run after run
+    let hsl_h = if surface == "warm-field" && !(0.0..=55.0).contains(&hsl_h) { 5.0 + 43.0 * (u + hsl_h / 360.0).fract() } else { hsl_h };
     let h = oklch_hue(hsl_h);
     let dark = surface.starts_with("dark");
     let (page, section, ink, muted) = match surface {
@@ -174,7 +182,8 @@ pub fn colours(surface: &str, accent: &Value) -> Value {
     };
     // yellow and lime only read as themselves light, with dark text on them
     let bright = (40.0..=100.0).contains(&hsl_h);
-    let (al, ac) = if dark || bright { (0.80, 0.15) } else { (0.58, 0.16) };
+    let t = v - 0.5;
+    let (al, ac) = if dark || bright { (0.80 + t * 0.08, 0.15 - t * 0.04) } else { (0.58 + t * 0.12, 0.16 - t * 0.05) };
     // every pair is made to pass, not hoped to: white on a light-page accent (darkened until 4.5:1), dark text on a
     // light accent (lightened until it does)
     let light_accent = al > 0.68;
@@ -187,7 +196,7 @@ pub fn colours(surface: &str, accent: &Value) -> Value {
     });
     if surface == "colour-field" || surface == "warm-field" {
         let on_field = oklch(0.18, 0.03, h);
-        out["field"] = json!(readable(if bright { 0.82 } else { 0.62 }, 0.16, h, &on_field, 4.5, 75.0, false, true));
+        out["field"] = json!(readable(if bright { 0.82 } else { 0.62 } + t * 0.08, 0.16 - t * 0.04, h, &on_field, 4.5, 75.0, false, true));
         out["onField"] = json!(on_field);
         out["accent"] = json!(readable(0.30, 0.09, h, "#ffffff", 4.5, 75.0, false, false));
         out["onAccent"] = json!("#ffffff");
@@ -247,7 +256,7 @@ pub fn directions(input: &Value) -> Value {
     let allow = strs(input.get("allow"));
     let redraw = input.get("redraw").and_then(Value::as_u64).unwrap_or(0);
     let lock = input.get("lock").and_then(Value::as_object).cloned().unwrap_or_default();
-    let known: Vec<String> = ["product", "audience", "use"].iter().flat_map(|k| strs(cat["tags"].get(*k))).collect();
+    let known: Vec<String> = ["product", "audience", "use", "goal"].iter().flat_map(|k| strs(cat["tags"].get(*k))).collect();
     // an agent writes tags in its own words ("grocery", "smallbusiness"): the catalog's synonyms map them to its tags
     let syn = cat["synonyms"].clone();
     let mut tags: Vec<String> = Vec::new();
@@ -352,6 +361,9 @@ pub fn directions(input: &Value) -> Value {
         })
     };
 
+    // colour follows the business and what its goal needs the user to feel (owner 2026-12-04): the first direction
+    // takes an accent whose fit names one of this product's tags, when any does; the other two explore
+    let fitting: Vec<String> = pools[1].iter().filter(|p| strs(p.0.get("fit")).iter().any(|t| tags.contains(t))).map(|p| p.0["id"].as_str().unwrap_or("").to_string()).collect();
     let mut chosen: Vec<Vec<Value>> = Vec::new();
     for slot in 0..3 {
         let mut best: Option<Vec<Value>> = None;
@@ -390,7 +402,10 @@ pub fn directions(input: &Value) -> Value {
             // flat pages formed one group); a light flat direction carries its weight with colour, type, image, or shape
             let plain = level < 2 && !locked(0) && !locked(4) && id(&dir[0]).starts_with("light")
                 && matches!(id(&dir[7]).as_str(), "flat" | "flat2" | "minimal") && id(&dir[4]) == "space";
-            if (clash && level < 2) || repeats || near || same_material || plain || once(5, "flat-vector") || once(6, "mechanic") {
+            let unfit = slot == 0 && level < 2 && !locked(1) && !fitting.is_empty() && !fitting.contains(&id(&dir[1]));
+            // one colour field a draw: two in three directions read as one idea, and the field was in most draws
+            let two_fields = level < 2 && !locked(0) && id(&dir[0]).ends_with("field") && chosen.iter().any(|o| id(&o[0]).ends_with("field"));
+            if (clash && level < 2) || repeats || near || same_material || plain || unfit || two_fields || once(5, "flat-vector") || once(6, "mechanic") {
                 continue;
             }
             best = Some(dir);
@@ -409,11 +424,13 @@ pub fn directions(input: &Value) -> Value {
     }
 
     let session = tags.iter().any(|t| t == "session" || t == "pro");
+    // a reference that locks the accent gives its own colour: the middle of its range, as before
+    let tones: Vec<(f64, f64)> = chosen.iter().map(|_| if lock.contains_key("accent") { (0.5, 0.5) } else { (rng.unit(), rng.unit()) }).collect();
     let out: Vec<Value> = chosen.iter().enumerate().map(|(i, d)| {
         let mut m = serde_json::Map::new();
         m.insert("n".into(), json!(i + 1));
         m.insert("ramp".into(), ramp(&id(&d[2]), session, tags.iter().any(|t| t == "senior")));
-        m.insert("colours".into(), colours(&id(&d[0]), &d[1]));
+        m.insert("colours".into(), colours_at(&id(&d[0]), &d[1], tones[i].0, tones[i].1));
         // one thing from the product's world, repeated: what the owner's highest blind ratings had in common
         // (2026-12-04). The draw names where it can go and the layer prefix the audit counts.
         m.insert("motif".into(), json!({
@@ -824,5 +841,50 @@ mod tests {
             assert_eq!(m["least"], json!(3));
             assert_eq!(m["mark"], json!("motif/"));
         }
+    }
+
+    const NAMES: [&str; 30] = ["Pala", "Tandang", "Kasir Warung", "Ruang Rapat", "Antre Sehat", "Kelasku", "Sejuk", "Titip", "Laundry Kilat", "Bengkel Jaya", "Kopi Senja", "Tani Maju", "Parkir Pintar", "Sewa Kamera", "Les Privat", "Apotek Dekat", "Kos Rapi", "Tiket Bus", "Servis AC", "Dompet Ku", "Pasar Segar", "Gym Pagi", "Klinik Gigi", "Nabung Emas", "Arisan", "Undangan", "Rental Mobil", "Catering Ibu", "Posyandu", "Zakat"];
+
+    #[test]
+    fn two_projects_with_one_accent_name_do_not_share_one_colour() {
+        // owner, 2026-12-04: "warna primarynya itu-itu aja". Each accent name gave one colour: 90 draws, 26 primaries.
+        let mut primaries = std::collections::HashSet::new();
+        let mut fields = std::collections::HashSet::new();
+        for p in NAMES {
+            let r = draw(json!({ "project": p, "tags": ["consumer", "glance"] }));
+            let dirs = r["directions"].as_array().unwrap();
+            for d in dirs {
+                let c = &d["colours"];
+                primaries.insert(c["field"].as_str().unwrap_or(c["accent"].as_str().unwrap()).to_string());
+                if d["surface"]["id"] == "warm-field" { fields.insert(c["field"].as_str().unwrap().to_string()); }
+                assert!(ratio(c["accent"].as_str().unwrap(), c["onAccent"].as_str().unwrap()) >= 4.5, "{p}");
+            }
+            // one field a draw: two colour fields in three directions read as one idea
+            assert!(dirs.iter().filter(|d| d["surface"]["id"].as_str().unwrap().ends_with("field")).count() <= 1, "{p}");
+        }
+        assert!(primaries.len() >= 60, "only {} primaries in 90 draws", primaries.len());
+        assert!(fields.len() >= 8, "only {} warm fields", fields.len());
+        // the accent keeps its name: a drawn hue stays inside the range the draw printed
+        let a = json!({ "hue": 30, "hues": [20, 40] });
+        assert_ne!(colours_at("light-neutral", &a, 0.05, 0.1)["accent"], colours_at("light-neutral", &a, 0.95, 0.9)["accent"]);
+        assert_eq!(colours("light-neutral", &a), colours_at("light-neutral", &a, 0.5, 0.5));
+    }
+
+    #[test]
+    fn the_first_direction_takes_a_colour_that_fits_the_business_and_its_goal() {
+        // owner, 2026-12-04: colour follows the business and what its goal needs the user to feel
+        let known = draw(json!({ "project": "x", "tags": ["trust"] }));
+        assert_eq!(known["unknownTags"], json!([]));
+        assert_eq!(known["knownTags"]["goal"], json!(["trust", "calm", "energy", "warm", "playful", "focus"]));
+        for p in NAMES {
+            let r = draw(json!({ "project": p, "tags": ["finance", "trust"] }));
+            let first = r["directions"][0]["accent"]["id"].as_str().unwrap().to_string();
+            assert!(["green", "blue"].contains(&first.as_str()), "{p}: {first}");
+            let calm = draw(json!({ "project": p, "tags": ["calm"] }));
+            assert!(["sea", "sky"].contains(&calm["directions"][0]["accent"]["id"].as_str().unwrap()), "{p}");
+            assert!(calm["directions"][0]["why"].as_array().unwrap().iter().any(|w| w.as_str().unwrap().contains("calm")), "{p}: {}", calm["directions"][0]["why"]);
+        }
+        // a goal in the agent's own words
+        assert_eq!(draw(json!({ "project": "x", "tags": ["tenang", "dipercaya"] }))["tags"], json!(["calm", "trust"]));
     }
 }

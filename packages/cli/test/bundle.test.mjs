@@ -1184,3 +1184,11 @@ test("the gate asks for imagery and illustration only when the work has images, 
   const gate = renderBundle()["capabilities/gate.md"];
   assert.match(gate, /imagery and illustration serve UI, and only work with images, illustration, or motion requires them/);
 });
+
+test("the direction draw is asked with the feeling the business goal needs, so colour follows the business", () => {
+  // Owner, 2026-12-04: colour is fitted to the business and to what its goal needs the user to feel.
+  const files = renderBundle();
+  for (const f of ["capabilities/design-direction.md", "capabilities/build.md"]) {
+    assert.ok(files[f].includes("--tags <product>,<audience>,<glance|session>,<what the business needs the user to feel: trust|calm|energy|warm|playful|focus>"), f);
+  }
+});
