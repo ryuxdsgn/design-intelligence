@@ -392,6 +392,9 @@ test("directions draws three for a project, the same each time, and a reference 
   assert.deepEqual(own.directions.map((d) => d.type.fonts[0]), ["Acme Sans", "Acme Sans", "Acme Sans"]);
   assert.equal(run(dir, "directions", "--project", "x", "--catalog", join(dir, "missing.json")).code, 2);
   assert.equal(run(dir, "directions").code, 2);
+  // NN/g, Using Color to Enhance Your Design (Gordon 2021): no research proves one colour's effect on emotion, and
+  // readings differ by culture, so a colour fitted to a goal is said as an assumption
+  assert.match(run(dir, "directions", "--project", "Kasir", "--tags", "commerce,trust").out, /A colour fitted to a goal \(trust, calm, energy\) is a common association, not a proven effect, and it changes with culture: state it as an assumption to confirm with the user\./);
   rmSync(dir, { recursive: true, force: true });
 });
 

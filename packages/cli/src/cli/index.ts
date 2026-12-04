@@ -470,6 +470,7 @@ function runDirections(args: string[]): void {
     if (c) console.log(`   colours page ${c.page} · section ${c.section} · ink ${c.ink} · muted ${c.muted} · accent ${c.accent} on ${c.onAccent}${c.field ? ` · field ${c.field} (at least a third of the page) on ${c.onField}` : ""}`);
   }
   console.log("\nThe page and section colours are the direction's base: do not swap them for cream, ivory, or another light default.");
+  console.log("A colour fitted to a goal (trust, calm, energy) is a common association, not a proven effect, and it changes with culture: state it as an assumption to confirm with the user.");
   console.log(`\nNot as a default (only when the user asks or the brief gives a reason): ${r.notDefault.map((d) => d.note).join("; ")}.`);
   console.log("Build each direction on its draw with its own idea; use the first font in its list that the canvas or project has, and say which. Replace a draw only with a reason from this product, and say it; the user's own choice always wins (--lock, or their entry with --catalog). Ask for others with --redraw 1.");
 }
