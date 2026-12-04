@@ -93,6 +93,9 @@ test("text cut by a bar fails; text fully under it (scroll content) and text abo
   const bar = node("FRAME", "Bottom bar", [0, 760, 390, 84], { fills: [white] });
   const cut = await audit([screen("06", [text("Total", "Total Rp1.250.000", [16, 750, 200, 24]), bar])]);
   assert.deepEqual(rules(cut), ["fail RX-QA-03"]);
+  // the finding names the fix in one step: the futsal run (2026-12-04) fixed four cut texts one by one, cut two more
+  // doing it, and needed a third audit
+  assert.match(cut.findings[0].message, /is cut by "Bottom bar" \(58% covered\): pad the content by the bar's height \(84 px\) on that side so every item clears it/);
   const fine = await audit([screen("06", [text("Total", "Total Rp1.250.000", [16, 700, 200, 24]), text("Row", "Under", [16, 800, 200, 20]), bar])]);
   assert.deepEqual(rules(fine), []);
 });

@@ -2647,7 +2647,7 @@
      "level": "fail",
      "frame": "06",
      "node": "Total",
-     "message": "\"Total Rp1.250.000\" is cut by \"Bottom bar\" (58% covered)"
+     "message": "\"Total Rp1.250.000\" is cut by \"Bottom bar\" (58% covered): pad the content by the bar's height (84 px) on that side so every item clears it"
     }
    ],
    "more": 0,
@@ -2992,7 +2992,7 @@
      "level": "fail",
      "frame": "06",
      "node": "Total",
-     "message": "\"Total Rp1.250.000\" is cut by \"Navigasi Bawah\" (42% covered)"
+     "message": "\"Total Rp1.250.000\" is cut by \"Navigasi Bawah\" (42% covered): pad the content by the bar's height (80 px) on that side so every item clears it"
     }
    ],
    "more": 0,
@@ -3151,7 +3151,7 @@
      "level": "fail",
      "frame": "06",
      "node": "Total",
-     "message": "\"Total Rp1.250.000\" is cut by \"Bottom nav\" (42% covered)"
+     "message": "\"Total Rp1.250.000\" is cut by \"Bottom nav\" (42% covered): pad the content by the bar's height (80 px) on that side so every item clears it"
     }
    ],
    "more": 0,
@@ -3310,7 +3310,7 @@
      "level": "fail",
      "frame": "06",
      "node": "Judul",
-     "message": "\"Riwayat kunjungan\" is cut by \"Kepala\" (58% covered)"
+     "message": "\"Riwayat kunjungan\" is cut by \"Kepala\" (58% covered): pad the content by the bar's height (64 px) on that side so every item clears it"
     }
    ],
    "more": 0,
@@ -26263,7 +26263,7 @@
      "level": "fail",
      "frame": "01",
      "node": "Judul kartu",
-     "message": "\"Kartu di belakang\" is cut by \"Footer\" (80% covered)"
+     "message": "\"Kartu di belakang\" is cut by \"Footer\" (80% covered): pad the content by the bar's height (140 px) on that side so every item clears it"
     }
    ],
    "more": 0,
@@ -26567,7 +26567,7 @@
      "level": "fail",
      "frame": "01",
      "node": "Ringkasan",
-     "message": "\"Teks di dialog\" is cut by \"Footer dialog\" (60% covered)"
+     "message": "\"Teks di dialog\" is cut by \"Footer dialog\" (60% covered): pad the content by the bar's height (32 px) on that side so every item clears it"
     },
     {
      "rule": "RX-UI-15",

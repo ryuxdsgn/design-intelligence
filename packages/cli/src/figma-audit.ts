@@ -176,7 +176,7 @@ export async function figmaAudit(figma, pageName) {
       for (const bar of bars) {
         if (order.get(bar.n) <= order.get(t) || e.ancestors.includes(bar.n)) continue;
         const f = overlap(b, box(bar.n)) / area;
-        if (f > 0.02 && f < 0.98) { c.cutText++; add("RX-QA-03", "fail", frame, t, `"${short(t.characters)}" is cut by "${bar.n.name}" (${Math.round(f * 100)}% covered)`); break; }
+        if (f > 0.02 && f < 0.98) { c.cutText++; add("RX-QA-03", "fail", frame, t, `"${short(t.characters)}" is cut by "${bar.n.name}" (${Math.round(f * 100)}% covered): pad the content by the bar's ${box(bar.n).width >= box(bar.n).height ? "height" : "width"} (${Math.round(Math.min(box(bar.n).width, box(bar.n).height))} px) on that side so every item clears it`); break; }
       }
       // Hidden under a layer painted above it while the text beside it, in the same group, still shows (half a label and
       // value pair). The group is the nearest frame holding another shown text, so a label in its own wrapper counts.

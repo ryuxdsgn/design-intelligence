@@ -1096,7 +1096,7 @@ pub fn audit(input: &Value) -> Value {
                 let f = overlap(b, t.bx(bar.n)) / area;
                 if f > 0.02 && f < 0.98 {
                     o.inc("cutText", 1);
-                    o.add("RX-QA-03", "fail", &fname, &t.name(n), format!("\"{}\" is cut by \"{}\" ({}% covered)", short(&t.chars(n), 40), t.name(bar.n), num_str(round(f * 100.0))));
+                    o.add("RX-QA-03", "fail", &fname, &t.name(n), format!("\"{}\" is cut by \"{}\" ({}% covered): pad the content by the bar's {} ({} px) on that side so every item clears it", short(&t.chars(n), 40), t.name(bar.n), num_str(round(f * 100.0)), if t.bx(bar.n).w >= t.bx(bar.n).h { "height" } else { "width" }, num_str(round(min_js(t.bx(bar.n).w, t.bx(bar.n).h)))));
                     break;
                 }
             }
