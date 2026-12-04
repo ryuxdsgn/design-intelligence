@@ -214,7 +214,7 @@ Real labels, errors, and how money, dates, and times are written in the product'
 ### RX-CD-20 [Contextual] An unfamiliar unit comes with its everyday value
 
 - When: the page or screen shows a quantity in a unit the audience does not count in daily (grams of gold, units of a fund, points, kWh) to people who are new to it
-- Do: Show the unit's value in money the reader knows beside it ("2,418 g · Rp4.836.000" as sample data), in the copy's number form (RX-CD-09).
+- Do: Show the unit's value in money the reader knows beside it ("2,418 g (Rp4.836.000)" as sample data), in the copy's number form (RX-CD-09).
   - Give the unit the precision a beginner reads, not the ledger's: fewer decimals in the headline number, the full precision in the history or detail where it is checked.
   - One number is the hero of a page or screen; other sample quantities are smaller, not the same size repeated in every section.
   - A conversion rate, price, or fee behind the money value is a fact or an open rule (RX-PR-02); sample data shows the format, not a promised rate.
@@ -230,6 +230,7 @@ Real labels, errors, and how money, dates, and times are written in the product'
 - Do: Put the point first and keep each sentence easy to read on the first pass.
   - Inverted pyramid: the first sentence of a block, and of each paragraph, carries its point; detail and background come after, most useful first.
   - One idea per sentence, no more than 15 to 20 words, in everyday words the audience uses; split a sentence that stacks clauses ("yang ... sehingga ... karena ..."). Mostly active ("Kami kirim kode ke nomor Anda"); passive is fine when the thing acted on is what the reader looks for, as in a heading ("Pesanan dikirim hari ini").
+  - Join two facts with a comma, a label and its value, a new line, or words ("4 Des, 3 barang"), never a middle dot or a long dash between them ("4 Des · 3 barang", "Bu Sri — kasbon"): that join marks generated copy.
   - A heading names its topic and still makes sense read alone (in a list of results, a notification, a table of contents): no empty heading ("Overview", "Info lainnya"), no idiom, pun, or slogan in place of the topic.
   - Text longer than a few sentences is chunked: meaningful subheadings people can scan down, and a real list for items, steps, or options, not a list written as a paragraph.
   - Reading level: English copy for a general audience aims at about grade 8, and for an expert or business audience at about grade 12, measured with a readability formula as a rough guide. Bahasa Indonesia has no validated grade formula: judge it by sentence length, everyday words, and terms the audience knows, never by an invented score.
@@ -238,4 +239,4 @@ Real labels, errors, and how money, dates, and times are written in the product'
 - Not when: a legal text whose wording is fixed; an expert tool whose users share the domain's terms (keep their terms, still the point first)
 - Trade-off: the point first can feel abrupt in a brand story; keep the story after the point, not before it
 - Check: review: read the first sentence of each block and each heading alone: each says the point or the topic; flag sentences with more than one idea or over 20 words; flag lists written as paragraphs; for English copy, a readability formula as a rough guide, not a pass or fail
-- Machine check: `ryux scan` flags a sentence in visible text longer than 20 words (NN/g ceiling 15 to 20) (warn)
+- Machine check: `ryux scan` flags a sentence in visible text longer than 20 words (NN/g ceiling 15 to 20) (warn); visible text joined by a middle dot or a long dash with spaces around it ("4 Des · 3 barang", "Bu Sri — kasbon"), once per file with the count (warn)

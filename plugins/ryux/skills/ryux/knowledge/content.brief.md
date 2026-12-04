@@ -57,5 +57,5 @@ Writes interface copy that is specific and human: action labels, error messages,
 
 ### RX-CD-18 [Preferred] Every line earns its words: Give each line one job (inform, influence, or interact) and cut the line that has none;
 ### RX-CD-19 [Preferred] Claims the page can prove: Describe the product with facts, not praise: each adjective about the product or the company is backed by a fact on the same screen ("cepat" by "teknisi datang dalam 2 jam" only when that is promised), or it is cut.
-### RX-CD-20 [Contextual] An unfamiliar unit comes with its everyday value: Show the unit's value in money the reader knows beside it ("2,418 g · Rp4.836.000" as sample data), in the copy's number form (RX-CD-09).
+### RX-CD-20 [Contextual] An unfamiliar unit comes with its everyday value: Show the unit's value in money the reader knows beside it ("2,418 g (Rp4.836.000)" as sample data), in the copy's number form (RX-CD-09).
 ### RX-CD-21 [Preferred] The point first, in sentences people read at a glance: Put the point first and keep each sentence easy to read on the first pass.
