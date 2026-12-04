@@ -53,7 +53,7 @@ const CLIENT_SCRIPT = `<script>
     busy = true;
     var choice = el.getAttribute("data-ryux-pick");
     var name = nameOf(el);
-    var title = choice === "regenerate" ? t.regen : t.picked + " " + choice + (name ? " \\u00b7 " + name : "");
+    var title = choice === "regenerate" ? t.regen : t.picked + " " + choice + (name ? ": " + name : "");
     show(title, t.sending, true);
     fetch("/pick", {
       method: "POST",
@@ -70,6 +70,49 @@ const CLIENT_SCRIPT = `<script>
         show(title, t.fail + " " + choice, false);
       });
   });
+})();
+</script>`;
+
+// The RYUX header every pick page carries: the wordmark on the left, and on the right whether the terminal that
+// opened the page is still waiting (polled at /status). Built in a shadow root so the page's own CSS cannot reach it,
+// and placed in the flow at the top of the body, so it never covers the directions.
+const HEADER_SCRIPT = `<script>
+(function () {
+  var id = /^id\\b/i.test(document.documentElement.lang || "");
+  var on = id ? "Terhubung ke terminal" : "Connected to the terminal";
+  var off = id ? "Terputus: ketik pilihanmu di terminal" : "Disconnected: type your choice in the terminal";
+  var host = document.createElement("div");
+  host.id = "ryux-pick-header";
+  var root = host.attachShadow({ mode: "open" });
+  root.innerHTML =
+    '<style>' +
+    ':host{all:initial;display:block}' +
+    'header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#1e232b;color:#fff;font:500 14px/1.4 system-ui,sans-serif}' +
+    'svg{display:block;height:28px;width:46px}' +
+    '.st{display:inline-flex;align-items:center;gap:8px}' +
+    '.dot{width:10px;height:10px;border-radius:50%;background:#d6ff4a;box-shadow:0 0 0 3px rgba(214,255,74,.25)}' +
+    '.off .dot{background:#9aa0ab;box-shadow:none}' +
+    '</style>' +
+    '<header><span role="img" aria-label="RYUX">' +
+    '<svg viewBox="121 23 125 76" aria-hidden="true" fill="none" stroke-width="6.74" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path stroke="currentColor" d="M127.37 72.9744V43.4883C127.37 33.3788 134.11 29.1665 143.377 29.1665C149.274 29.1665 152.644 31.6939 155.171 35.0637C156.856 47.7006 162.753 62.8649 169.493 62.8649C176.232 62.8649 181.287 51.9129 182.972 30.8514V62.8649M182.972 62.8649V72.9744C182.972 88.1386 173.705 94.0358 164.438 92.3509M182.972 62.8649C184.657 68.7621 188.869 72.9744 195.609 72.9744C204.034 72.9744 209.931 67.0772 209.931 56.1252V30.8514C210.773 25.7967 216.67 26.6391 219.198 30.8514L239.417 72.9744"/>' +
+    '<path stroke="#d6ff4a" d="M219.198 72.9745L239.417 30.8516"/>' +
+    '</svg></span>' +
+    '<span class="st" role="status"><span class="dot" aria-hidden="true"></span><span class="tx"></span></span></header>';
+  var st = root.querySelector(".st");
+  var tx = root.querySelector(".tx");
+  function set(ok) {
+    st.className = ok ? "st" : "st off";
+    if (tx.textContent !== (ok ? on : off)) tx.textContent = ok ? on : off;
+  }
+  set(true);
+  document.body.insertBefore(host, document.body.firstChild);
+  var timer = setInterval(function () {
+    fetch("/status", { cache: "no-store" }).then(
+      function (r) { set(r.ok); },
+      function () { set(false); clearInterval(timer); }
+    );
+  }, 3000);
 })();
 </script>`;
 
@@ -93,11 +136,12 @@ export interface MarkOptions {
   recommend: number;
 }
 
-/** Append the choice-return script, and with a recommendation a mark on that option. The data-ryux-pick hooks are left untouched. */
+/** Append the RYUX header, the choice-return script, and with a recommendation a mark on that option. The data-ryux-pick hooks are left untouched. */
 export function injectHooks(html: string, mark?: MarkOptions): string {
-  if (!mark) return html + "\n" + CLIENT_SCRIPT;
+  const base = html + "\n" + HEADER_SCRIPT + "\n" + CLIENT_SCRIPT;
+  if (!mark) return base;
   const cfg = `<script type="application/json" id="ryux-pick-recommend">${JSON.stringify({ recommend: mark.recommend })}</script>`;
-  return html + "\n" + CLIENT_SCRIPT + "\n" + cfg + "\n" + MARK_SCRIPT;
+  return base + "\n" + cfg + "\n" + MARK_SCRIPT;
 }
 
 function parseChoice(raw: string, rawName = ""): PickResult | null {
@@ -145,6 +189,10 @@ export function serveAndWait(opts: ServeOptions): Promise<PickResult> {
           res.writeHead(200).end("ok");
           finish(result);
         });
+        return;
+      }
+      if (req.url === "/status") {
+        res.writeHead(204, { "cache-control": "no-store" }).end();
         return;
       }
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(page);
