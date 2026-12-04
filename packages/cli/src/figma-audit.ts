@@ -52,6 +52,7 @@ export async function figmaAudit(figma, pageName) {
   const FLOATING = /\b(sheet|dialog|modal|toast|snackbar|popover|popup|pop-up|tooltip|menu)\b/i;
   const BAR = /\b(bar|footer|toolbar|tabbar|header|sticky)\b/i;
   const TARGET = /\b(button|btn|cta|chip|tab|toggle|switch|checkbox|radio|seat|link|stepper|icon ?button|back|close)\b/i;
+  const STATUS = /\b(status|badge|tag|label|count|state|level|indicator)\b/i; // a chip that shows a state is read, not tapped
 
   for (const frame of screens) {
     // Paint order: a pre-order walk is bottom to top; hidden subtrees are skipped, opacity is multiplied down.
@@ -225,7 +226,7 @@ export async function figmaAudit(figma, pageName) {
     // Targets: the outermost node named as one ("Radio dot" inside "Radio" is one target). A row or option of
     // 44 px or more that holds exactly one target is the real hit area, so a 20 px radio in a 56 px row passes.
     const ROW = /\b(row|item|option|cell|card|method|list ?item)\b/i;
-    const isTarget = (m) => TARGET.test(nm(m)) && !ROW.test(nm(m)); // "Seat row" is a row of targets, not one
+    const isTarget = (m) => TARGET.test(nm(m)) && !ROW.test(nm(m)) && !STATUS.test(nm(m)); // "Seat row" is a row of targets, not one
     const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
     // A node that holds two or more targets ("Seat map", "Tabs") is a group of them, not one target.
     const candidates = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && isTarget(e.n));
@@ -258,7 +259,7 @@ export async function figmaAudit(figma, pageName) {
     }
     for (const g of small.values()) {
       const who = g.n > 1 ? `"${g.e.n.name}" and ${g.n - 1} more (${g.kind})` : `"${g.e.n.name}"`;
-      add("RX-A11Y-02", g.m < 24 ? "fail" : "warn", frame, g.e.n, `${who} ${g.size}, under ${g.m < 24 ? 24 : 44}x${g.m < 24 ? 24 : 44}`);
+      add("RX-A11Y-02", g.m < 24 ? "fail" : "warn", frame, g.e.n, `${who} ${g.size}, under ${g.m < 24 ? 24 : 44}x${g.m < 24 ? 24 : 44}${/\bchip\b/i.test(nm(g.e.n)) ? "; a chip nobody taps is named badge/<state> and is not checked" : ""}`);
     }
 
     // Visual tells: what made a flow read as generated in owner review, measured so "0 fail" cannot hide it.
