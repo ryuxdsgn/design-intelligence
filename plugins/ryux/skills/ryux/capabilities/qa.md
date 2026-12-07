@@ -13,10 +13,11 @@ design itself is good is Critique's question (`capabilities/critique.md`).
    `capabilities/analyze.md`).
 2. Compare property by property: spacing, typography, color, size, position, components, states,
    responsive behavior.
-3. Close with the report (report.md): one row per mismatch, at most 7, most severe first. Where is the area
-   and the element, Now is the build's value beside the reference's, Change is the fix, Why names what the
-   mismatch costs the person, and the severity goes in the Why or a Weight column. More mismatches than the
-   cap go under Detail.
+3. Close with the report (report.md): one row for every mismatch, with no cap (a mismatch left out is neither
+   fixed nor checked), most severe first. Where is the element, Now is the build's measured value,
+   Change is the reference's or the spec's value with its source (`design-spec.md:12`),
+   Why names what the mismatch costs the person, and the severity goes in the Why or a Weight column. After a fix,
+   each row gives the value measured after it.
 
 | # | Where | Now | Change | Why |
 |---|---|---|---|---|

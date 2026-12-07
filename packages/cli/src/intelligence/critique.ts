@@ -200,7 +200,7 @@ Detail. Work each finding out in this schema first; the schema is what the row a
 | Verify by | how a revision would show it is fixed: re-render and check X, measure Y, test Z |
 
 The findings table has one more column, **Weight** (Indonesian: **Bobot**): the severity word and the status, such as \`High · Confirmed\`
-or \`Medium · Hypothesis\`. The table holds at most 7 rows, most severe first; a finding the cap leaves out goes under Detail.
+or \`Medium · Hypothesis\`. The table holds at most 7 rows, under short headings that name the part of the brief's goal they block, the most blocking first (\`1. Blocks paying\`); a finding the cap leaves out goes under Detail.
 
 | # | Where | Now | Change | Why | Weight |
 |---|---|---|---|---|---|

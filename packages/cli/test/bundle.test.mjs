@@ -797,7 +797,7 @@ test("Critique reports in the shared table with Weight, at most 7, honesty label
 
 test("QA closes with report.md: one row per mismatch, expected and actual in Now and Change", () => {
   const q = renderBundle()["capabilities/qa.md"].replace(/\s+/g, " ");
-  assert.match(q, /Close with the report \(report\.md\): one row per mismatch/);
+  assert.match(q, /Close with the report \(report\.md\): one row for every mismatch/);
   assert.match(q, /Card radius/);
 });
 
@@ -1051,6 +1051,19 @@ test("a review is saved to a numbered file; Where is read before it is cited; un
   assert.match(report, /or a frame and node; read that line before citing it/);
   assert.match(files["capabilities/gate.md"].replace(/\s+/g, " "), /and so is a width not rendered \(narrow widths by device emulation, never worked out from the CSS\)/);
   assert.match(files["knowledge/product.md"], /never invent an account number, a virtual account, or a payee on a payment page \(a sample payment method is fine\)/);
+});
+
+test("a critique groups its rows by the part of the goal they block; QA lists every mismatch with its source", () => {
+  // Owner blind notes, 2.25.7 bench 2026-12-07: the no-skill critique's order "tied straight to the goal" was easier to follow;
+  // the no-skill QA listed 17 mismatches with the spec's value beside each, RYUX folded 13 into 7 rows.
+  const files = renderFiles();
+  const c = files["capabilities/critique.md"].replace(/\s+/g, " ");
+  assert.match(c, /under short headings that name the part of the brief's goal they block, the most blocking first/);
+  const qa = files["capabilities/qa.md"].replace(/\s+/g, " ");
+  assert.match(qa, /one row for every mismatch, with no cap \(a mismatch left out is neither fixed nor checked\)/);
+  assert.match(qa, /Change is the reference's or the spec's value with its source/);
+  assert.match(qa, /After a fix, each row gives the value measured after it/);
+  assert.match(files["report.md"].replace(/\s+/g, " "), /at most 7 rows \(QA: every mismatch\)/);
 });
 
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {

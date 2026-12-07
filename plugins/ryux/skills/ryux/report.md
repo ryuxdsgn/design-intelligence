@@ -19,7 +19,7 @@ like a developer (code, file paths, framework names), be as technical as they ar
    can download yet: the store links are empty"), never after the table. Then: does the result fit the chosen
    direction and this user, judged rather than checked? Name at least one thing that is still weak, or the evidence
    that nothing is. Approval is earned.
-2. **Findings**: one table, at most 7 rows, ordered by impact on the user's goal.
+2. **Findings**: one table, at most 7 rows (QA: every mismatch), ordered by impact on the goal.
 
    | # | Where | Now | Change | Why |
    |---|---|---|---|---|
