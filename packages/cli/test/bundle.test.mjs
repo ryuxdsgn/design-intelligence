@@ -1096,6 +1096,16 @@ test("a product that exists gets a problem map first, and its alternatives answe
   assert.match(d, /as wireframes \(grey boxes, real labels\) under "The problem now:" and that sentence/);
 });
 
+test("an older audience switches on RX-A11Y-10: 18 px body, 48 px targets, plain purpose, urgency groups", () => {
+  // Owner blind notes, prescription-refill bench 2026-12-07: RYUX's guidance for people over 60 was only "body 18 for seniors".
+  const a = renderFiles()["knowledge/accessibility.md"].replace(/\s+/g, " ");
+  assert.match(a, /RX-A11Y-10 \[Contextual\] Older users read, tap, and understand without effort/);
+  assert.match(a, /the brief, DESIGN\.md, or the research names people over 60/);
+  assert.match(a, /A technical name carries its plain purpose beside it/);
+  assert.match(a, /Group a list by what needs doing first, with a count per group/);
+  assert.match(a, /A metaphor \(a pillbox, a progress ring\) always has a plain reading in words next to it/);
+});
+
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
   // Blind rating notes on three briefs, 2026-11-30 to 2026-12-01: the weak-connection state left out or written as advice.
   const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");

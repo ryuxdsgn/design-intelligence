@@ -56,7 +56,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/imagery.md": 52900,
   "knowledge/illustration.md": 26200,
   "knowledge/design-system.md": 25000,
-  "knowledge/accessibility.md": 16300,
+  "knowledge/accessibility.md": 18100,
   "knowledge/responsive.md": 7000,
   "knowledge/frontend.md": 17800,
   "knowledge/unslop.md": 31700,
@@ -65,7 +65,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/interaction.brief.md": 8100,
   "knowledge/content.brief.md": 8500,
   "knowledge/ui.brief.md": 6900,
-  "knowledge/accessibility.brief.md": 5900,
+  "knowledge/accessibility.brief.md": 6000,
   "knowledge/responsive.brief.md": 2700,
   "knowledge/unslop.brief.md": 8800,
 };

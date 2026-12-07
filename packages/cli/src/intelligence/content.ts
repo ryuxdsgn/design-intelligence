@@ -1757,6 +1757,19 @@ export const RULES: Rule[] = [
       basis: "WCAG 2.2 SC 2.3.3 (animation from interactions), SC 2.2.2 (pause, stop, hide), SC 2.3.1 (three flashes); prefers-reduced-motion; Apple HIG; NNGroup Animation Duration and Motion Characteristics (Laubheimer 2020): parallax, auto-advancing carousels, and scroll-jacking affect people with vestibular disorders; NNGroup Animation for Attention and Comprehension (Harley 2014): repeated animation, and a skip for long ones",
       check: "review",
     },
+    {
+      num: 10,
+      title: "Older users read, tap, and understand without effort",
+      level: "contextual",
+      when: "the brief, DESIGN.md, or the research names people over 60, or the product serves them (health, pension, family care)",
+      notWhen: "a product for a general audience: RX-A11Y-02 and RX-A11Y-01 already hold there",
+      tradeoff: "fewer items per screen and longer pages; a denser view can sit behind a setting",
+      do: "Body text 18 px or more, and the layout survives the system text size at 200%; targets 48 px or more, with space between them.\n  - A technical name carries its plain purpose beside it (a medicine name with what it is for, a fee with what it pays).\n  - Group a list by what needs doing first, with a count per group (\"2 obat perlu diisi ulang\"), not one long list.\n  - A metaphor (a pillbox, a progress ring) always has a plain reading in words next to it.\n  - Every icon has a visible label; no action only behind a swipe, a long press, or a timer.",
+      dont: "Use body text under 18 px, icon-only buttons, a metaphor with no words, or a list where the urgent item is found only by reading every row.",
+      why: "Older users read more slowly, tap less precisely, and give up on hidden gestures and unexplained terms more often than younger users.",
+      basis: "WCAG 2.2 SC 1.4.4 (resize text) and 2.5.8; NNGroup Usability for Senior Citizens (Pernice, Estes, Nielsen): larger text and targets, visible labels, no hidden gestures; owner blind notes, prescription-refill bench 2026-12-07: purpose under each medicine name, a text-size control, refills grouped by urgency with counts, and a plain reading under the pillbox progress",
+      check: "at 390 px with the system text at 200%: body 18 px or more, targets 48 px, every icon labelled, each technical name with its purpose, urgent items grouped first with a count; fails on any one",
+    },
   ]),
 
   ...skill("responsive", [

@@ -215,13 +215,13 @@ line below for its exact source.
 <!-- provenance:start -->
 | Source cited | Rules citing it | Rules citing only this |
 | --- | --- | --- |
-| Public standard or research | 107 | 65 |
+| Public standard or research | 108 | 66 |
 | Industry practice | 28 | 6 |
 | Observed in a RYUX run | 18 | 7 |
 | Pattern also in another MIT ruleset (text written for RYUX) | 4 | 2 |
 | RYUX principle, taxonomy, or review | 75 | 21 |
 
-All 163 rules cite a source; 62 cite more than one kind, so the "Rules citing it" column adds up to more than 163.
+All 164 rules cite a source; 62 cite more than one kind, so the "Rules citing it" column adds up to more than 164.
 <!-- provenance:end -->
 
 ## Rules
@@ -229,7 +229,7 @@ All 163 rules cite a source; 62 cite more than one kind, so the "Rules citing it
 Generated from `packages/cli/src/content.ts` by `pnpm sync:skills`. Edit the rules there, not here.
 
 <!-- rules:start -->
-163 rules across 15 modules: 69 Required, 41 Preferred, 53 Contextual; 19 Hard Gates and 14 Quality Locks.
+164 rules across 15 modules: 69 Required, 41 Preferred, 54 Contextual; 19 Hard Gates and 14 Quality Locks.
 
 ### Product thinking (RX-PR) · `knowledge/product.md`
 
@@ -1827,6 +1827,20 @@ Gate area ACCESSIBILITY. Covers semantics, keyboard, focus, contrast, targets, n
 - Why: Large motion can cause discomfort for people with vestibular disorders, motion that never stops pulls attention away from reading, and flashing can trigger seizures. (WCAG 2.2 SC 2.3.3 (animation from interactions), SC 2.2.2 (pause, stop, hide), SC 2.3.1 (three flashes); prefers-reduced-motion; Apple HIG; NNGroup Animation Duration and Motion Characteristics (Laubheimer 2020): parallax, auto-advancing carousels, and scroll-jacking affect people with vestibular disorders; NNGroup Animation for Attention and Comprehension (Harley 2014): repeated animation, and a skip for long ones)
 - Check: review
 - Machine check: `ryux scan` flags animation in a folder where nothing handles prefers-reduced-motion (warn); an animation that repeats forever and is not a loading indicator, with no way to pause it (warn)
+
+#### RX-A11Y-10 [Contextual] Older users read, tap, and understand without effort
+
+- When: the brief, DESIGN.md, or the research names people over 60, or the product serves them (health, pension, family care)
+- Do: Body text 18 px or more, and the layout survives the system text size at 200%; targets 48 px or more, with space between them.
+  - A technical name carries its plain purpose beside it (a medicine name with what it is for, a fee with what it pays).
+  - Group a list by what needs doing first, with a count per group ("2 obat perlu diisi ulang"), not one long list.
+  - A metaphor (a pillbox, a progress ring) always has a plain reading in words next to it.
+  - Every icon has a visible label; no action only behind a swipe, a long press, or a timer.
+- Do not: Use body text under 18 px, icon-only buttons, a metaphor with no words, or a list where the urgent item is found only by reading every row.
+- Why: Older users read more slowly, tap less precisely, and give up on hidden gestures and unexplained terms more often than younger users. (WCAG 2.2 SC 1.4.4 (resize text) and 2.5.8; NNGroup Usability for Senior Citizens (Pernice, Estes, Nielsen): larger text and targets, visible labels, no hidden gestures; owner blind notes, prescription-refill bench 2026-12-07: purpose under each medicine name, a text-size control, refills grouped by urgency with counts, and a plain reading under the pillbox progress)
+- Not when: a product for a general audience: RX-A11Y-02 and RX-A11Y-01 already hold there
+- Trade-off: fewer items per screen and longer pages; a denser view can sit behind a setting
+- Check: at 390 px with the system text at 200%: body 18 px or more, targets 48 px, every icon labelled, each technical name with its purpose, urgent items grouped first with a count; fails on any one
 
 ---
 

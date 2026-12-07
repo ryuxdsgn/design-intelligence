@@ -37,3 +37,4 @@ Makes the interface work for everyone: semantics, keyboard, focus, contrast, tar
   - Nothing flashes more than three times in one second.
 - Do not: Ignore the system reduced-motion setting, loop an animation with no way to stop it, or make people sit through an animation to reach the content.
 
+### RX-A11Y-10 [Contextual] Older users read, tap, and understand without effort: Body text 18 px or more, and the layout survives the system text size at 200%;
