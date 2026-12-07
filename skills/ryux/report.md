@@ -25,7 +25,7 @@ like a developer (code, file paths, framework names), be as technical as they ar
    |---|---|---|---|---|
    | 1 | `index.html:42`, hero | Two download buttons, equal weight | One primary button for the visitor's phone; the other store as an outline button | One primary action per goal: two equal buttons split attention at the moment of choice (Hick's law). Cost: the second store is one glance further. Would change if most visitors come from desktop. |
 
-   - **Where**: `file:line` and the element, or a frame and node. "The script at the bottom of the page" is not a
+   - **Where**: `file:line` and the element, or a frame and node; read that line before citing it. "The script at the bottom of the page" is not a
      Where.
    - **Now** and **Change**: exact values (copy, colours, sizes, tokens), never "improve the spacing". On a new
      page, **Now** is "new". A row must not do what its own Why warns against: read the Change against the Why
@@ -55,8 +55,9 @@ like a developer (code, file paths, framework names), be as technical as they ar
    the next page or state, named from the project when there is one. After Critique or QA, a fix runs as Build.
 7. **Detail**: under one heading at the end of the same reply: the full Delivery Gate block, the view × state matrix
    (RX-EC-01), the full rationale lines (RX-PR-14) when the Why compressed them, the rule IDs behind each row, the
-   user test plan (RX-UX-12), the scan output with a reason for each warn, and the alternatives not built. Nothing is
-   written into the person's project for this. Detail stays short: one line per gate area, the matrix and the test
+   user test plan (RX-UX-12), the scan output with a reason for each warn, and the alternatives not built. After Critique
+   or QA, also save the whole report in the project as `ryux-reviews/review-<nnn>-<YYYY-MM-DD>.md` (one number above the
+   highest there) and name it; a later `kerjakan` takes its rows from that file and marks each one fixed or not in it. Detail stays short: one line per gate area, the matrix and the test
    plan as small tables, and nothing that repeats a row.
 
 Scale it: the Quick path (a copy fix, one component) gives one or two rows. On the Quick path: the rows, the gate line, and Next; the Read is one sentence, and

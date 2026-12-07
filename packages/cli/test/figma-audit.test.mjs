@@ -143,7 +143,7 @@ test("a label hidden under a floating layer while its value still shows warns; a
   assert.deepEqual(await inFigma([ghost, note]), []);
   assert.deepEqual(await inFigma([pair(60), note]), []);
   // a list row scrolling under a docked bar is scroll content, as in the cut check (corpus: Rak, Rawat, 2026-11-30)
-  const row = node("FRAME", "Baris", [16, 730, 358, 60], { layoutMode: "VERTICAL" }, [text("Nama", "Night Market", [16, 730, 200, 24]), text("Jarak", "Taman Pintar · 7 km", [16, 764, 200, 20])]);
+  const row = node("FRAME", "Baris", [16, 730, 358, 60], { layoutMode: "VERTICAL" }, [text("Nama", "Night Market", [16, 730, 200, 24]), text("Jarak", "Taman Pintar, 7 km", [16, 764, 200, 20])]);
   assert.deepEqual(rules(await audit([screen("01", [row, node("FRAME", "Tab bar", [0, 760, 390, 84], { fills: [white] })])])), []);
   // the same row under a bar known only by where it sits (2026-12-01): scroll content too, in Rust and in the Figma script
   const navBawah = node("FRAME", "Navigasi Bawah", [0, 760, 390, 84], { fills: [white] });
@@ -719,6 +719,15 @@ test("motif: a motif named on one screen of three or more is asked to repeat; on
   assert.deepEqual(motif(await audit([s("01", true), s("02", true), s("03", false)])), []);
   assert.deepEqual(motif(await audit([s("01", false), s("02", false), s("03", false)])), []);
   assert.deepEqual(motif(await audit([s("01", true), s("02", false)])), []);
+});
+
+test("copy joins: a spaced middle dot or long dash in a text layer warns once per screen; a range and plain text do not", async () => {
+  // Owner 2026-12-04 (Kasir Warung sheets): "Tanggal · Desember" reads as generated copy; ryux scan already checks it in code.
+  const joins = (r) => r.findings.filter((f) => f.rule === "RX-CD-21");
+  const r = await audit([screen("01", [text("Meta", "4 Des \u00b7 3 barang", [16, 100, 200, 20]), text("Who", "Bu Sri \u2014 kasbon", [16, 130, 200, 20]), text("Range", "10\u201312 Des", [16, 160, 200, 20])])]);
+  assert.equal(joins(r).length, 1);
+  assert.match(joins(r)[0].message, /^2 text layers joined by a middle dot or a long dash \("4 Des \u00b7 3 barang"\)/);
+  assert.equal(joins(await audit([screen("01", [text("Plain", "4 Des, 3 barang", [16, 100, 200, 20])])])).length, 0);
 });
 
 test("targets: a chip that shows a status is not a touch target; a chip that is tapped still is, and its finding says how to name one that is not", async () => {

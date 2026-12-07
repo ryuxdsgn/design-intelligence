@@ -278,6 +278,8 @@ export async function figmaAudit(figma, pageName) {
     const tiny = texts.filter((e) => e.n.fontSize < 12);
     c.smallText += tiny.length; c.texts += texts.length;
     if (tiny.length) add("RX-A11Y-02", "warn", frame, tiny[0].n, `${tiny.length} of ${texts.length} text layers under 12 px (e.g. "${short(tiny[0].n.characters.trim(), 24)}" ${tiny[0].n.fontSize} px)`);
+    const joins = texts.filter((e) => / [\u00b7\u2014\u2013] /.test(e.n.characters));
+    if (joins.length) add("RX-CD-21", "warn", frame, joins[0].n, `${joins.length} text layers joined by a middle dot or a long dash ("${short(joins[0].n.characters.trim(), 24)}"): use a comma, a label with its value, a new line, or words`);
     // A type scale with steps (RX-UI-03): three or more sizes, 11 to 40 px, each with another 1 px above it.
     const sizes = [...new Set(texts.map((e) => Math.round(e.n.fontSize)).filter((v) => v >= 11 && v <= 40))].sort((a, b) => a - b);
     const close = sizes.filter((v) => sizes.includes(v + 1)).length;
