@@ -1069,7 +1069,7 @@ test("a critique groups its rows by the part of the goal they block; QA lists ev
 test("a Design or Build job on Standard or Deep confirms the brief once, then waits", () => {
   // Owner 2026-12-07: RYUX rarely asks; anti-slop asks one numbered question and stops until answered.
   const files = renderFiles();
-  assert.match(files["SKILL.md"].replace(/\s+/g, " "), /On Standard and Deep, Design and Build send stage 1's checkpoint \(capabilities\/design\.md\) and wait/);
+  assert.match(files["SKILL.md"].replace(/\s+/g, " "), /On Standard and Deep, Design and Build send stage 1's checkpoint and wait/);
   const design = files["capabilities/design.md"].replace(/\s+/g, " ");
   assert.match(design, /Before designing, send one checkpoint and wait: what you understood \(user, task, scope, path\)/);
   assert.match(design, /at most three questions as numbered choices, the recommended one first/);
@@ -1084,6 +1084,16 @@ test("without a local CLI the agent offers the npx scan once, and a fix round re
   assert.match(gate, /"no copy" only when the person declines or no one can answer/);
   const build = files["capabilities/build.md"].replace(/\s+/g, " ");
   assert.match(build, /After a fix round, render every page, modal, and state the fixes touched, in each theme the product has, before reporting done/);
+});
+
+test("a product that exists gets a problem map first, and its alternatives answer one problem as wireframes", () => {
+  // Owner 2026-12-07, after a superpowers brainstorm on Akra Studio: the page named the problem in one sentence and
+  // offered three navigation maps, each different in how it works; RYUX should catch what the problems are first.
+  const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /\*\*A product that exists gets a problem map first\*\*/);
+  assert.match(d, /three to five problems from the person's words and the screens, one plain sentence each, worst first; ask which hurts most before any alternative/);
+  assert.match(d, /On a product that exists, they answer one mapped problem and redraw only its area/);
+  assert.match(d, /as wireframes \(grey boxes, real labels\) under "The problem now:" and that sentence/);
 });
 
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {

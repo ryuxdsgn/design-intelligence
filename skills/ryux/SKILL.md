@@ -105,7 +105,7 @@ Optional sources (the ryux MCP, Figma, a browser, screenshots, other reference l
 
 - **Fake data or fake metrics.** Do not: Invent "48.000+ users", "4,8★", or "+12%". (RX-AS-01)
 - **Fake testimonials or people.** Do not: Make up testimonials, reviewers, or customer photos. (RX-AS-02)
-- **Invented business rules or product requirements.** Do not: Invent business rules, policies, guarantees, metrics, user data, permissions, pricing, requirements, or API behavior, or name a tool, command, integration, platform, or page the product does not have. Do not present an unconfirmed capability as a confirmed one. Do not show an undecided rule as a plain sentence on screen because it is listed as an assumption elsewhere; in a design file an undecided policy (what a price includes, a change window) is annotation only, not UI copy: exports drop annotations. Do not add precision a source does not give (a day to a month, one figure for a range). (RX-PR-02, RX-FE-02)
+- **Invented business rules or product requirements.** Do not: Invent business rules, policies, guarantees, metrics, user data, permissions, pricing, requirements, or API behavior, or name a tool, command, integration, platform, or page the product does not have. Do not present an unconfirmed capability as a confirmed one. Do not show an undecided rule as a plain sentence on screen because it is listed as an assumption elsewhere; in a design file an undecided policy is annotation only, not UI copy: exports drop annotations. Do not add precision a source does not give (a day to a month, one figure for a range). (RX-PR-02, RX-FE-02)
 - **Placeholder copy shipped as final.** Do not: Name places that contradict each other or the map: an origin is one real place at one level (a regency, or a town in it, never both as two origins: Berastagi is in Karo, owner notes H3 and H4); unsure of the geography, use the larger area. Put [REAL DATA], XXX, or lorem text on the canvas where sample data would do, or ship sample data or placeholder copy as final. A sample-data label does not turn a fee, policy, or claim into a fact (RX-PR-02). On a marketing surface, set "Sample data", "Example amount", or "OJK logo" as visible text. In a code prototype, leave a sample account or token number unlabelled on screen because a comment says it is sample. Put street names on an illustrative map: they read as a real map; show the route, the pins, and an "Illustrative map" label. On a design canvas, leave an empty dashed box where a logo goes: it reads as forgotten; place the real mark, or ask, and say what is missing in an annotation outside the screen. (RX-AS-03)
 - **Fake urgency or scarcity.** Do not: Write "only 2 left", "offer ends tonight", or fake countdowns with nothing behind them. (RX-AS-04)
 - **Missing critical states.** Do not: Ship only the filled, happy-path screen. (RX-EC-01)
@@ -119,7 +119,7 @@ Optional sources (the ryux MCP, Figma, a browser, screenshots, other reference l
 
 ## Paths: how much of RYUX a task runs
 
-Pick the path from what the request shows and say it in one line before starting ("Path: standard"). On Standard and Deep, Design and Build send stage 1's checkpoint (capabilities/design.md) and wait.
+Pick the path from what the request shows and say it in one line before starting ("Path: standard"). On Standard and Deep, Design and Build send stage 1's checkpoint and wait.
 
 | Path | The request | Read | Do | Verify |
 | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ Unsure between two, take the deeper. Move up when the work grows and say so; nev
 
 ## Delivery Gate
 
-Every task ends with the gate. When the work is done, before the final message, read `capabilities/gate.md`: it holds the block to fill and how each area is judged. Areas: PATH, PRODUCT, UX, CONTENT, UI, DESIGN SYSTEM, ACCESSIBILITY, RESPONSIVE, EDGE CASES, CODE QUALITY, VISUAL QA, UNSLOP, FINAL; each is PASS, FAIL, NOT VERIFIED, or N/A, and a Hard Gate failure cannot be excepted. End Build, Critique, and QA with the report in `report.md`, with the block under its Detail heading; other work ends with the block. RYUX commands run from this skill's folder when it holds bin/dist/cli/index.js (the installer puts the same version there): `node <this skill's folder>/bin/dist/cli/index.js scan|audit|pick ...` in place of `npx --no-install @ryuxdsgn/design-intelligence ...`, nothing downloaded; only without it is there "no copy".
+Every task ends with the gate. When the work is done, before the final message, read `capabilities/gate.md`: it holds the block to fill and how each area is judged. Areas: PATH, PRODUCT, UX, CONTENT, UI, DESIGN SYSTEM, ACCESSIBILITY, RESPONSIVE, EDGE CASES, CODE QUALITY, VISUAL QA, UNSLOP, FINAL; each is PASS, FAIL, NOT VERIFIED, or N/A, and a Hard Gate failure cannot be excepted. End Build, Critique, and QA with the report in `report.md`, with the block under its Detail heading; other work ends with the block. RYUX commands run from this skill's folder when it holds bin/dist/cli/index.js: `node <this skill's folder>/bin/dist/cli/index.js scan|audit|pick ...` in place of `npx --no-install @ryuxdsgn/design-intelligence ...`, nothing downloaded; without it, offer the npx scan once (gate.md).
 
 ## Honest claims
 
