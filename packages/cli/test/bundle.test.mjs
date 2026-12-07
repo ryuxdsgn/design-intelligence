@@ -1111,7 +1111,8 @@ test("the problem map is a visible message and the alternatives a wireframe page
   // the three navigation options as ASCII previews in the dialog; the owner saw neither a problem map nor a design.
   const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
   assert.match(d, /as a numbered message \(not in a question tool\), one plain sentence each with where it shows/);
-  assert.match(d, /on alternatives\.html under "The problem now:" and that sentence, each named, with one line on how it works; a question tool's preview is only the fallback\. Nothing is built before the pick/);
+  assert.match(d, /The map and its alternatives need only this file and the screens; read modules after the pick/);
+  assert.match(d, /on alternatives\.html under "The problem now:" and that sentence, each named, with one line on how it works, in one small file; a question tool's preview is only the fallback\. Nothing is built before the pick/);
 });
 
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {

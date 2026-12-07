@@ -186,6 +186,7 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    **A product that exists gets a problem map first**: three to five problems from the person's words and the
    screens, as a numbered message (not in a question tool), one plain sentence each with where it shows
    (\`Cara main at 3,300 px\`), worst first; then ask which hurts most and what is missing, before any alternative.
+   The map and its alternatives need only this file and the screens; read modules after the pick.
 3. **Explore.** On a new screen or flow, an open brief whose solution is not decided, a complex or
    ambiguous surface, or a brief that asks for a new look, render two or three alternatives as frames
    side by side (or describe them without a canvas): the main state only, the same content and
@@ -199,7 +200,7 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
      or expressive-brand (the brand leads without slowing the task); never force three.
    - On a product that exists, they answer one mapped problem, redrawing only its area, as wireframes (grey boxes,
      real labels) on alternatives.html under "The problem now:" and that sentence, each named, with one line on
-     how it works; a question tool's preview is only the fallback. Nothing is built before the pick.
+     how it works, in one small file; a question tool's preview is only the fallback. Nothing is built before the pick.
    - Make them differ in structure, not paint: every two of them differ on at least two of
      hierarchy, information order, composition or layout model, navigation or interaction model
      (where the main action lives), and brand expression (type class, colour temperature). The same
@@ -219,10 +220,10 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    DESIGN.md decide, named in the Decision Receipt. Craft (hierarchy at a glance, type and spacing,
    distinctiveness by the swap test, RX-AS-09) only breaks a tie between alternatives equally strong
    on fit; a more distinctive alternative never wins over one that is easier to use or wastes less
-   space. Compare in pairs ("A beats B on reach because …"), rate the evidence (RX-PR-10), recommend
+   space. Compare in pairs, rate the evidence (RX-PR-10), recommend
    one with a Decision Receipt, name the runner-up and what would make it win, and say "close call"
    when it is one. When the user gave a reference or a taste anchor, the alternative closest to it
-   wins a tie. "It looks better" is not a reason. Then stop and let the user choose, with the alternatives as
+   wins a tie. Then stop and let the user choose, with the alternatives as
    options and your recommendation first (stage 1, "Ask as choices"). When the alternatives are on a page
    (\`alternatives.html\`, each choice control with \`data-ryux-pick="<n>"\` as for directions), run
    \`npx --no-install @ryuxdsgn/design-intelligence pick alternatives.html --recommend <n>\`, with your recommendation's number:
