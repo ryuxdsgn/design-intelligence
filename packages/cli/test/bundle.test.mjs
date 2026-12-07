@@ -1066,6 +1066,36 @@ test("a critique groups its rows by the part of the goal they block; QA lists ev
   assert.match(files["report.md"].replace(/\s+/g, " "), /at most 7 rows \(QA: every mismatch\)/);
 });
 
+test("a Design or Build job on Standard or Deep confirms the brief once, then waits", () => {
+  // Owner 2026-12-07: RYUX rarely asks; anti-slop asks one numbered question and stops until answered.
+  const files = renderFiles();
+  assert.match(files["SKILL.md"].replace(/\s+/g, " "), /On Standard and Deep, Design and Build send stage 1's checkpoint and wait/);
+  const design = files["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(design, /Before designing, send one checkpoint and wait: what you understood \(user, task, scope, path\)/);
+  assert.match(design, /at most three questions as numbered choices, the recommended one first/);
+  assert.match(design, /With no one to answer \(a headless run\), take the defaults and list them/);
+});
+
+test("without a local CLI the agent offers the npx scan once, and a fix round renders everything it touched", () => {
+  // akra-video session 2026-12-07: the skill had no bin/, so the scan never ran; the owner had to ask "Coba cek semua".
+  const files = renderFiles();
+  const gate = files["capabilities/gate.md"].replace(/\s+/g, " ");
+  assert.match(gate, /without it, offer once to run `npx @ryuxdsgn\/design-intelligence@<this skill's version> scan/);
+  assert.match(gate, /"no copy" only when the person declines or no one can answer/);
+  const build = files["capabilities/build.md"].replace(/\s+/g, " ");
+  assert.match(build, /After a fix round, render every page, modal, and state the fixes touched, in each theme the product has, before reporting done/);
+});
+
+test("a product that exists gets a problem map first, and its alternatives answer one problem as wireframes", () => {
+  // Owner 2026-12-07, after a superpowers brainstorm on Akra Studio: the page named the problem in one sentence and
+  // offered three navigation maps, each different in how it works; RYUX should catch what the problems are first.
+  const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /\*\*A product that exists gets a problem map first\*\*/);
+  assert.match(d, /three to five problems from the person's words and the screens, one plain sentence each, worst first; ask which hurts most before any alternative/);
+  assert.match(d, /On a product that exists, they answer one mapped problem and redraw only its area/);
+  assert.match(d, /as wireframes \(grey boxes, real labels\) under "The problem now:" and that sentence/);
+});
+
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
   // Blind rating notes on three briefs, 2026-11-30 to 2026-12-01: the weak-connection state left out or written as advice.
   const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");

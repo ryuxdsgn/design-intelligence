@@ -132,7 +132,7 @@ ${hardGatesBrief()}
 
 ## Paths: how much of RYUX a task runs
 
-Pick the path from what the request shows and say it in one line before starting ("Path: standard").
+Pick the path from what the request shows and say it in one line before starting ("Path: standard"). On Standard and Deep, Design and Build send stage 1's checkpoint and wait.
 
 | Path | The request | Read | Do | Verify |
 | --- | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ ${activationTable()}
 
 ## Delivery Gate
 
-Every task ends with the gate. When the work is done, before the final message, read \`capabilities/gate.md\`: it holds the block to fill and how each area is judged. Areas: ${["PATH", ...GATE_AREAS, "FINAL"].join(", ")}; each is PASS, FAIL, NOT VERIFIED, or N/A, and a Hard Gate failure cannot be excepted. End Build, Critique, and QA with the report in \`report.md\`, with the block under its Detail heading; other work ends with the block. RYUX commands run from this skill's folder when it holds bin/dist/cli/index.js (the installer puts the same version there): \`node <this skill's folder>/bin/dist/cli/index.js scan|audit|pick ...\` in place of \`npx --no-install @ryuxdsgn/design-intelligence ...\`, nothing downloaded; only without it is there "no copy".
+Every task ends with the gate. When the work is done, before the final message, read \`capabilities/gate.md\`: it holds the block to fill and how each area is judged. Areas: ${["PATH", ...GATE_AREAS, "FINAL"].join(", ")}; each is PASS, FAIL, NOT VERIFIED, or N/A, and a Hard Gate failure cannot be excepted. End Build, Critique, and QA with the report in \`report.md\`, with the block under its Detail heading; other work ends with the block. RYUX commands run from this skill's folder when it holds bin/dist/cli/index.js: \`node <this skill's folder>/bin/dist/cli/index.js scan|audit|pick ...\` in place of \`npx --no-install @ryuxdsgn/design-intelligence ...\`, nothing downloaded; without it, offer the npx scan once (gate.md).
 
 ## Honest claims
 

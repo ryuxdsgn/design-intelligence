@@ -9,18 +9,17 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
 
 1. **Understand.** Who, what task, which product and market, and the design intent
    (knowledge/product.md). Take it from the prompt, then DESIGN.md, then knowledge and evidence.
-   Read the product docs first (the router, stage 1). Ask only when a missing answer materially
-   affects the user flow, what the product can do, or whether the content is correct, those
-   questions alone, most consequential first, at most three, in one message, before designing.
+   Read the product docs first. Before designing, send one checkpoint and wait: what you understood (user, task, scope, path),
+   your assumptions and defaults, and at most three questions as numbered choices, the
+   recommended one first, only on what changes the flow, the product's abilities, or the content's
+   truth; "lanjut" takes the defaults. With no one to answer (a headless run), take the defaults and list them.
    A user flow or journey map asks as in knowledge/ux.md (RX-UX-18, RX-UX-19), up to four for a user flow or journey map; a revamp runs stages 2
    to 5 with the flow locked, a redesign may redraw the flow from evidence (RX-UX-20).
    A product rule that changes which states or actions the screen has (refunds, fees, what happens
    on failure) is a major decision. **Market:** when the prompt, DESIGN.md, and the product docs
    name no market, ask with no market as the recommended default; RYUX's examples are Indonesian
-   (Rp, id-ID), the product may not be. Without an answer, follow the prompt's language and that
-   language's common currency, as an assumption (RX-PR-05). When the prompt and DESIGN.md disagree, the prompt wins for
-   this task; say so. A DESIGN.md written for a different product (another name, domain, or
-   audience than this brief) sets no direction for this task: say so, and treat direction as unset.
+   (Rp, id-ID), the product may not be. Without an answer, use the prompt's language and its common currency, as an assumption (RX-PR-05). When the prompt and DESIGN.md disagree, the prompt wins; say so. A DESIGN.md written for a different product (another name, domain, or
+   audience) sets no direction for this task: say so, and treat direction as unset.
    **Product Discovery first** (RX-PR-13): for a new product or a new look, ask what the context
    does not answer (who, why, character, taste, goal, what the page can say) before anything visual,
    in one message of choices; record the answers in DESIGN.md.
@@ -32,29 +31,25 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    `--recommend`), and its visual change stays inside the brand (RX-UX-20).
    **Direction is the user's call** (RX-UI-26): when neither the prompt, DESIGN.md, nor a product that
    exists sets the UI direction, read capabilities/design-direction.md before the next message: it draws three
-   directions with one command, shows them as style tiles, takes the user's pick, and writes the chosen one into
-   DESIGN.md. The next message offers the three and waits; the motion direction rides with it. No DESIGN.md, no
+   directions, shows them, takes the user's pick, and writes it into DESIGN.md. The next message offers the three and waits; the motion direction rides with it. No DESIGN.md, no
    product docs, and no question tool are never reasons to skip it, and an unattended run still writes the three
-   directions and picks one, as that file says. Structural alternatives (stage 3) come after, inside the chosen direction. Complete context means no questions. An existing `direction:` block is the
+   directions and picks one, as that file says. Structural alternatives (stage 3) come after, inside the chosen direction. An existing `direction:` block is the
    direction: deviating needs a Decision Receipt.
    **Voice and tone** is not asked by default: when the field is blank, infer it from the product's
    existing copy or brand docs, label it inferred, and continue (RX-CD-11). Ask only when there is
-   no source at all and the work is mostly copy (onboarding, marketing, error and success messages);
+   no source at all and the work is mostly copy (onboarding, marketing, messages);
    it counts toward the three.
-   **Ask as choices.** When you ask, or the user picks (stage 4, Reconsider), use the agent's
-   question or choice tool if it has one: two to four options per question, the recommended one
-   first and labeled, and room for the user's own answer. Without such a tool, write numbered
-   options with the recommendation first, so the user can answer with a number; use the same
-   numbers everywhere the options appear (the message, the question, the canvas). Never ask what the prompt, DESIGN.md, or the
-   product docs already answer. For the rest, make the smallest reasonable assumption, write it
-   down, and continue (RX-PR-01, RX-PR-02).
+   **Ask as choices.** The checkpoint and every later pick (stage 4) use the agent's question tool when it has one
+   (two to four options, the recommended one first and labeled, room for the user's answer), else numbered options
+   with the same numbers wherever they appear. Never ask what the prompt, DESIGN.md, or the product docs already
+   answer; for the rest, make the smallest reasonable assumption, write it down, and continue (RX-PR-01, RX-PR-02).
    **Record direction answers.** When the user answers a UI direction, motion direction, or voice
    question, or confirms an inferred voice, write the answer into the UI direction, Motion direction,
    or Voice and tone field of the RYUX project context in DESIGN.md:
    between `<!-- ryux-context:start -->` and `<!-- ryux-context:end -->`, one line per field
    (`- **UI direction**: Calm, trustworthy`); Product Discovery answers go to Audience, Why choose it,
    Taste references, and Design intent the same way, adding a field line the block lacks. If DESIGN.md
-   or the block does not exist, create it with the fields answered. Change only those field lines; leave every other line as it is. Your own
+   or the block does not exist, create it with the fields answered. Change only those field lines. Your own
    assumptions do not go into DESIGN.md.
    **What exists.** When there is a screen, product, or design system already, read its
    analysis or run Analyze first (capabilities/analyze.md). Existing screens, components, and any
@@ -84,6 +79,8 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    product should do is not decided yet), first write the problem behind the request in one sentence
    and the open question that most changes the solution (a reading-place app: the nearest place, the
    quietest, or a reading community?); answer it from evidence, or name the answer as an assumption.
+   **A product that exists gets a problem map first**: three to five problems from the
+   person's words and the screens, one plain sentence each, worst first; ask which hurts most before any alternative.
 3. **Explore.** On a new screen or flow, an open brief whose solution is not decided, a complex or
    ambiguous surface, or a brief that asks for a new look, render two or three alternatives as frames
    side by side (or describe them, when there is no canvas): the main state only, the same content and
@@ -96,6 +93,8 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
      example, task-first (status and the next action lead), editorial (type and composition carry
      the hierarchy), or expressive-brand (the brand layer leads without slowing the task). Choose
      hypotheses that fit this product; never force three.
+   - On a product that exists, they answer one mapped problem and redraw only its area, as wireframes (grey boxes,
+     real labels) under "The problem now:" and that sentence.
    - Make them differ in structure, not paint: every two of them differ on at least two of
      hierarchy, information order, composition or layout model, navigation or interaction model
      (where the main action lives), and brand expression (type class, colour temperature). The same
