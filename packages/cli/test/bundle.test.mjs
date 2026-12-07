@@ -1066,6 +1066,16 @@ test("a critique groups its rows by the part of the goal they block; QA lists ev
   assert.match(files["report.md"].replace(/\s+/g, " "), /at most 7 rows \(QA: every mismatch\)/);
 });
 
+test("a Design or Build job on Standard or Deep confirms the brief once, then waits", () => {
+  // Owner 2026-12-07: RYUX rarely asks; anti-slop asks one numbered question and stops until answered.
+  const files = renderFiles();
+  assert.match(files["SKILL.md"].replace(/\s+/g, " "), /On Standard and Deep, Design and Build send stage 1's checkpoint \(capabilities\/design\.md\) and wait/);
+  const design = files["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(design, /Before designing, send one checkpoint and wait: what you understood \(user, task, scope, path\)/);
+  assert.match(design, /at most three questions as numbered choices, the recommended one first/);
+  assert.match(design, /With no one to answer \(a headless run\), take the defaults and list them/);
+});
+
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
   // Blind rating notes on three briefs, 2026-11-30 to 2026-12-01: the weak-connection state left out or written as advice.
   const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");

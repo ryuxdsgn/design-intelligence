@@ -132,7 +132,7 @@ ${hardGatesBrief()}
 
 ## Paths: how much of RYUX a task runs
 
-Pick the path from what the request shows and say it in one line before starting ("Path: standard").
+Pick the path from what the request shows and say it in one line before starting ("Path: standard"). On Standard and Deep, Design and Build send stage 1's checkpoint (capabilities/design.md) and wait.
 
 | Path | The request | Read | Do | Verify |
 | --- | --- | --- | --- | --- |
