@@ -1041,6 +1041,18 @@ test("a small job builds each screen in one canvas call and sends one screen's f
   assert.match(d, /63 canvas calls where a run with no skill sent 29/);
 });
 
+test("a review is saved to a numbered file; Where is read before it is cited; unrendered widths and payee details", () => {
+  // Owner 2026-12-07: anti-slop's numbered audit file; blind notes on the critique reruns (line numbers off by 4,
+  // 320/390 from CSS arithmetic, bank transfer details suggested as sample data on a payment page).
+  const files = renderFiles();
+  const report = files["report.md"].replace(/\s+/g, " ");
+  assert.match(report, /After Critique or QA, also save the whole report in the project as `ryux-reviews\/review-<nnn>-<YYYY-MM-DD>\.md`/);
+  assert.match(report, /a later `kerjakan` takes its rows from that file and marks each one fixed or not in it/);
+  assert.match(report, /or a frame and node; read that line before citing it/);
+  assert.match(files["capabilities/gate.md"].replace(/\s+/g, " "), /and so is a width not rendered \(narrow widths by device emulation, never worked out from the CSS\)/);
+  assert.match(files["knowledge/product.md"], /never invent an account number, a virtual account, or a payee on a payment page \(a sample payment method is fine\)/);
+});
+
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
   // Blind rating notes on three briefs, 2026-11-30 to 2026-12-01: the weak-connection state left out or written as advice.
   const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
