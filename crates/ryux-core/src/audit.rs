@@ -1276,6 +1276,11 @@ pub fn audit(input: &Value) -> Value {
         if let Some(&n0) = tiny.first() {
             o.add("RX-A11Y-02", "warn", &fname, &t.name(n0), format!("{} of {} text layers under 12 px (e.g. \"{}\" {} px)", tiny.len(), texts.len(), short(trim(&t.chars(n0)), 24), num_str(num(t.get(n0, "fontSize")))));
         }
+        // Text joined by a spaced middle dot or long dash (RX-CD-21), as ryux scan checks it in code.
+        let joins: Vec<usize> = texts.iter().copied().filter(|&n| re(" [\u{b7}\u{2014}\u{2013}] ").is_match(&t.chars(n))).collect();
+        if let Some(&n0) = joins.first() {
+            o.add("RX-CD-21", "warn", &fname, &t.name(n0), format!("{} text layers joined by a middle dot or a long dash (\"{}\"): use a comma, a label with its value, a new line, or words", joins.len(), short(trim(&t.chars(n0)), 24)));
+        }
         // A type scale with steps (RX-UI-03): three or more sizes, 11 to 40 px, each with another 1 px above it.
         let mut sizes: Vec<i64> = texts.iter().map(|&n| num(t.get(n, "fontSize")).round() as i64).filter(|s| (11..=40).contains(s)).collect();
         sizes.sort_unstable();

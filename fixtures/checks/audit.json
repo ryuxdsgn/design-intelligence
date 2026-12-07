@@ -5196,7 +5196,7 @@
            ],
            "strokes": [],
            "effects": [],
-           "characters": "Taman Pintar · 7 km",
+           "characters": "Taman Pintar, 7 km",
            "fontSize": 15,
            "fontName": {
             "family": "Inter",
@@ -5404,7 +5404,7 @@
            ],
            "strokes": [],
            "effects": [],
-           "characters": "Taman Pintar · 7 km",
+           "characters": "Taman Pintar, 7 km",
            "fontSize": 15,
            "fontName": {
             "family": "Inter",
@@ -19709,6 +19709,13 @@
    "annotations": {},
    "findings": [
     {
+     "rule": "RX-CD-21",
+     "level": "warn",
+     "frame": "02-profil",
+     "node": "Hari",
+     "message": "2 text layers joined by a middle dot or a long dash (\"Sen 23 · Penuh\"): use a comma, a label with its value, a new line, or words"
+    },
+    {
      "rule": "RX-UI-05",
      "level": "warn",
      "frame": "02-profil",
@@ -19738,7 +19745,7 @@
     }
    ],
    "more": 0,
-   "gate": "figma audit (Flow): screens 2 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 16, unbound spacing 0 · built in auto layout 2/2 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 1, small uppercase labels 0, section cards 0, text under 12 px 0/11, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 3 · annotations none · 0 fail, 4 warn"
+   "gate": "figma audit (Flow): screens 2 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 16, unbound spacing 0 · built in auto layout 2/2 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 1, small uppercase labels 0, section cards 0, text under 12 px 0/11, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 3 · annotations none · 0 fail, 5 warn"
   }
  },
  {
@@ -20427,6 +20434,13 @@
    "annotations": {},
    "findings": [
     {
+     "rule": "RX-CD-21",
+     "level": "warn",
+     "frame": "02-profil",
+     "node": "Hari",
+     "message": "3 text layers joined by a middle dot or a long dash (\"Sen 23 · Penuh\"): use a comma, a label with its value, a new line, or words"
+    },
+    {
      "rule": "RX-UI-05",
      "level": "warn",
      "frame": "02-profil",
@@ -20435,7 +20449,7 @@
     }
    ],
    "more": 0,
-   "gate": "figma audit (Flow): screens 2 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 17, unbound spacing 0 · built in auto layout 2/2 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 1, small uppercase labels 0, section cards 0, text under 12 px 0/12, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
+   "gate": "figma audit (Flow): screens 2 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 17, unbound spacing 0 · built in auto layout 2/2 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 1, small uppercase labels 0, section cards 0, text under 12 px 0/12, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 2 warn"
   }
  },
  {
@@ -20773,6 +20787,13 @@
    "annotations": {},
    "findings": [
     {
+     "rule": "RX-CD-21",
+     "level": "warn",
+     "frame": "01-cari",
+     "node": "Jumlah hasil",
+     "message": "1 text layers joined by a middle dot or a long dash (\"8 terapis · urut dari y…\"): use a comma, a label with its value, a new line, or words"
+    },
+    {
      "rule": "RX-AS-03",
      "level": "warn",
      "frame": "01-cari",
@@ -20781,7 +20802,7 @@
     }
    ],
    "more": 0,
-   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 7, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/4, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 1 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 7, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/4, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 1 · breaks across screens 0 · annotations none · 0 fail, 2 warn"
   }
  },
  {
@@ -32421,6 +32442,328 @@
    "findings": [],
    "more": 0,
    "gate": "figma audit (Flow): screens 2 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 0, unbound spacing 0 · built in auto layout 2/2 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/0, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "TEXT",
+         "name": "Meta",
+         "x": 16,
+         "y": 100,
+         "width": 200,
+         "height": 20,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 100,
+          "width": 200,
+          "height": 20
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "characters": "4 Des · 3 barang",
+         "fontSize": 15,
+         "fontName": {
+          "family": "Inter",
+          "style": "Regular"
+         },
+         "textStyleId": "S:1"
+        },
+        {
+         "type": "TEXT",
+         "name": "Who",
+         "x": 16,
+         "y": 130,
+         "width": 200,
+         "height": 20,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 130,
+          "width": 200,
+          "height": 20
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "characters": "Bu Sri — kasbon",
+         "fontSize": 15,
+         "fontName": {
+          "family": "Inter",
+          "style": "Regular"
+         },
+         "textStyleId": "S:1"
+        },
+        {
+         "type": "TEXT",
+         "name": "Range",
+         "x": 16,
+         "y": 160,
+         "width": 200,
+         "height": 20,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 160,
+          "width": 200,
+          "height": 20
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "characters": "10–12 Des",
+         "fontSize": 15,
+         "fontName": {
+          "family": "Inter",
+          "style": "Regular"
+         },
+         "textStyleId": "S:1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 3,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 3,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0,
+    "motifScreens": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [
+    {
+     "rule": "RX-CD-21",
+     "level": "warn",
+     "frame": "01",
+     "node": "Meta",
+     "message": "2 text layers joined by a middle dot or a long dash (\"4 Des · 3 barang\"): use a comma, a label with its value, a new line, or words"
+    }
+   ],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 3, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/3, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 1 warn"
+  }
+ },
+ {
+  "input": {
+   "pages": [
+    {
+     "name": "Flow",
+     "children": [
+      {
+       "type": "FRAME",
+       "name": "01",
+       "x": 0,
+       "y": 0,
+       "width": 390,
+       "height": 844,
+       "absoluteBoundingBox": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+       },
+       "visible": true,
+       "opacity": 1,
+       "fills": [
+        {
+         "type": "SOLID",
+         "color": {
+          "r": 1,
+          "g": 1,
+          "b": 1
+         }
+        }
+       ],
+       "strokes": [],
+       "effects": [],
+       "clipsContent": true,
+       "children": [
+        {
+         "type": "TEXT",
+         "name": "Plain",
+         "x": 16,
+         "y": 100,
+         "width": 200,
+         "height": 20,
+         "absoluteBoundingBox": {
+          "x": 16,
+          "y": 100,
+          "width": 200,
+          "height": 20
+         },
+         "visible": true,
+         "opacity": 1,
+         "fills": [
+          {
+           "type": "SOLID",
+           "color": {
+            "r": 0.08,
+            "g": 0.07,
+            "b": 0.06
+           }
+          }
+         ],
+         "strokes": [],
+         "effects": [],
+         "characters": "4 Des, 3 barang",
+         "fontSize": 15,
+         "fontName": {
+          "family": "Inter",
+          "style": "Regular"
+         },
+         "textStyleId": "S:1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "current": "Flow",
+   "page": "Flow",
+   "annotationCategories": []
+  },
+  "output": {
+   "page": "Flow",
+   "screens": [
+    "01"
+   ],
+   "counts": {
+    "screens": 1,
+    "imageFills": 0,
+    "distinctImages": 0,
+    "reusedImages": 0,
+    "contrastFails": 0,
+    "contrastUnknown": 0,
+    "targetsUnder24": 0,
+    "targetsUnder44": 0,
+    "cutText": 0,
+    "clippedText": 0,
+    "flatOverlays": 0,
+    "idleBusyButtons": 0,
+    "unstyledText": 0,
+    "unboundFills": 1,
+    "unboundSpacing": 0,
+    "layoutScreens": 1,
+    "looseLayers": 0,
+    "strayLayers": 0,
+    "rawEffects": 0,
+    "emptyBands": 0,
+    "capsLabels": 0,
+    "cards": 0,
+    "smallText": 0,
+    "texts": 1,
+    "closeSizes": 0,
+    "unevenRows": 0,
+    "flowBreaks": 0,
+    "listCounts": 0,
+    "motifScreens": 0
+   },
+   "images": [],
+   "annotations": {},
+   "findings": [],
+   "more": 0,
+   "gate": "figma audit (Flow): screens 1 · images 0 distinct, 0 fills, 0 reused across screens · contrast fails 0 (0 over images, not measured) · text cut 0, clipped 0 · targets under 24 0, under 44 0 · overlays with no lift 0 · busy buttons with idle label 0 · unstyled text 0, unbound fills 1, unbound spacing 0 · built in auto layout 1/1 screens, loose layers 0, layers outside the screens 0, effects without a style 0 · empty bands 0, small uppercase labels 0, section cards 0, text under 12 px 0/1, screens with text sizes off a scale 0, uneven button rows 0, list counts that disagree 0 · breaks across screens 0 · annotations none · 0 fail, 0 warn"
   }
  },
  {
