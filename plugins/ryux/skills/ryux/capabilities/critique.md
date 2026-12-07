@@ -33,6 +33,10 @@ findings
    not tested, and lower the confidence of anything inferred. Missing from the artifact is not
    missing from the product: a frame without a loading state shows the frame, not the build.
 5. **Concise and prioritized.** At most 7 findings in the table (the rest under Detail); the ones that hurt users most come first.
+   **A visual ask** (it looks generic, flat, not better; polish it) starts from one contact sheet of every page and
+   fills the table with the Design Read's biggest visual problems (hierarchy, spacing rhythm, type scale, density,
+   card consistency), ranked by how many screens a fix changes; rule findings (accessibility, copy, states) go in a
+   second list of at most 5 lines.
    At equal severity, the one people meet more often and nearer their goal comes first (a problem
    in the payment step before one in settings), then the higher layer (step 5): a flow problem
    before a spacing one.
@@ -113,7 +117,8 @@ RX-PR-02 or RX-AS-01, even when it looks plausible, and even inside a sample or 
 
 ### 5. Evaluate by category
 
-Read the knowledge modules that apply and walk the design with their rules. [Required] rules are the
+Read the briefs of the modules that apply and walk the design with their rules; open a module in full only for
+the rule a finding cites. [Required] rules are the
 gate, [Preferred] rules need a reason when broken, and [Contextual] rules count only when their
 situation is present. Use their "Not when" lines so a rule is not applied mechanically.
 

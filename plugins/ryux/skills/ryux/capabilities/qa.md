@@ -18,6 +18,8 @@ design itself is good is Critique's question (`capabilities/critique.md`).
    Change is the reference's or the spec's value with its source (`design-spec.md:12`),
    Why names what the mismatch costs the person, and the severity goes in the Why or a Weight column. After a fix,
    each row gives the value measured after it.
+   **After a fix round**, check only the earlier report's rows and the screens and states the fix diff touched, each
+   at the width and theme it was found in: a few captures, not a full audit again.
 
 | # | Where | Now | Change | Why |
 |---|---|---|---|---|

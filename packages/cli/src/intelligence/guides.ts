@@ -182,24 +182,25 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    alternatives. For consequential choices, list the two or three patterns to compare, using
    reference screens when the ryux MCP is connected (RX-PR-09). When the brief is open (what the
    product should do is not decided yet), first write the problem behind the request in one sentence
-   and the open question that most changes the solution (a reading-place app: the nearest place, the
-   quietest, or a reading community?); answer it from evidence, or name the answer as an assumption.
-   **A product that exists gets a problem map first**: three to five problems from the
-   person's words and the screens, one plain sentence each, worst first; ask which hurts most before any alternative.
+   and the open question that most changes the solution; answer it from evidence, or name the answer as an assumption.
+   **A product that exists gets a problem map first**: three to five problems from the person's words and the
+   screens, as a numbered message (not in a question tool), one plain sentence each with where it shows
+   (\`Cara main at 3,300 px\`), worst first; then ask which hurts most and what is missing, before any alternative.
+   The map and its alternatives need only this file and the screens; read modules after the pick.
 3. **Explore.** On a new screen or flow, an open brief whose solution is not decided, a complex or
    ambiguous surface, or a brief that asks for a new look, render two or three alternatives as frames
-   side by side (or describe them, when there is no canvas): the main state only, the same content and
+   side by side (or describe them without a canvas): the main state only, the same content and
    sample data in each, each labelled with a name and a one-line hypothesis.
    - On an open brief they first differ in mechanism: each gives a different answer to Frame's open
      question (find by distance, by mood, or through a community), so the product works differently,
      not only looks different. Two alternatives with the same mechanism count as one. Then they differ
      in structure, as below.
    - Each alternative is a hypothesis about what this user needs, not a style: on task UI, for
-     example, task-first (status and the next action lead), editorial (type and composition carry
-     the hierarchy), or expressive-brand (the brand layer leads without slowing the task). Choose
-     hypotheses that fit this product; never force three.
-   - On a product that exists, they answer one mapped problem and redraw only its area, as wireframes (grey boxes,
-     real labels) under "The problem now:" and that sentence.
+     example, task-first (status and next action lead), editorial (type carries the hierarchy),
+     or expressive-brand (the brand leads without slowing the task); never force three.
+   - On a product that exists, they answer one mapped problem, redrawing only its area, as wireframes (grey boxes,
+     real labels) on alternatives.html under "The problem now:" and that sentence, each named, with one line on
+     how it works, in one small file; a question tool's preview is only the fallback. Nothing is built before the pick.
    - Make them differ in structure, not paint: every two of them differ on at least two of
      hierarchy, information order, composition or layout model, navigation or interaction model
      (where the main action lives), and brand expression (type class, colour temperature). The same
@@ -209,11 +210,8 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
      change for its own sake (RX-UI-12); on an expressive surface the signature can lead.
    - Before the first illustration is drawn, in any alternative, write its style in the Design
      Direction's Illustration field (RX-UI-17) and show it on the canvas next to the alternatives;
-     they share it, or each names its own. Writing it after drawing documents the result instead of
-     directing it. Each drawn asset also gets its concept line: what it must say and the cue
-     that shows it (RX-UI-24, knowledge/illustration.md).
-   - When stage 1 discovered the direction (RX-UI-26), the alternatives keep it and differ in
-     structure; another look is not another alternative.
+     they share it, or each names its own. Each drawn asset gets its concept line (RX-UI-24, knowledge/illustration.md).
+   - When stage 1 discovered the direction (RX-UI-26), the alternatives keep it; another look is not another alternative.
    - A Quick or Standard job with a decided solution, or a screen inside a fixed design system, skips Explore: say so and continue.
 4. **Evaluate and select.** Rate each alternative against the Frame criteria, Strong, Adequate, or
    Weak with one reason each, fit first: the user's main task (can it be done fast, where the hand
@@ -222,10 +220,10 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    DESIGN.md decide, named in the Decision Receipt. Craft (hierarchy at a glance, type and spacing,
    distinctiveness by the swap test, RX-AS-09) only breaks a tie between alternatives equally strong
    on fit; a more distinctive alternative never wins over one that is easier to use or wastes less
-   space. Compare in pairs ("A beats B on reach because …"), rate the evidence (RX-PR-10), recommend
+   space. Compare in pairs, rate the evidence (RX-PR-10), recommend
    one with a Decision Receipt, name the runner-up and what would make it win, and say "close call"
    when it is one. When the user gave a reference or a taste anchor, the alternative closest to it
-   wins a tie. "It looks better" is not a reason. Then stop and let the user choose, with the alternatives as
+   wins a tie. Then stop and let the user choose, with the alternatives as
    options and your recommendation first (stage 1, "Ask as choices"). When the alternatives are on a page
    (\`alternatives.html\`, each choice control with \`data-ryux-pick="<n>"\` as for directions), run
    \`npx --no-install @ryuxdsgn/design-intelligence pick alternatives.html --recommend <n>\`, with your recommendation's number:
@@ -1773,6 +1771,8 @@ design itself is good is Critique's question (ryux-critique).
    Change is the reference's or the spec's value with its source (\`design-spec.md:12\`),
    Why names what the mismatch costs the person, and the severity goes in the Why or a Weight column. After a fix,
    each row gives the value measured after it.
+   **After a fix round**, check only the earlier report's rows and the screens and states the fix diff touched, each
+   at the width and theme it was found in: a few captures, not a full audit again.
 
 | # | Where | Now | Change | Why |
 |---|---|---|---|---|
