@@ -1599,6 +1599,80 @@ fn rule_ui19_art(s: &Source, _: &Ctx) -> Vec<Hit> {
     out
 }
 
+/// Font sizes and corner radii in one text, in px: CSS, inline style objects, and Tailwind classes (named and
+/// arbitrary). Pills, circles, and 0 are left out of the radii; em and percentages are relative and not counted.
+fn scale_values(text: &str) -> (Vec<(usize, f64)>, Vec<(usize, f64)>) {
+    let px = |n: &str, unit: &str| n.parse::<f64>().ok().map(|v| if unit == "rem" { v * 16.0 } else { v });
+    let mut fonts = Vec::new();
+    // CSS and Tailwind sizes carry a unit; a React style object may give a bare number (px).
+    for m in re(r#"(?:(?<![\w-])font-size\s*:\s*|(?<![\w-])text-\[)(\d+(?:\.\d+)?)(px|rem)(?![\w%.-])|\bfontSize\s*:\s*["'`]?(\d+(?:\.\d+)?)(px|rem)?(?![\w%.-])"#, "g").match_all(text) {
+        let (n, u) = if m.g(1).is_empty() { (m.g(3), m.g(4)) } else { (m.g(1), m.g(2)) };
+        if let Some(v) = px(n, u) {
+            fonts.push((m.index, v));
+        }
+    }
+    let named = |k: &str| match k { "xs" => 12.0, "sm" => 14.0, "base" => 16.0, "lg" => 18.0, "xl" => 20.0, "2xl" => 24.0, "3xl" => 30.0, "4xl" => 36.0, "5xl" => 48.0, "6xl" => 60.0, "7xl" => 72.0, "8xl" => 96.0, _ => 128.0 };
+    for m in re(r"(?<![\w-])text-(xs|sm|base|lg|xl|[2-9]xl)(?![\w-])", "g").match_all(text) {
+        fonts.push((m.index, named(m.g(1))));
+    }
+    let mut radii = Vec::new();
+    for m in re(r#"(?:(?<![\w-])border-radius\s*:\s*|(?<![\w-])rounded(?:-[trblse]{1,2})?-\[)(\d+(?:\.\d+)?)(px|rem)(?![\w%.-])|\bborderRadius\s*:\s*["'`]?(\d+(?:\.\d+)?)(px|rem)?(?![\w%.-])"#, "g").match_all(text) {
+        let (n, u) = if m.g(1).is_empty() { (m.g(3), m.g(4)) } else { (m.g(1), m.g(2)) };
+        if let Some(v) = px(n, u) {
+            radii.push((m.index, v));
+        }
+    }
+    let tw = |k: &str| match k { "" => 4.0, "-sm" => 2.0, "-md" => 6.0, "-lg" => 8.0, "-xl" => 12.0, "-2xl" => 16.0, "-3xl" => 24.0, _ => 0.0 };
+    for m in re(r"(?<![\w-])rounded(?:-[trblse]{1,2})?(-sm|-md|-lg|-xl|-2xl|-3xl|-none|-full)?(?![\w\[-])", "g").match_all(text) {
+        radii.push((m.index, tw(m.g(1))));
+    }
+    // 40 px and up is a pill or a circle, not a step of the scale.
+    radii.retain(|(_, v)| *v > 0.0 && *v < 40.0);
+    (fonts, radii)
+}
+
+/// Across the folder: more font sizes or corner radii than a scale holds (14 sizes from 10 to 20 px read as no
+/// type scale at all). Reported once, on the first file in path order that uses one.
+fn rule_ds03_scale(s: &Source, c: &Ctx) -> Vec<Hit> {
+    let mut paths: Vec<&String> = c.files.keys().filter(|p| visual(&c.files[*p].ext) && !re(TEST_FILE, "").test(p)).collect();
+    paths.sort();
+    let (mut fonts, mut radii): (Vec<f64>, Vec<f64>) = (Vec::new(), Vec::new());
+    let (mut font_at, mut radius_at): (Option<(&String, usize)>, Option<(&String, usize)>) = (None, None);
+    for p in &paths {
+        let (f, r) = scale_values(&c.files[*p].text);
+        if font_at.is_none() && !f.is_empty() {
+            font_at = Some((p, f[0].0));
+        }
+        if radius_at.is_none() && !r.is_empty() {
+            radius_at = Some((p, r[0].0));
+        }
+        for (_, v) in f {
+            if !fonts.contains(&v) {
+                fonts.push(v);
+            }
+        }
+        for (_, v) in r {
+            if !radii.contains(&v) {
+                radii.push(v);
+            }
+        }
+    }
+    let list = |v: &mut Vec<f64>| {
+        v.sort_by(|a, b| a.partial_cmp(b).unwrap());
+        v.iter().map(|x| num_str(*x)).collect::<Vec<_>>().join(", ")
+    };
+    let me = norm(&s.path);
+    let mut out = Vec::new();
+    // shortcut: thresholds from one real app (14 and 14) against tidy corpora; revisit with more folders.
+    if fonts.len() > 8 && font_at.map_or(false, |(p, _)| *p == me) {
+        out.push(hit(font_at.unwrap().1, format!("{} font sizes across the folder ({} px): pick a type scale of about 5 to 7 steps and map each size to one", fonts.len(), list(&mut fonts))));
+    }
+    if radii.len() > 5 && radius_at.map_or(false, |(p, _)| *p == me) {
+        out.push(hit(radius_at.unwrap().1, format!("{} corner radii across the folder ({} px): keep about 3 (small controls, cards, and full for pills) and map each to one", radii.len(), list(&mut radii))));
+    }
+    out
+}
+
 fn rule_ds03_drift(s: &Source, c: &Ctx) -> Vec<Hit> {
     let Some(d) = &c.design else { return Vec::new() };
     let all = [drift::drift_colours(&s.text, &s.ext, d), drift::drift_fonts(&s.text, d), drift::drift_radius(&s.text, d), drift::drift_durations(&s.text, d)];
@@ -1684,6 +1758,7 @@ fn detectors() -> &'static [Detector] {
         Detector { rule: "RX-UI-11", level: "warn", exts: visual, folder: false, find: rule_ui11_delay },
         Detector { rule: "RX-UI-35", level: "warn", exts: visual, folder: true, find: rule_ui35 },
         Detector { rule: "RX-DS-03", level: "warn", exts: visual, folder: false, find: rule_ds03_oneoff },
+        Detector { rule: "RX-DS-03", level: "warn", exts: visual, folder: true, find: rule_ds03_scale },
         Detector { rule: "RX-UI-19", level: "fail", exts: svg, folder: false, find: rule_ui19_viewbox },
         Detector { rule: "RX-UI-19", level: "warn", exts: svg, folder: false, find: rule_ui19_art },
         Detector { rule: "RX-UI-11", level: "note", exts: markup_script, folder: false, find: note_ui11_reveal },
@@ -2789,6 +2864,24 @@ mod tests {
         let sources: Vec<Source> = files.iter().map(|(p, r)| to_source(p, r)).collect();
         let opts = ScanOptions { folder: true, skip: HashSet::new(), design: None, components: None, context: Vec::new() };
         scan_syntax(&sources, opts).into_iter().filter(|f| f["rule"] == "RX-DS-01").map(|f| format!("{}:{} {}", f["file"].as_str().unwrap(), f["line"], &f["message"].as_str().unwrap()[..24])).collect()
+    }
+
+    #[test]
+    fn scale_sprawl_counts_sizes_and_radii_across_the_folder_once() {
+        let scale = |files: Vec<(&str, &str)>| -> Vec<String> {
+            let sources: Vec<Source> = files.into_iter().map(|(p, t)| to_source(p, t)).collect();
+            let opts = ScanOptions { folder: true, skip: HashSet::new(), design: None, components: None, context: Vec::new() };
+            scan_sources(&sources, opts).into_iter().filter(|f| f["message"].as_str().unwrap().contains("across the folder")).map(|f| format!("{} {}", f["file"].as_str().unwrap(), &f["message"].as_str().unwrap()[..15])).collect()
+        };
+        // Akra Studio before its anti-slop pass: nine sizes split over CSS, a style object, and Tailwind.
+        let css = ".a{font-size:10px}.b{font-size:10.5px}.c{font-size:11px}.d{font-size:0.75rem;border-radius:5px}\n.e{border-radius:7px}.f{border-radius:9px}";
+        let tsx = r#"<p style={{ fontSize: 13 }} className="text-[13.5px] text-sm rounded-[11px] rounded-lg rounded-xl" /><b className="text-[19px] text-[15px] rounded-full" />"#;
+        assert_eq!(scale(vec![("b.css", css), ("a.tsx", tsx)]), vec!["a.tsx 9 font sizes ac", "a.tsx 6 corner radii "]);
+        // A tidy scale, a CSS variable named like a property, pills, and circles pass.
+        let tidy = ".a{font-size:12px;--min-font-size: 1;border-radius:6px}.b{font-size:14px;border-radius:12px}.c{border-radius:9999px;border-radius:48px}";
+        assert!(scale(vec![("a.css", tidy), ("b.tsx", r#"<i className="text-base text-lg rounded-full" />"#)]).is_empty());
+        // Test files are not the product.
+        assert!(scale(vec![("a.test.tsx", tsx), ("b.css", css)]).iter().all(|f| f.starts_with("b.css")));
     }
 
     #[test]
