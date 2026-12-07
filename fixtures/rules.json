@@ -645,6 +645,11 @@
   "title": "Respect reduced motion"
  },
  {
+  "id": "RX-A11Y-10",
+  "level": "contextual",
+  "title": "Older users read, tap, and understand without effort"
+ },
+ {
   "id": "RX-RD-01",
   "level": "required",
   "title": "Stated viewport plus the smallest"
