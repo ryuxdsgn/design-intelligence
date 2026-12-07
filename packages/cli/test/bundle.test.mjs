@@ -1115,6 +1115,19 @@ test("the problem map is a visible message and the alternatives a wireframe page
   assert.match(d, /on alternatives\.html under "The problem now:" and that sentence, each named, with one line on how it works, in one small file; a question tool's preview is only the fallback\. Nothing is built before the pick/);
 });
 
+test("Critique and QA read briefs, a visual ask leads with visual problems, and QA after a fix checks only the fix", () => {
+  // Owner's akra-video audit, 2026-12-07: the critique read ~360,000 characters of knowledge in full on Deep ($12.76),
+  // its 25 findings were compliance the screenshots did not show, and QA re-audited every page in two themes ($13.83).
+  const files = renderFiles();
+  const router = files["SKILL.md"].replace(/\s+/g, " ");
+  assert.match(router, /its row's modules in full; Critique and QA read briefs/);
+  const c = files["capabilities/critique.md"].replace(/\s+/g, " ");
+  assert.match(c, /\*\*A visual ask\*\* \(it looks generic, flat, not better; polish it\) starts from one contact sheet of every page/);
+  assert.match(c, /ranked by how many screens a fix changes; rule findings \(accessibility, copy, states\) go in a second list of at most 5 lines/);
+  assert.match(c, /open a module in full only for the rule a finding cites/);
+  assert.match(files["capabilities/qa.md"].replace(/\s+/g, " "), /\*\*After a fix round\*\*, check only the earlier report's rows and the screens and states the fix diff touched/);
+});
+
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
   // Blind rating notes on three briefs, 2026-11-30 to 2026-12-01: the weak-connection state left out or written as advice.
   const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
@@ -1161,7 +1174,7 @@ test("three paths: the router picks Quick, Standard, or Deep from the request, i
   assert.match(router, /Unsure between two, take the deeper/);
   // Briefs are tested for Design only: a Build run in the routing eval read them too (2026-12-02).
   // and a Build run then read only forms and edge cases, as if they were the whole list: the row comes first.
-  assert.match(router, /every module in its row below: in full for Build, Critique, and QA; as briefs for Design, except/);
+  assert.match(router, /every module in its row below: in full for Build; as briefs for Design, Critique, and QA/);
   assert.match(router, /never move down without saying/);
   // Owner 2026-12-02: a request to go lighter is followed, except on the three risk signs.
   assert.match(router, /A request to go lighter is followed, but a payment, an identity check, or an action that cannot be undone stays Deep: say why in one line/);
