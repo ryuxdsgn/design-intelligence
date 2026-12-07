@@ -89,6 +89,7 @@ export const SOURCE_CHECKS: Check[] = [
   { rule: "RX-UI-11", level: "warn", looksFor: "elements that wait over 500 ms before they move, or a stagger step of 100 ms or more, once per file (tooltips, loaders, loops, and success moments aside)" },
   { rule: "RX-UI-35", level: "warn", folder: true, looksFor: "a backdrop blur in a folder where nothing handles prefers-reduced-transparency or prefers-contrast" },
   { rule: "RX-DS-03", level: "warn", looksFor: "three or more one-off hex colors in a file that is not a token or theme file" },
+  { rule: "RX-DS-03", level: "warn", folder: true, looksFor: "over 8 font sizes or 5 radii in the folder" },
   { rule: "RX-UI-19", level: "fail", looksFor: "an .svg file whose root has no viewBox, so it cannot scale" },
   { rule: "RX-UI-19", level: "warn", looksFor: "an .svg file with a fixed width or height on the root, an embedded raster, <text> inside the art, or editor metadata" },
   { rule: "RX-UI-11", level: "note", looksFor: "motion note, L2: in JSX, a part shown and hidden by a flag (open, show, visible, expanded) in a file with no motion; a component counts only when its own file is scanned and has no motion" },
