@@ -1091,9 +1091,9 @@ test("a product that exists gets a problem map first, and its alternatives answe
   // offered three navigation maps, each different in how it works; RYUX should catch what the problems are first.
   const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
   assert.match(d, /\*\*A product that exists gets a problem map first\*\*/);
-  assert.match(d, /three to five problems from the person's words and the screens, one plain sentence each, worst first; ask which hurts most before any alternative/);
-  assert.match(d, /On a product that exists, they answer one mapped problem and redraw only its area/);
-  assert.match(d, /as wireframes \(grey boxes, real labels\) under "The problem now:" and that sentence/);
+  assert.match(d, /three to five problems from the person's words and the screens, as a numbered message/);
+  assert.match(d, /On a product that exists, they answer one mapped problem, redrawing only its area/);
+  assert.match(d, /as wireframes \(grey boxes, real labels\) on alternatives\.html under "The problem now:" and that sentence/);
 });
 
 test("an older audience switches on RX-A11Y-10: 18 px body, 48 px targets, plain purpose, urgency groups", () => {
@@ -1104,6 +1104,14 @@ test("an older audience switches on RX-A11Y-10: 18 px body, 48 px targets, plain
   assert.match(a, /A technical name carries its plain purpose beside it/);
   assert.match(a, /Group a list by what needs doing first, with a count per group/);
   assert.match(a, /A metaphor \(a pillbox, a progress ring\) always has a plain reading in words next to it/);
+});
+
+test("the problem map is a visible message and the alternatives a wireframe page, not a question dialog", () => {
+  // Owner's panjat run on 2.25.8, 2026-12-08: the four problems came only as option descriptions in AskUserQuestion and
+  // the three navigation options as ASCII previews in the dialog; the owner saw neither a problem map nor a design.
+  const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
+  assert.match(d, /as a numbered message \(not in a question tool\), one plain sentence each with where it shows/);
+  assert.match(d, /on alternatives\.html under "The problem now:" and that sentence, each named, with one line on how it works; a question tool's preview is only the fallback\. Nothing is built before the pick/);
 });
 
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
