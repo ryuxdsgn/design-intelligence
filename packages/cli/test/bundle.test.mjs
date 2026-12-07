@@ -1076,6 +1076,16 @@ test("a Design or Build job on Standard or Deep confirms the brief once, then wa
   assert.match(design, /With no one to answer \(a headless run\), take the defaults and list them/);
 });
 
+test("without a local CLI the agent offers the npx scan once, and a fix round renders everything it touched", () => {
+  // akra-video session 2026-12-07: the skill had no bin/, so the scan never ran; the owner had to ask "Coba cek semua".
+  const files = renderFiles();
+  const gate = files["capabilities/gate.md"].replace(/\s+/g, " ");
+  assert.match(gate, /without it, offer once to run `npx @ryuxdsgn\/design-intelligence@<this skill's version> scan/);
+  assert.match(gate, /"no copy" only when the person declines or no one can answer/);
+  const build = files["capabilities/build.md"].replace(/\s+/g, " ");
+  assert.match(build, /After a fix round, render every page, modal, and state the fixes touched, in each theme the product has, before reporting done/);
+});
+
 test("a condition the brief names is drawn as a state, and the gate names its frame", () => {
   // Blind rating notes on three briefs, 2026-11-30 to 2026-12-01: the weak-connection state left out or written as advice.
   const d = renderBundle()["capabilities/design.md"].replace(/\s+/g, " ");
