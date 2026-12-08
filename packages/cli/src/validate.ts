@@ -41,7 +41,8 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "capabilities/design-deliver.md": 12600,
   "capabilities/design-md.md": 14400,
   "capabilities/build.md": 10150,
-  "capabilities/critique.md": 21400,
+  // 22,000 since a critique walks each choice in the task to its consequence (MedPick blind, 2026-12-09)
+  "capabilities/critique.md": 22000,
   "capabilities/qa.md": 14100,
   "capabilities/gate.md": 5900,
   "report.md": 5950,
