@@ -105,6 +105,12 @@ RX-PR-02 or RX-AS-01, even when it looks plausible, and even inside a sample or 
 
 ### 5. Evaluate by category
 
+First walk the core task through every choice, not only the default: at each decision the user makes
+(an option, a toggle, a date, wait or switch), take each option and follow it to where it lands (the home
+list, the status, the counts, the messages) and into the user's next days. Ask what each path costs the goal
+or the user's safety (a supply that runs out before a delivery, a request that silently stops). A path that
+harms the user ranks above any missing generic state.
+
 Read the briefs of the modules that apply and walk the design with their rules; open a module in full only for
 the rule a finding cites. [Required] rules are the
 gate, [Preferred] rules need a reason when broken, and [Contextual] rules count only when their
