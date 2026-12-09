@@ -36,8 +36,9 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "SKILL.md": 19700,
   "capabilities/analyze.md": 9400,
   "capabilities/analyze-research.md": 5300,
-  "capabilities/design.md": 28900,
-  "capabilities/design-direction.md": 6200,
+  // +RYUX frame for options pages (owner 2026-12-10); the test ceiling stays 29,000
+  "capabilities/design.md": 28990,
+  "capabilities/design-direction.md": 6400,
   "capabilities/design-deliver.md": 12600,
   "capabilities/design-md.md": 14400,
   "capabilities/build.md": 10150,

@@ -16,7 +16,8 @@ stage 1, "Direction is the user's call"). With a direction already set, it is no
    fixes, `--lock layout=…,type=…,surface=…` from how X works, and the rest is drawn: take its structure, density, and
    interaction, never its logo, name, exact colours, illustrations, or copy, and say where you know X from (the user's screenshot,
    ryux MCP screens, or memory, marked unverified). Without the command, follow RX-UI-26 by hand. Show the tiles as one static HTML page (`directions.html` in the project folder; no server,
-   and no scripts of its own, Google Fonts allowed): per direction its palette swatches, type pairing, one card, one primary
+   and no scripts of its own, Google Fonts allowed), written as content only, with no `<html>` or `<head>`: `ryux pick` wraps it in the
+   RYUX frame (logo, status, cards) and saves it framed; each direction is an `<article class="ryux-option">` inside `<div class="ryux-options">`: per direction its palette swatches, type pairing, one card, one primary
    button, and its signature, numbered as in the message, and under it **Kenapa, Kelebihan, Kekurangan** (why it fits this
    product, its pros, its cons) in the user's language: start from the draw's why, pros, and cons lines and say each for this
    product and these users; a con is never left out to make a direction look better. Give each direction's choice control a `data-ryux-pick="<n>"` attribute (its

@@ -87,7 +87,7 @@ test("serveAndWait ignores a malformed POST and keeps waiting, then times out", 
 });
 
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -177,4 +177,46 @@ test("serveAndWait answers /status while waiting, and stops once a choice arrive
   });
   await p;
   await assert.rejects(fetch(`http://127.0.0.1:${port}/status`));
+});
+
+import { frame, isFragment } from "../dist/cli/pick.js";
+
+test("a content-only page is a fragment; a full document is not", () => {
+  assert.equal(isFragment('<h1>Arah</h1><button data-ryux-pick="1">Pilih</button>'), true);
+  assert.equal(isFragment("<!doctype html><html><body></body></html>"), false);
+  assert.equal(isFragment("  <!-- note -->\n<html lang='id'></html>"), false);
+});
+
+test("frame wraps content in the RYUX frame: logo, title from the h1, language, status, and the content untouched (owner 2026-12-10)", () => {
+  const out = frame('<div lang="id"><h1>Arah untuk <b>Kopi</b></h1><button data-ryux-pick="2">Pilih</button></div>');
+  assert.match(out, /^<!doctype html>/);
+  assert.match(out, /<html lang="id">/);
+  assert.match(out, /data-ryux-frame/);
+  assert.match(out, /aria-label="RYUX"><svg/);
+  assert.match(out, /<title>Arah untuk Kopi · RYUX<\/title>/);
+  assert.match(out, /class="ryux-status off"/);
+  assert.match(out, /Ketik nomor pilihanmu di terminal/);
+  assert.match(out, /<button data-ryux-pick="2">Pilih<\/button>/);
+  assert.equal(isFragment(out), false);
+});
+
+test("a framed page served by pick keeps one header: the status script updates the frame's own", () => {
+  const out = injectHooks(frame("<h1>x</h1>"));
+  assert.match(out, /\[data-ryux-frame\] \.ryux-status/);
+  assert.equal((out.match(/class="ryux-bar"/g) || []).length, 1);
+});
+
+test("pick saves a fragment framed, so opening the file without pick still shows the frame", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ryux-pick-"));
+  const f = join(dir, "directions.html");
+  writeFileSync(f, "<h1>Directions</h1><button data-ryux-pick='1'>Pick</button>");
+  const r = spawnSync("node", [cli, "pick", f, "--timeout", "1"], { encoding: "utf8", env: noOpen });
+  assert.equal(r.status, 3);
+  const saved = readFileSync(f, "utf8");
+  assert.match(saved, /data-ryux-frame/);
+  assert.match(saved, /<button data-ryux-pick='1'>Pick<\/button>/);
+  // a second run sees a full document and does not frame it twice
+  spawnSync("node", [cli, "pick", f, "--timeout", "1"], { encoding: "utf8", env: noOpen });
+  assert.equal((readFileSync(f, "utf8").match(/data-ryux-frame/g) || []).length, 1);
+  rmSync(dir, { recursive: true, force: true });
 });
