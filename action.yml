@@ -1,0 +1,51 @@
+name: RYUX scan
+description: Check UI source files for rules a machine can see (Rupiah format, alt text, zoom, focus, motion) and annotate the pull request.
+author: ryuxdsgn
+branding:
+  icon: check-square
+  color: purple
+
+inputs:
+  paths:
+    description: Files or folders to scan, separated by spaces.
+    default: .
+  args:
+    description: Extra scan options, e.g. "--design DESIGN.md --ignore RX-DS-03".
+    default: ""
+  fail-on:
+    description: Fail the step on "fail" findings (default), on "warn" and above, or "never".
+    default: fail
+  version:
+    description: CLI version to run. Defaults to the version of this action's tag.
+    default: ""
+
+outputs:
+  fails:
+    description: Number of fail findings.
+    value: ${{ steps.scan.outputs.fails }}
+  warns:
+    description: Number of warn findings.
+    value: ${{ steps.scan.outputs.warns }}
+
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        PATHS: ${{ inputs.paths }}
+        ARGS: ${{ inputs.args }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        VERSION: ${{ inputs.version }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        case "$FAIL_ON" in fail|warn|never) ;; *) echo "::error::fail-on must be fail, warn, or never (got \"$FAIL_ON\")"; exit 2 ;; esac
+        [ -n "$VERSION" ] || VERSION=$(node -p "require(process.env.ACTION_PATH + '/packages/cli/package.json').version")
+        read -ra paths <<< "$PATHS"
+        read -ra args <<< "$ARGS"
+        out="$RUNNER_TEMP/ryux-scan.json"
+        # exit 1 only means fail findings, judged below; 2 is a usage error and stops here
+        npx --yes "@ryuxdsgn/design-intelligence@$VERSION" scan "${paths[@]}" "${args[@]}" --json > "$out"
+        code=$?
+        if [ "$code" -gt 1 ]; then cat "$out"; exit "$code"; fi
+        node "$ACTION_PATH/packages/cli/scripts/action-report.mjs" "$out"
