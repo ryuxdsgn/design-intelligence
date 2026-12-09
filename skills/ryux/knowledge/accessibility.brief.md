@@ -32,7 +32,7 @@ Makes the interface work for everyone: semantics, keyboard, focus, contrast, tar
 
 ### RX-A11Y-08 [Required] Respect reduced motion
 - Do: When reduced motion is requested, replace large movement with a fade or a cut, and turn off parallax, scroll-jacking, and carousels that advance on their own.
-  - Anything that moves, blinks, or scrolls on its own for more than 5 seconds beside other content (a carousel, a ticker, a looping animation) can be paused, stopped, or hidden; a loading indicator is exempt while the wait lasts.
+  - Anything that moves, blinks, or scrolls on its own for more than 5 seconds beside other content (a carousel, a ticker, a looping animation) can be paused, stopped, or hidden by a control that is visible and works without the reduced-motion setting; a loading indicator is exempt while the wait lasts.
   - A long intro or onboarding animation can be skipped, and nothing repeats to win attention.
   - Nothing flashes more than three times in one second.
 - Do not: Ignore the system reduced-motion setting, loop an animation with no way to stop it, or make people sit through an animation to reach the content.

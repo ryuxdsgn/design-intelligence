@@ -849,7 +849,8 @@ workflow (SKILL.md); Frame, Explore, and Evaluate happen in Design.
 3. **Read the modules the task needs** from the task table: for example accessibility, responsive,
    and edge-cases for any UI, and forms and content for a form. When the build adds motion or
    transitions, read knowledge/imagery.md (RX-UI-11) before writing any: how often the surface is seen
-   decides how much it moves. When it adds illustration, read knowledge/illustration.md: each asset's concept line
+   decides how much it moves. An expressive surface (a hero, a landing page) reads it in full before the
+   first line of code: what a visitor can touch and how it answers (RX-UI-39). When it adds illustration, read knowledge/illustration.md: each asset's concept line
    (RX-UI-24), and SVG coloured from tokens, no text inside, alt text that says the meaning (RX-UI-19).
 4. **Implement faithfully.** Use semantic elements, existing components, and real data paths;
    a component the project's library does not have is named in the reply as new, never added quietly.
