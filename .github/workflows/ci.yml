@@ -39,6 +39,24 @@ jobs:
       - name: Rust checks answer to the same fixtures (crates/ryux-core)
         run: cargo test --locked
 
+  # The GitHub Action (action.yml) on a page with three known fails. It runs the CLI from npm: "latest", since a
+  # release PR carries a version npm does not have until the owner publishes it.
+  action:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir -p "$RUNNER_TEMP/page"
+          printf '<img src="a.png">\n<p>Total Rp50000</p>\n<meta name="viewport" content="user-scalable=no">\n' > "$RUNNER_TEMP/page/index.html"
+      - id: ryux
+        uses: ./
+        with:
+          paths: ${{ runner.temp }}/page
+          fail-on: never
+          version: latest
+      - name: Three fails reported
+        run: test "${{ steps.ryux.outputs.fails }}" = 3
+
   # When packages/cli/package.json carries a version with no tag yet, tag the commit that set it
   # and publish a GitHub release. npm publishing stays manual.
   release:

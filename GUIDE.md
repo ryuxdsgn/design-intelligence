@@ -118,6 +118,24 @@ run the same check on a saved reply: `npx @ryuxdsgn/design-intelligence report-c
 Switch a check off for one line with a comment, `ryux-ignore RX-CD-02`, on that line or the line
 above it, and give the reason next to it.
 
+#### In GitHub Actions
+
+The same scan runs on every pull request and marks each finding on its line, with a table in the job
+summary. Pin a [release tag](https://github.com/ryuxdsgn/design-intelligence/releases); the action runs
+the CLI of that version.
+
+```yaml
+- uses: actions/checkout@v4
+- uses: ryuxdsgn/design-intelligence@v2.25.11
+  with:
+    paths: src            # files or folders, separated by spaces (default: the repository)
+    args: --design        # any other scan options
+    fail-on: fail         # fail (default), warn, or never
+```
+
+The step's outputs `fails` and `warns` hold the counts. Measuring a URL needs a running page and
+Playwright in the job.
+
 ### Update and remove
 
 ```bash
