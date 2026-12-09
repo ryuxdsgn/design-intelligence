@@ -57,7 +57,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/content.md": 33000,
   "knowledge/ui.md": 49700,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
-  "knowledge/imagery.md": 56500,
+  "knowledge/imagery.md": 57000,
   "knowledge/illustration.md": 26200,
   "knowledge/design-system.md": 25000,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
