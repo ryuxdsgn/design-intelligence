@@ -219,9 +219,9 @@ line below for its exact source.
 | Industry practice | 28 | 6 |
 | Observed in a RYUX run | 18 | 7 |
 | Pattern also in another MIT ruleset (text written for RYUX) | 4 | 2 |
-| RYUX principle, taxonomy, or review | 75 | 21 |
+| RYUX principle, taxonomy, or review | 76 | 22 |
 
-All 164 rules cite a source; 62 cite more than one kind, so the "Rules citing it" column adds up to more than 164.
+All 165 rules cite a source; 62 cite more than one kind, so the "Rules citing it" column adds up to more than 165.
 <!-- provenance:end -->
 
 ## Rules
@@ -229,7 +229,7 @@ All 164 rules cite a source; 62 cite more than one kind, so the "Rules citing it
 Generated from `packages/cli/src/content.ts` by `pnpm sync:skills`. Edit the rules there, not here.
 
 <!-- rules:start -->
-164 rules across 15 modules: 69 Required, 41 Preferred, 54 Contextual; 19 Hard Gates and 14 Quality Locks.
+165 rules across 15 modules: 69 Required, 41 Preferred, 55 Contextual; 19 Hard Gates and 14 Quality Locks.
 
 ### Product thinking (RX-PR) · `knowledge/product.md`
 
@@ -1520,6 +1520,25 @@ Gate area UI. Covers art direction, composition, expressive surfaces, motion, as
 - Not when: UI transitions and feedback (RX-UI-11); a still illustration (RX-UI-24)
 - Trade-off: checking frame by frame takes longer than watching the loop once
 - Check: step through the frames or a recording; play the loop twice across the seam
+
+#### RX-UI-39 [Contextual] An expressive surface invites play
+
+- When: an expressive surface (a hero, landing page, portfolio, onboarding, or success moment) shows objects a pointer, a tap, or a scroll can reach
+- Do: Make the surface answer the hand, so a visitor learns it by touching it.
+  - What looks touchable responds: an object near the pointer leans, lifts, or wakes, and a tap gives it a small action of its own (a hop, a flip, a light that turns on). Hover play only where a fine pointer exists (@media (hover: hover) and (pointer: fine)); a tap does the same on touch, and a focused object answers Enter.
+  - Drive play with springs that keep their velocity when the target changes, one per object, so a sweep of the pointer becomes a wave that trails the hand and a reversal halfway never snaps; stop the frame loop when every spring rests.
+  - Teach the play once: after the page settles, a short demo runs the interaction by itself one time, stops at the first click, key, scroll, or tab switch, and never repeats.
+  - The first frame is never empty: paint a still of the finished scene (an image or CSS) where the heavy version will sit, prepare the heavy part in small steps while it is closed or off screen, cross-fade it in when ready, and keep the still when it fails (no WebGL, a slow device).
+  - When content swaps in place (a word, a quote), animate its box to the new size so the text around it glides instead of jumping, and clip the swap to the box.
+  - Idle life is rare and small: at most one minor event every several seconds, at random, and nothing while the surface is off screen or the tab is hidden.
+  - Use the platform's own motion where it exists, behind a feature check: a view transition for a theme or page change, scroll-driven animation for a reveal, @starting-style for an entrance.
+  - Sound, when used, is opt-in, quiet, and follows an action the user made.
+  - Reduced motion shows the scene at its final state, still and complete, with every action still reachable.
+- Do not: Build a hero that can only be watched, make a still object look touchable, run play on fixed-duration tweens that restart from zero when interrupted, loop a demo, show a blank or a spinner while a 3D scene loads, let the sentence jump when a word changes, animate anything off screen, play sound unasked, or remove the scene for reduced motion.
+- Why: A surface people can play with is remembered and reads as made with care; motion that ignores the hand reads as a video, and motion that snaps when interrupted reads as broken. (direct manipulation (Shneiderman 1983): visible objects and rapid, reversible actions with an immediate visible result; owner review 2026-12-09: two hand-built expressive sites set the quality bar for expressive surfaces (a spring per object, a one-time demo that any input cancels, a still cover before the 3D scene, preparation in small steps, reduced motion at the final state); principles only, no code, text, or look used; written for RYUX)
+- Not when: task UI and surfaces people open many times a day (RX-UI-11); a scene meant to be watched, such as a banner or a video (RX-UI-34)
+- Trade-off: more build time, and more to test on touch, keyboard, and slow devices
+- Check: touch every object with a mouse, a finger, and the keyboard; interrupt a motion halfway; throttle the CPU and turn WebGL off; turn on reduced motion; review
 
 ---
 
