@@ -40,13 +40,15 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "capabilities/design-direction.md": 6200,
   "capabilities/design-deliver.md": 12600,
   "capabilities/design-md.md": 14400,
-  "capabilities/build.md": 10150,
+  // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
+  "capabilities/build.md": 10300,
   // 22,000 since a critique walks each choice in the task to its consequence (MedPick blind, 2026-12-09)
   "capabilities/critique.md": 22000,
   "capabilities/qa.md": 14100,
   "capabilities/gate.md": 5900,
   "report.md": 5950,
-  "knowledge/product.md": 29100,
+  // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
+  "knowledge/product.md": 29200,
   "knowledge/ux.md": 50400,
   "knowledge/interaction.md": 22100,
   "knowledge/forms.md": 12100,
@@ -54,22 +56,27 @@ export const SIZE_BUDGETS: Record<string, number> = {
   // 33,000 since the dot-and-dash join rule and its scan line (owner note 2026-12-04)
   "knowledge/content.md": 33000,
   "knowledge/ui.md": 49700,
-  // 56,300 for RX-UI-39, play on expressive surfaces (owner 2026-12-09); not yet shown to help
-  "knowledge/imagery.md": 56300,
+  // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
+  "knowledge/imagery.md": 56500,
   "knowledge/illustration.md": 26200,
   "knowledge/design-system.md": 25000,
-  "knowledge/accessibility.md": 18100,
+  // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
+  "knowledge/accessibility.md": 18200,
   "knowledge/responsive.md": 7000,
   "knowledge/frontend.md": 17800,
-  "knowledge/unslop.md": 31700,
-  "knowledge/product.brief.md": 10300,
+  // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
+  "knowledge/unslop.md": 31800,
+  // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
+  "knowledge/product.brief.md": 10500,
   "knowledge/ux.brief.md": 13200,
   "knowledge/interaction.brief.md": 8100,
   "knowledge/content.brief.md": 8500,
   "knowledge/ui.brief.md": 6900,
-  "knowledge/accessibility.brief.md": 6000,
+  // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
+  "knowledge/accessibility.brief.md": 6100,
   "knowledge/responsive.brief.md": 2700,
-  "knowledge/unslop.brief.md": 8800,
+  // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
+  "knowledge/unslop.brief.md": 8900,
 };
 
 const OLD_NAMES = new RegExp(`\\bryux-(core|${["analyze", "critique", ...SKILLS.map((s) => s.id)].join("|")})\\b`, "g");

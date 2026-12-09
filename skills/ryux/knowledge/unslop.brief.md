@@ -27,6 +27,7 @@ Stops generic AI output before it ships: no invented numbers or people, decorati
   - contribution: what does it add to understanding, interaction, or the product's character?
   - necessity: would something simpler do the same?
   - Three feature cards pass when the features are equal and compared; when one matters more, give it more weight instead.
+  - On an expressive surface, play the visitor starts (RX-UI-39) passes the gate: it invites them to explore the product's own objects; judge it by how it responds, not by whether the page needs it.
   - An eyebrow (a small line in capitals above a heading) passes when it has a job the heading does not do: a step or chapter number, a date or status, an audience or category people look for ("UNTUK UMKM").
 - Do not: Keep cards, gradients, badges, shadows, or animation that have no reason, or accept "it looks more interesting" as one. Set an eyebrow above every section heading by habit, or one that says its heading again ("CARA KERJA" over "Cara kerjanya").
 
