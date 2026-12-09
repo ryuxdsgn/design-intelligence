@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 
 export type PickResult =
   | { kind: "pick"; n: number; name?: string }
@@ -73,14 +73,85 @@ const CLIENT_SCRIPT = `<script>
 })();
 </script>`;
 
+const LOGO_SVG = "<svg viewBox=\"121 23 125 76\" aria-hidden=\"true\" fill=\"none\" stroke-width=\"6.74\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path stroke=\"currentColor\" d=\"M127.37 72.9744V43.4883C127.37 33.3788 134.11 29.1665 143.377 29.1665C149.274 29.1665 152.644 31.6939 155.171 35.0637C156.856 47.7006 162.753 62.8649 169.493 62.8649C176.232 62.8649 181.287 51.9129 182.972 30.8514V62.8649M182.972 62.8649V72.9744C182.972 88.1386 173.705 94.0358 164.438 92.3509M182.972 62.8649C184.657 68.7621 188.869 72.9744 195.609 72.9744C204.034 72.9744 209.931 67.0772 209.931 56.1252V30.8514C210.773 25.7967 216.67 26.6391 219.198 30.8514L239.417 72.9744\"/><path stroke=\"#d6ff4a\" d=\"M219.198 72.9745L239.417 30.8516\"/></svg>";
+
+// The RYUX frame (owner 2026-12-10, as superpowers' visual companion does): the agent writes only the content, and
+// every options page gets the same frame — the logo on ink, the connection status, option cards, light and dark.
+const FRAME_CSS = `
+:root{--ink:#1e232b;--lav:#b9a8ff;--lime:#c8f25a;--cream:#f6f1e7;--bg:#f6f1e7;--card:#fff;--text:#1e232b;--mut:#565d69;--line:#ddd6c8;--act:#6a4df5;--act-ink:#fff;--wire:#e6e1d6}
+@media (prefers-color-scheme:dark){:root{--bg:#15181e;--card:#1e232b;--text:#f1eee7;--mut:#a9afba;--line:#343b47;--act:#b9a8ff;--act-ink:#1e232b;--wire:#2b313c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.ryux-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 20px;background:var(--ink);color:#fff;font:500 14px/1.4 system-ui,sans-serif}
+.ryux-bar svg{display:block;height:28px;width:46px}
+.ryux-bar .ttl{flex:1;min-width:0;color:#c9ccd3}
+@media (max-width:600px){.ryux-bar .ttl{display:none}}
+.ryux-status{display:inline-flex;align-items:center;gap:8px}
+.ryux-status .dot{width:10px;height:10px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 3px rgba(200,242,90,.25)}
+.ryux-status.off .dot{background:#9aa0ab;box-shadow:none}
+.ryux-main{max-width:1200px;margin:0 auto;padding:32px 20px 48px}
+.ryux-main h1{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+.ryux-problem{background:var(--card);border-left:4px solid var(--lav);border-radius:8px;padding:12px 16px;margin:16px 0 24px}
+.ryux-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px}
+.ryux-option{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.ryux-option h2{font-size:20px;line-height:1.3;margin:0}
+.ryux-option ul{margin:0;padding-left:20px}
+.ryux-wire{background:var(--wire);border-radius:6px;min-height:48px}
+[data-ryux-pick]{font:600 15px/1.2 system-ui,sans-serif;min-height:44px;padding:12px 16px;border-radius:999px;border:0;background:var(--act);color:var(--act-ink);cursor:pointer;margin-top:auto}
+[data-ryux-pick]:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+[data-ryux-pick="regenerate"]{background:transparent;color:var(--text);border:1px solid var(--line);margin-top:24px}
+.ryux-foot{max-width:1200px;margin:0 auto;padding:0 20px 32px;color:var(--mut);font-size:14px}
+`;
+
+/** True when the file is content only (no <!doctype> or <html>): pick wraps it in the RYUX frame. */
+export function isFragment(html: string): boolean {
+  return !/^\s*(?:<!--[\s\S]*?-->\s*)*<(?:!doctype|html)\b/i.test(html);
+}
+
+/** Wrap content in the RYUX frame. The page's language comes from the first lang="..." in the content (default en). */
+export function frame(content: string): string {
+  const lang = /\blang=["']([a-z-]+)["']/i.exec(content)?.[1] ?? "en";
+  const id = /^id\b/i.test(lang);
+  const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/i.exec(content)?.[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const title = h1 || (id ? "Pilih arah" : "Choose a direction");
+  const esc = (t: string) => t.replace(/&(?!\w+;|#\d+;)/g, "&amp;").replace(/</g, "&lt;");
+  const waiting = id ? "Ketik nomor pilihanmu di terminal" : "Type the number of your choice in the terminal";
+  const foot = id
+    ? "Klik satu opsi untuk memilih: pilihanmu langsung dikirim ke terminal. Dibuka tanpa terminal? Ketik nomornya di sana."
+    : "Click an option to choose it: your choice goes straight to the terminal. Opened without it? Type the number there.";
+  return `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(title)} · RYUX</title><style>${FRAME_CSS}</style></head>
+<body data-ryux-frame>
+<header class="ryux-bar"><span role="img" aria-label="RYUX">${LOGO_SVG}</span><span class="ttl">${esc(title)}</span>
+<span class="ryux-status off" role="status"><span class="dot" aria-hidden="true"></span><span class="tx">${waiting}</span></span></header>
+<main class="ryux-main">
+${content}
+</main>
+<p class="ryux-foot">${foot}</p>
+</body></html>
+`;
+}
+
 // The RYUX header every pick page carries: the wordmark on the left, and on the right whether the terminal that
 // opened the page is still waiting (polled at /status). Built in a shadow root so the page's own CSS cannot reach it,
 // and placed in the flow at the top of the body, so it never covers the directions.
 const HEADER_SCRIPT = `<script>
 (function () {
+  var LOGO = ${JSON.stringify(LOGO_SVG)};
   var id = /^id\\b/i.test(document.documentElement.lang || "");
   var on = id ? "Terhubung ke terminal" : "Connected to the terminal";
   var off = id ? "Terputus: ketik pilihanmu di terminal" : "Disconnected: type your choice in the terminal";
+  var framed = document.querySelector("[data-ryux-frame] .ryux-status");
+  if (framed) {
+    var ftx = framed.querySelector(".tx");
+    var fset = function (ok) { framed.classList.toggle("off", !ok); ftx.textContent = ok ? on : off; };
+    fset(true);
+    var ft = setInterval(function () {
+      fetch("/status", { cache: "no-store" }).then(function (r) { fset(r.ok); }, function () { fset(false); clearInterval(ft); });
+    }, 3000);
+    return;
+  }
   var host = document.createElement("div");
   host.id = "ryux-pick-header";
   var root = host.attachShadow({ mode: "open" });
@@ -94,10 +165,7 @@ const HEADER_SCRIPT = `<script>
     '.off .dot{background:#9aa0ab;box-shadow:none}' +
     '</style>' +
     '<header><span role="img" aria-label="RYUX">' +
-    '<svg viewBox="121 23 125 76" aria-hidden="true" fill="none" stroke-width="6.74" stroke-linecap="round" stroke-linejoin="round">' +
-    '<path stroke="currentColor" d="M127.37 72.9744V43.4883C127.37 33.3788 134.11 29.1665 143.377 29.1665C149.274 29.1665 152.644 31.6939 155.171 35.0637C156.856 47.7006 162.753 62.8649 169.493 62.8649C176.232 62.8649 181.287 51.9129 182.972 30.8514V62.8649M182.972 62.8649V72.9744C182.972 88.1386 173.705 94.0358 164.438 92.3509M182.972 62.8649C184.657 68.7621 188.869 72.9744 195.609 72.9744C204.034 72.9744 209.931 67.0772 209.931 56.1252V30.8514C210.773 25.7967 216.67 26.6391 219.198 30.8514L239.417 72.9744"/>' +
-    '<path stroke="#d6ff4a" d="M219.198 72.9745L239.417 30.8516"/>' +
-    '</svg></span>' +
+    LOGO + '</span>' +
     '<span class="st" role="status"><span class="dot" aria-hidden="true"></span><span class="tx"></span></span></header>';
   var st = root.querySelector(".st");
   var tx = root.querySelector(".tx");
@@ -268,6 +336,11 @@ export async function runPick(argv: string[]): Promise<void> {
     console.log(`fallback: cannot read ${path}`);
     process.exitCode = 3;
     return;
+  }
+  if (isFragment(html)) {
+    html = frame(html);
+    // the framed page is saved too, so opening the file without pick still shows the frame
+    await writeFile(path, html).catch(() => {});
   }
   const result = await serveAndWait({
     html,

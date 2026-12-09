@@ -93,8 +93,8 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    - Each alternative is a hypothesis about what this user needs, not a style: on task UI, for
      example, task-first (status and next action lead), editorial (type carries the hierarchy),
      or expressive-brand (the brand leads without slowing the task); never force three.
-   - On a product that exists, they answer one mapped problem, redrawing only its area, as wireframes (grey boxes,
-     real labels) on alternatives.html under "The problem now:" and that sentence, each named, with one line on
+   - On a product that exists, they answer one mapped problem, redrawing only its area, as wireframes (`ryux-wire` boxes,
+     real labels) on alternatives.html, content only as for directions, under "The problem now:" and that sentence in `<p class="ryux-problem">`, each named, with one line on
      how it works, in one small file; a question tool's preview is only the fallback. Nothing is built before the pick.
    - Make them differ in structure, not paint: every two of them differ on at least two of
      hierarchy, information order, composition or layout model, navigation or interaction model

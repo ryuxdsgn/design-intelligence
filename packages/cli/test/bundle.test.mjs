@@ -1093,7 +1093,7 @@ test("a product that exists gets a problem map first, and its alternatives answe
   assert.match(d, /\*\*A product that exists gets a problem map first\*\*/);
   assert.match(d, /three to five problems from the person's words and the screens, as a numbered message/);
   assert.match(d, /On a product that exists, they answer one mapped problem, redrawing only its area/);
-  assert.match(d, /as wireframes \(grey boxes, real labels\) on alternatives\.html under "The problem now:" and that sentence/);
+  assert.match(d, /as wireframes \(`ryux-wire` boxes, real labels\) on alternatives\.html, content only as for directions, under "The problem now:" and that sentence/);
 });
 
 test("an older audience switches on RX-A11Y-10: 18 px body, 48 px targets, plain purpose, urgency groups", () => {
@@ -1112,7 +1112,7 @@ test("the problem map is a visible message and the alternatives a wireframe page
   const d = renderFiles()["capabilities/design.md"].replace(/\s+/g, " ");
   assert.match(d, /as a numbered message \(not in a question tool\), one plain sentence each with where it shows/);
   assert.match(d, /The map and its alternatives need only this file and the screens; read modules after the pick/);
-  assert.match(d, /on alternatives\.html under "The problem now:" and that sentence, each named, with one line on how it works, in one small file; a question tool's preview is only the fallback\. Nothing is built before the pick/);
+  assert.match(d, /under "The problem now:" and that sentence in `<p class="ryux-problem">`, each named, with one line on how it works, in one small file; a question tool's preview is only the fallback\. Nothing is built before the pick/);
 });
 
 test("Critique and QA read briefs, a visual ask leads with visual problems, and QA after a fix checks only the fix", () => {
