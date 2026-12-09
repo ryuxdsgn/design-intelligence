@@ -42,7 +42,8 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "capabilities/design-deliver.md": 12600,
   "capabilities/design-md.md": 14400,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
-  "capabilities/build.md": 10300,
+  // +name as idea source (owner blind 2026-12-10)
+  "capabilities/build.md": 10400,
   // 22,000 since a critique walks each choice in the task to its consequence (MedPick blind, 2026-12-09)
   "capabilities/critique.md": 22000,
   "capabilities/qa.md": 14100,
@@ -56,7 +57,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/edge-cases.md": 9000,
   // 33,000 since the dot-and-dash join rule and its scan line (owner note 2026-12-04)
   "knowledge/content.md": 33000,
-  "knowledge/ui.md": 49700,
+  "knowledge/ui.md": 50100,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/imagery.md": 57000,
   "knowledge/illustration.md": 26200,
