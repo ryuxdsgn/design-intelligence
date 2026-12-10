@@ -456,7 +456,8 @@ function runDirections(args: string[]): void {
     console.log(`   layout ${line(d.layout)} · weight carried by ${line(d.carrier)} · material ${line(d.material)} · idea from ${line(d.idea)}`);
     const t = d.ramp;
     console.log(`   type ramp ×${t.ratio}: caption ${t.caption} · body ${t.body} · heading ${t.heading} · title ${t.title} · display ${t.display} px; a label takes the body or caption size, one weight up`);
-    if (d.page) console.log(`   page skeleton ${line(d.page)} (for a landing or marketing page: the order and shape of its sections)`);
+    // a landing page set its section headings at the app ramp's 31 px while every page rated craft 5 used 96-112 (owner blind 2026-12-10)
+    if (d.page) console.log(`   page skeleton ${line(d.page)} (for a landing or marketing page: the order and shape of its sections; there the ramp is for body text and controls, and each section heading is display type at clamp(${Math.round(t.display * 1.5)}px, 7vw, ${Math.round(t.display * 3.5)}px), the hero larger still)`);
     if (d.treatment) console.log(`   treatment ${line(d.treatment)}${d.treatment.check ? ` (check: ${d.treatment.check})` : ""}`);
     if (d.why?.length) console.log(`   why ${d.why.join("; ")}`);
     if (d.pros?.length) console.log(`   pros ${d.pros.join("; ")}`);

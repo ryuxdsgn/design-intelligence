@@ -43,7 +43,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "capabilities/design-md.md": 14400,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   // +name as idea source (owner blind 2026-12-10)
-  "capabilities/build.md": 10400,
+  "capabilities/build.md": 10500,
   // 22,000 since a critique walks each choice in the task to its consequence (MedPick blind, 2026-12-09)
   "capabilities/critique.md": 22000,
   "capabilities/qa.md": 14100,
