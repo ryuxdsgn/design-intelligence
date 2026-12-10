@@ -1933,10 +1933,10 @@ export const RULES: Rule[] = [
       num: 14,
       title: "Test logic and critical flows",
       level: "required",
-      do: "Write the tests, then run them:\n  - unit tests for every new or changed pure function (calculations, formatting, validation, state transitions), including edge cases such as zero, empty, maximum, and invalid input\n  - integration tests for critical flows (checkout, payment, form submit, sign-in), covering the success and failure paths\n  - the repo's test runner and conventions; with none, propose one as an assumption and ask before adding the dependency\n  - while iterating, run the tests the change touches; run the whole suite once before handing off, with quiet output (a summary or dot reporter, failures in full)",
-      dont: "Ship changed logic without tests, write snapshot-only tests or tests that mock the code under test, or claim tested without running the tests.",
+      do: "Write the tests, then run them:\n  - unit tests for every new or changed pure function (calculations, formatting, validation, state transitions), including edge cases such as zero, empty, maximum, and invalid input\n  - integration tests for critical flows (checkout, payment, form submit, sign-in), covering the success and failure paths\n  - the repo's test runner and conventions; with none, write them for Node's built-in runner (node:test and node:assert, run by node --test; import by relative path with the .ts extension, and set allowImportingTsExtensions in a noEmit tsconfig), which adds no dependency, and keep them next to the code they test; ask before adding a runner package\n  - while iterating, run the tests the change touches; run the whole suite once before handing off, with quiet output (a summary or dot reporter, failures in full)",
+      dont: "Ship changed logic without tests, check it in a temporary folder and delete the check, write snapshot-only tests or tests that mock the code under test, or claim tested without running the tests.",
       why: "Tests catch the regressions review misses, before users find them in production.",
-      basis: "Testing practice; owner review 2026-10-06; ryux run: food-delivery round 2 (2026-10-27) ran the full suite 21 times in one build, about a quarter of its steps",
+      basis: "Testing practice; owner review 2026-10-06; ryux run: food-delivery round 2 (2026-10-27) ran the full suite 21 times in one build, about a quarter of its steps; ryux run 2026-12-11 (React search bench, 2 runs): both wrote assertion checks for a pure form module in /tmp and left no test in the repo, which had no runner",
       check: "run the project's tests",
     },
     {
