@@ -390,6 +390,7 @@ test("directions draws three for a project, the same each time, and a reference 
   // a landing page's section headings are display type, not the app ramp's top step (owner blind 2026-12-10)
   assert.match(text, /each section heading is display type at clamp\(\d+px, 7vw, \d+px\), the hero larger still/);
   assert.match(text, /each section's vertical padding is clamp\(56px, 8vw, 96px\), so the space between sections shrinks on a phone/);
+  assert.match(text, /the hero line and the sign-off speak in a voice built from a fact in the brief .* \(RX-CD-11\)/);
   writeFileSync(join(dir, "own.json"), JSON.stringify({ type: [{ id: "brand", name: "Huruf merek", note: "the brand's own", fonts: ["Acme Sans"] }] }));
   const own = draw("--project", "Kasir", "--catalog", join(dir, "own.json"), "--lock", "type=brand");
   assert.deepEqual(own.directions.map((d) => d.type.fonts[0]), ["Acme Sans", "Acme Sans", "Acme Sans"]);

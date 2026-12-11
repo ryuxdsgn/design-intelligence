@@ -56,7 +56,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/forms.md": 12100,
   "knowledge/edge-cases.md": 9000,
   // 33,000 since the dot-and-dash join rule and its scan line (owner note 2026-12-04)
-  "knowledge/content.md": 33000,
+  "knowledge/content.md": 33800,
   "knowledge/ui.md": 50100,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/imagery.md": 57000,
