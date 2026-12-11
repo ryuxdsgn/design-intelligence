@@ -123,11 +123,12 @@ Real labels, errors, and how money, dates, and times are written in the product'
 
 - Do: Start a button with a verb and name the result ("Bayar Rp45.000", "Simpan alamat", "Lanjut ke pembayaran"), in about four words or fewer.
   - Make a link meaningful on its own, as if it is the only thing read: specific ("Lihat syarat promo", not "Selengkapnya"), front-loaded, and sincere: the screen it opens is the one it promised.
+  - Labels on a scale, axis, or slider name what its control moves along, nothing else.
   - Front-load headings, list items, and notification titles too: the first two words (about 11 characters) carry the meaning, so a scanning eye that reads only them still knows what the line is about; no stock openers ("Selamat datang di", "Yuk", "Ayo", "Introducing", "Welcome to").
   - Keep a label and the title of the screen or dialog it opens the same words (RX-CD-05).
 - Do not: Use "Submit", "OK", "Klik di sini", "Selengkapnya", or "Get started" when a specific action exists, or a label that promises one thing and opens another ("Lihat detail & pesan" that opens a contact form).
-- Why: Users read the label, not the text around it; a label that breaks its promise costs trust on the next tap. (NNGroup better link labels (4Ss: specific, sincere, substantial, succinct); information scent (Pirolli and Card 1999; NNGroup): people follow the label that seems to lead to their goal; NNGroup UI copy guidance on command names; NNGroup button and link-label guidance; NNGroup First 2 Words: A Signal for the Scanning Eye (Nielsen 2009))
-- Check: audit_copy; read only the first two words of each heading, list item, and link: each still says what it is about
+- Why: Users read the label, not the text around it; a label that breaks its promise costs trust on the next tap. (NNGroup better link labels (4Ss: specific, sincere, substantial, succinct); information scent (Pirolli and Card 1999; NNGroup): people follow the label that seems to lead to their goal; NNGroup UI copy guidance on command names; NNGroup button and link-label guidance; NNGroup First 2 Words: A Signal for the Scanning Eye (Nielsen 2009); owner blind rating 2026-12-11 (record-shop landing): a 1970s–1990s axis above genre dividers read as a timeline the control was not)
+- Check: audit_copy; read only the first two words of each heading, list item, and link: each still says what it is about; read each scale's labels against what its control moves
 - Machine check: `ryux scan` flags a link or button whose whole text is generic (Selengkapnya, Klik di sini, Learn more, Read more, Click here, Submit), with no information scent (warn); a heading that opens with a stock phrase (Selamat datang di, Yuk, Ayo, Welcome to, Introducing), so its first two words carry no meaning (warn)
 
 ### RX-CD-13 [Required] Empty states teach and lead
@@ -136,8 +137,9 @@ Real labels, errors, and how money, dates, and times are written in the product'
 - Do: Show an empty state only after loading has finished, and say plainly that nothing is here yet.
   - Tell the user what will appear here and how to fill it, in brief, explicit steps ("Simpan tempat favorit dengan ikon hati, nanti muncul di sini").
   - Give one direct action that starts that task, and keep a no-results state apart from a first-use state: name the active filters and offer to clear them.
+  - A panel that fills only after a choice holds one prompt line until then, not the height of its filled state.
 - Do not: Leave the area blank, show "Belum ada data" alone, flash an empty state while data is still loading, or describe what to do without how.
-- Why: An empty area is the moment users learn what a feature is for; a premature or bare message reads as broken. (NNGroup designing empty states in complex applications (system status, learning cues, direct pathways))
+- Why: An empty area is the moment users learn what a feature is for; a premature or bare message reads as broken. (NNGroup designing empty states in complex applications (system status, learning cues, direct pathways); owner blind rating 2026-12-11 (record-shop landing): an empty "Pick a section" box held a large blank before any choice)
 - Trade-off: each empty state needs its own copy and action
 - Check: review; the view × state matrix (RX-EC-01)
 

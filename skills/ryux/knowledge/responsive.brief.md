@@ -15,10 +15,12 @@ Makes layouts hold up at every width: what to prioritize, simplify, reorganize, 
 ### RX-RD-02 [Required] Prioritize, simplify, reorganize
 - Do: As space shrinks, decide what matters most, simplify what remains, then reorganize: stack, collapse, or move secondary content behind a control. Keep text size.
   - On a phone a row's name keeps its line: a side value (a fee, a badge) moves under the name before the name wraps ("BCA Virtual / Account" beside "+Rp4.000").
+  - A row that scrolls sideways shows that it does: the next item is cut at the edge, or arrows or a count sit beside it.
 - Do not: Squeeze the desktop layout into a smaller viewport.
 
 ### RX-RD-03 [Required] Safe areas and thumb reach
 - Do: Keep content inside the safe areas and the primary action within thumb reach on phones.
+  - On a phone page whose goal is one contact action (chat, call, book), that action stays in a bottom bar once the first button has scrolled out of view, with bottom padding the height of the bar.
 - Do not: Put the main action under the notch or the home indicator.
 
 ### RX-RD-04 [Contextual] Tables and overlays on small screens: Pick a table's priority columns, then stack rows into labeled blocks or scroll the table inside its own container with the key column fixed;

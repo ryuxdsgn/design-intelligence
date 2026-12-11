@@ -52,11 +52,11 @@ export const SIZE_BUDGETS: Record<string, number> = {
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.md": 29200,
   "knowledge/ux.md": 50400,
-  "knowledge/interaction.md": 22100,
+  "knowledge/interaction.md": 22800,
   "knowledge/forms.md": 12100,
   "knowledge/edge-cases.md": 9000,
   // 33,000 since the dot-and-dash join rule and its scan line (owner note 2026-12-04)
-  "knowledge/content.md": 33800,
+  "knowledge/content.md": 34250,
   "knowledge/ui.md": 50100,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/imagery.md": 57000,
@@ -64,19 +64,19 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/design-system.md": 25000,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/accessibility.md": 18200,
-  "knowledge/responsive.md": 7000,
+  "knowledge/responsive.md": 7600,
   "knowledge/frontend.md": 18200,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/unslop.md": 31800,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.brief.md": 10500,
   "knowledge/ux.brief.md": 13200,
-  "knowledge/interaction.brief.md": 8100,
-  "knowledge/content.brief.md": 8500,
+  "knowledge/interaction.brief.md": 8250,
+  "knowledge/content.brief.md": 8700,
   "knowledge/ui.brief.md": 6900,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/accessibility.brief.md": 6100,
-  "knowledge/responsive.brief.md": 2700,
+  "knowledge/responsive.brief.md": 2950,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/unslop.brief.md": 8900,
 };

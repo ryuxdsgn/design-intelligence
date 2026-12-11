@@ -56,8 +56,9 @@ How reference flows adapt across widths when captured: `get_flow`, `search_scree
 
 - Do: As space shrinks, decide what matters most, simplify what remains, then reorganize: stack, collapse, or move secondary content behind a control. Keep text size.
   - On a phone a row's name keeps its line: a side value (a fee, a badge) moves under the name before the name wraps ("BCA Virtual / Account" beside "+Rp4.000").
+  - A row that scrolls sideways shows that it does: the next item is cut at the edge, or arrows or a count sit beside it.
 - Do not: Squeeze the desktop layout into a smaller viewport.
-- Why: Shrinking keeps the layout and loses the reader. (WCAG 2.2 SC 1.4.10; responsive design practice; owner blind rating 2026-11-21: payment names wrapped to two lines at 390 in two runs)
+- Why: Shrinking keeps the layout and loses the reader. (WCAG 2.2 SC 1.4.10; responsive design practice; owner blind rating 2026-11-21: payment names wrapped to two lines at 390 in two runs; owner blind rating 2026-12-11 (record-shop landing): record sleeves ran off the right edge at 390 with no sign they scroll)
 - Not when: the content is already simple enough to stack as is
 - Trade-off: mobile users may need a tap to reach secondary content
 - Check: render at 390: option names on one line; visual QA
@@ -66,8 +67,9 @@ How reference flows adapt across widths when captured: `get_flow`, `search_scree
 ### RX-RD-03 [Required] Safe areas and thumb reach
 
 - Do: Keep content inside the safe areas and the primary action within thumb reach on phones.
+  - On a phone page whose goal is one contact action (chat, call, book), that action stays in a bottom bar once the first button has scrolled out of view, with bottom padding the height of the bar.
 - Do not: Put the main action under the notch or the home indicator.
-- Why: Hidden or hard-to-reach actions stall the task. (Apple HIG layout; Material layout guidance)
+- Why: Hidden or hard-to-reach actions stall the task. (Apple HIG layout; Material layout guidance; owner blind ratings 2026-12-10 (app landing: no sticky install action at 390) and 2026-12-11 (record-shop landing: no sticky contact action at 390; the page with a bottom status and WhatsApp bar scored fit 5))
 - Not when: desktop-only layouts
 - Trade-off: bottom-anchored actions cover content and need scroll padding
 - Check: visual QA
