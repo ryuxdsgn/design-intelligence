@@ -41,6 +41,7 @@ Designs what happens when people act: feedback, confirmation, undo, navigation, 
 ### RX-IX-12 [Required] Every control leads somewhere real
 - Do: Give every link, button, tab, menu item, and form a destination or an effect that exists: a page or section that is there, an action that runs. A control whose target is not built yet is removed, or shown disabled with the reason.
   - An option that promises what comes next ("Isi data kartu di halaman ini") shows it in place when chosen.
+  - A control that acts on an object sits on it or right beside it, or the object itself is the control (tap the record to spin it), not a separate button elsewhere on the page.
 - Do not: Ship navigation to sections that do not exist, buttons that do nothing, or forms that pretend to submit.
 
 ### RX-IX-13 [Required] Each transition means one thing

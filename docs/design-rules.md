@@ -705,8 +705,9 @@ Gate area UX. Covers before, during, result, recovery; feedback, confirmation, n
 
 - Do: Give every link, button, tab, menu item, and form a destination or an effect that exists: a page or section that is there, an action that runs. A control whose target is not built yet is removed, or shown disabled with the reason.
   - An option that promises what comes next ("Isi data kartu di halaman ini") shows it in place when chosen.
+  - A control that acts on an object sits on it or right beside it, or the object itself is the control (tap the record to spin it), not a separate button elsewhere on the page.
 - Do not: Ship navigation to sections that do not exist, buttons that do nothing, or forms that pretend to submit.
-- Why: A dead control breaks trust the moment someone tries it, and it hides what the product really does. (pattern also in anti-slop (MIT) R-24, R-26; NNGroup progressive disclosure (the secondary part appears when asked for); owner blind rating 2026-11-21: a card option promised a form that never appeared; written for RYUX)
+- Why: A dead control breaks trust the moment someone tries it, and it hides what the product really does. (pattern also in anti-slop (MIT) R-24, R-26; NNGroup progressive disclosure (the secondary part appears when asked for); owner blind rating 2026-11-21: a card option promised a form that never appeared; NNGroup direct manipulation; Gestalt proximity; owner blind rating 2026-12-11 (record-shop landing): a "Spin the record" button sat apart from the record it spun; written for RYUX)
 - Check: click every control in the render, and pick every option that promises a next step; review
 - Machine check: `ryux scan` flags in .jsx, .tsx, and .html: a link to "#", "", or javascript: with no click handler, or an empty click handler (onClick={() => {}}); not with spread props, not in a directions preview (directions.html), and in HTML only on a page with no script; once per file (warn); in .jsx, .tsx, and .html: a <button> with a bare disabled (not an expression) and no title or aria-describedby saying why; not with spread props, and in HTML only on a page with no script; once per file (warn)
 
@@ -734,8 +735,9 @@ Gate area UX. Covers before, during, result, recovery; feedback, confirmation, n
 
 - When: the design uses direct manipulation: drag, swipe, pull to refresh, a draggable sheet or card
 - Do: Track the finger from where the element is, keep the release velocity when the user lets go, let the user catch it again mid-animation, resist with a rubber band at the edges, and use one set of spring values across the product.
-- Do not: Jump to a fixed start point when the gesture begins, ignore how fast the user flicked, or lock the element until its animation ends.
-- Why: A gesture that keeps up with the hand feels like moving a real object; one that lags or snaps feels broken. (Apple HIG gestures; pattern also in appllama-app-design-skill (MIT), gestures; written for RYUX)
+  - On the web the drag surface sets user-select: none and a touch-action for its axis, with a grab cursor, so a drag never selects page text or scrolls the page instead.
+- Do not: Let a drag select the text beside it, jump to a fixed start point when the gesture begins, ignore how fast the user flicked, or lock the element until its animation ends.
+- Why: A gesture that keeps up with the hand feels like moving a real object; one that lags or snaps feels broken. (Apple HIG gestures; pattern also in appllama-app-design-skill (MIT), gestures; MDN user-select and touch-action; owner blind rating 2026-12-11 (record-shop landing): dragging the hero record selected the paragraph beside it on desktop; written for RYUX)
 - Check: record the gesture and step through the frames (capabilities/qa.md)
 
 #### RX-IX-16 [Contextual] Haptics as punctuation
@@ -1001,11 +1003,12 @@ Gate area CONTENT. Covers specific copy, action labels, error messages, terminol
 
 - Do: Start a button with a verb and name the result ("Bayar Rp45.000", "Simpan alamat", "Lanjut ke pembayaran"), in about four words or fewer.
   - Make a link meaningful on its own, as if it is the only thing read: specific ("Lihat syarat promo", not "Selengkapnya"), front-loaded, and sincere: the screen it opens is the one it promised.
+  - Labels on a scale, axis, or slider name what its control moves along, nothing else.
   - Front-load headings, list items, and notification titles too: the first two words (about 11 characters) carry the meaning, so a scanning eye that reads only them still knows what the line is about; no stock openers ("Selamat datang di", "Yuk", "Ayo", "Introducing", "Welcome to").
   - Keep a label and the title of the screen or dialog it opens the same words (RX-CD-05).
 - Do not: Use "Submit", "OK", "Klik di sini", "Selengkapnya", or "Get started" when a specific action exists, or a label that promises one thing and opens another ("Lihat detail & pesan" that opens a contact form).
-- Why: Users read the label, not the text around it; a label that breaks its promise costs trust on the next tap. (NNGroup better link labels (4Ss: specific, sincere, substantial, succinct); information scent (Pirolli and Card 1999; NNGroup): people follow the label that seems to lead to their goal; NNGroup UI copy guidance on command names; NNGroup button and link-label guidance; NNGroup First 2 Words: A Signal for the Scanning Eye (Nielsen 2009))
-- Check: audit_copy; read only the first two words of each heading, list item, and link: each still says what it is about
+- Why: Users read the label, not the text around it; a label that breaks its promise costs trust on the next tap. (NNGroup better link labels (4Ss: specific, sincere, substantial, succinct); information scent (Pirolli and Card 1999; NNGroup): people follow the label that seems to lead to their goal; NNGroup UI copy guidance on command names; NNGroup button and link-label guidance; NNGroup First 2 Words: A Signal for the Scanning Eye (Nielsen 2009); owner blind rating 2026-12-11 (record-shop landing): a 1970s–1990s axis above genre dividers read as a timeline the control was not)
+- Check: audit_copy; read only the first two words of each heading, list item, and link: each still says what it is about; read each scale's labels against what its control moves
 - Machine check: `ryux scan` flags a link or button whose whole text is generic (Selengkapnya, Klik di sini, Learn more, Read more, Click here, Submit), with no information scent (warn); a heading that opens with a stock phrase (Selamat datang di, Yuk, Ayo, Welcome to, Introducing), so its first two words carry no meaning (warn)
 
 #### RX-CD-13 [Required] Empty states teach and lead
@@ -1014,8 +1017,9 @@ Gate area CONTENT. Covers specific copy, action labels, error messages, terminol
 - Do: Show an empty state only after loading has finished, and say plainly that nothing is here yet.
   - Tell the user what will appear here and how to fill it, in brief, explicit steps ("Simpan tempat favorit dengan ikon hati, nanti muncul di sini").
   - Give one direct action that starts that task, and keep a no-results state apart from a first-use state: name the active filters and offer to clear them.
+  - A panel that fills only after a choice holds one prompt line until then, not the height of its filled state.
 - Do not: Leave the area blank, show "Belum ada data" alone, flash an empty state while data is still loading, or describe what to do without how.
-- Why: An empty area is the moment users learn what a feature is for; a premature or bare message reads as broken. (NNGroup designing empty states in complex applications (system status, learning cues, direct pathways))
+- Why: An empty area is the moment users learn what a feature is for; a premature or bare message reads as broken. (NNGroup designing empty states in complex applications (system status, learning cues, direct pathways); owner blind rating 2026-12-11 (record-shop landing): an empty "Pick a section" box held a large blank before any choice)
 - Trade-off: each empty state needs its own copy and action
 - Check: review; the view × state matrix (RX-EC-01)
 
@@ -1888,8 +1892,9 @@ Gate area RESPONSIVE. Covers prioritize, simplify, reorganize; tables, overlays,
 
 - Do: As space shrinks, decide what matters most, simplify what remains, then reorganize: stack, collapse, or move secondary content behind a control. Keep text size.
   - On a phone a row's name keeps its line: a side value (a fee, a badge) moves under the name before the name wraps ("BCA Virtual / Account" beside "+Rp4.000").
+  - A row that scrolls sideways shows that it does: the next item is cut at the edge, or arrows or a count sit beside it.
 - Do not: Squeeze the desktop layout into a smaller viewport.
-- Why: Shrinking keeps the layout and loses the reader. (WCAG 2.2 SC 1.4.10; responsive design practice; owner blind rating 2026-11-21: payment names wrapped to two lines at 390 in two runs)
+- Why: Shrinking keeps the layout and loses the reader. (WCAG 2.2 SC 1.4.10; responsive design practice; owner blind rating 2026-11-21: payment names wrapped to two lines at 390 in two runs; owner blind rating 2026-12-11 (record-shop landing): record sleeves ran off the right edge at 390 with no sign they scroll)
 - Not when: the content is already simple enough to stack as is
 - Trade-off: mobile users may need a tap to reach secondary content
 - Check: render at 390: option names on one line; visual QA
@@ -1898,8 +1903,9 @@ Gate area RESPONSIVE. Covers prioritize, simplify, reorganize; tables, overlays,
 #### RX-RD-03 [Required] Safe areas and thumb reach
 
 - Do: Keep content inside the safe areas and the primary action within thumb reach on phones.
+  - On a phone page whose goal is one contact action (chat, call, book), that action stays in a bottom bar once the first button has scrolled out of view, with bottom padding the height of the bar.
 - Do not: Put the main action under the notch or the home indicator.
-- Why: Hidden or hard-to-reach actions stall the task. (Apple HIG layout; Material layout guidance)
+- Why: Hidden or hard-to-reach actions stall the task. (Apple HIG layout; Material layout guidance; owner blind ratings 2026-12-10 (app landing: no sticky install action at 390) and 2026-12-11 (record-shop landing: no sticky contact action at 390; the page with a bottom status and WhatsApp bar scored fit 5))
 - Not when: desktop-only layouts
 - Trade-off: bottom-anchored actions cover content and need scroll padding
 - Check: visual QA

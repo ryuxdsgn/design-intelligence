@@ -149,8 +149,9 @@ How local apps handle the same action and its states, and local payment patterns
 
 - Do: Give every link, button, tab, menu item, and form a destination or an effect that exists: a page or section that is there, an action that runs. A control whose target is not built yet is removed, or shown disabled with the reason.
   - An option that promises what comes next ("Isi data kartu di halaman ini") shows it in place when chosen.
+  - A control that acts on an object sits on it or right beside it, or the object itself is the control (tap the record to spin it), not a separate button elsewhere on the page.
 - Do not: Ship navigation to sections that do not exist, buttons that do nothing, or forms that pretend to submit.
-- Why: A dead control breaks trust the moment someone tries it, and it hides what the product really does. (pattern also in anti-slop (MIT) R-24, R-26; NNGroup progressive disclosure (the secondary part appears when asked for); owner blind rating 2026-11-21: a card option promised a form that never appeared; written for RYUX)
+- Why: A dead control breaks trust the moment someone tries it, and it hides what the product really does. (pattern also in anti-slop (MIT) R-24, R-26; NNGroup progressive disclosure (the secondary part appears when asked for); owner blind rating 2026-11-21: a card option promised a form that never appeared; NNGroup direct manipulation; Gestalt proximity; owner blind rating 2026-12-11 (record-shop landing): a "Spin the record" button sat apart from the record it spun; written for RYUX)
 - Check: click every control in the render, and pick every option that promises a next step; review
 - Machine check: `ryux scan` flags in .jsx, .tsx, and .html: a link to "#", "", or javascript: with no click handler, or an empty click handler (onClick={() => {}}); not with spread props, not in a directions preview (directions.html), and in HTML only on a page with no script; once per file (warn); in .jsx, .tsx, and .html: a <button> with a bare disabled (not an expression) and no title or aria-describedby saying why; not with spread props, and in HTML only on a page with no script; once per file (warn)
 
@@ -178,8 +179,9 @@ How local apps handle the same action and its states, and local payment patterns
 
 - When: the design uses direct manipulation: drag, swipe, pull to refresh, a draggable sheet or card
 - Do: Track the finger from where the element is, keep the release velocity when the user lets go, let the user catch it again mid-animation, resist with a rubber band at the edges, and use one set of spring values across the product.
-- Do not: Jump to a fixed start point when the gesture begins, ignore how fast the user flicked, or lock the element until its animation ends.
-- Why: A gesture that keeps up with the hand feels like moving a real object; one that lags or snaps feels broken. (Apple HIG gestures; pattern also in appllama-app-design-skill (MIT), gestures; written for RYUX)
+  - On the web the drag surface sets user-select: none and a touch-action for its axis, with a grab cursor, so a drag never selects page text or scrolls the page instead.
+- Do not: Let a drag select the text beside it, jump to a fixed start point when the gesture begins, ignore how fast the user flicked, or lock the element until its animation ends.
+- Why: A gesture that keeps up with the hand feels like moving a real object; one that lags or snaps feels broken. (Apple HIG gestures; pattern also in appllama-app-design-skill (MIT), gestures; MDN user-select and touch-action; owner blind rating 2026-12-11 (record-shop landing): dragging the hero record selected the paragraph beside it on desktop; written for RYUX)
 - Check: record the gesture and step through the frames (capabilities/qa.md)
 
 ### RX-IX-16 [Contextual] Haptics as punctuation

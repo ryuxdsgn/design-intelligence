@@ -30,6 +30,7 @@ Writes interface copy that is specific and human: action labels, error messages,
 ### RX-CD-12 [Required] Labels say what happens
 - Do: Start a button with a verb and name the result ("Bayar Rp45.000", "Simpan alamat", "Lanjut ke pembayaran"), in about four words or fewer.
   - Make a link meaningful on its own, as if it is the only thing read: specific ("Lihat syarat promo", not "Selengkapnya"), front-loaded, and sincere: the screen it opens is the one it promised.
+  - Labels on a scale, axis, or slider name what its control moves along, nothing else.
   - Front-load headings, list items, and notification titles too: the first two words (about 11 characters) carry the meaning, so a scanning eye that reads only them still knows what the line is about; no stock openers ("Selamat datang di", "Yuk", "Ayo", "Introducing", "Welcome to").
   - Keep a label and the title of the screen or dialog it opens the same words (RX-CD-05).
 - Do not: Use "Submit", "OK", "Klik di sini", "Selengkapnya", or "Get started" when a specific action exists, or a label that promises one thing and opens another ("Lihat detail & pesan" that opens a contact form).
@@ -38,6 +39,7 @@ Writes interface copy that is specific and human: action labels, error messages,
 - Do: Show an empty state only after loading has finished, and say plainly that nothing is here yet.
   - Tell the user what will appear here and how to fill it, in brief, explicit steps ("Simpan tempat favorit dengan ikon hati, nanti muncul di sini").
   - Give one direct action that starts that task, and keep a no-results state apart from a first-use state: name the active filters and offer to clear them.
+  - A panel that fills only after a choice holds one prompt line until then, not the height of its filled state.
 - Do not: Leave the area blank, show "Belum ada data" alone, flash an empty state while data is still loading, or describe what to do without how.
 
 ### RX-CD-14 [Contextual] Notifications and permission requests earn their place: Make each notification self-sufficient: what happened, what the user needs to do, and when ("Paketmu tiba besok, 10.00–12.00"), understandable without opening the app.
