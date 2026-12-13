@@ -3,6 +3,7 @@ dist
 .DS_Store
 .env
 .env.*
+.dev.vars
 
 # Agent instructions (kept local)
 CLAUDE.md
