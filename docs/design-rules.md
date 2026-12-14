@@ -42,6 +42,7 @@ framework (questions, decision trees, templates) followed by its rules.
 | `SKILL.md` | the router: entry points, how RYUX works, levels, Hard Gates, task table, Delivery Gate | |
 | `capabilities/analyze.md` | Analyze: inventory of an existing interface | |
 | `capabilities/analyze-research.md` | Analyze: raw research to themes, findings, and design implications | |
+| `capabilities/analyze-discovery.md` | Analyze: map a problem and pick the frameworks it needs, before any solution | |
 | `capabilities/design.md` | Design: create or improve UI and UX without code | |
 | `capabilities/design-direction.md` | Design, stage 1: choose a direction, read only when none is set | |
 | `capabilities/design-deliver.md` | Design, stage 6: verify and deliver, read when the screens are built | |
@@ -215,13 +216,13 @@ line below for its exact source.
 <!-- provenance:start -->
 | Source cited | Rules citing it | Rules citing only this |
 | --- | --- | --- |
-| Public standard or research | 108 | 65 |
+| Public standard or research | 109 | 66 |
 | Industry practice | 28 | 6 |
 | Observed in a RYUX run | 18 | 7 |
 | Pattern also in another MIT ruleset (text written for RYUX) | 4 | 2 |
 | RYUX principle, taxonomy, or review | 77 | 22 |
 
-All 165 rules cite a source; 63 cite more than one kind, so the "Rules citing it" column adds up to more than 165.
+All 166 rules cite a source; 63 cite more than one kind, so the "Rules citing it" column adds up to more than 166.
 <!-- provenance:end -->
 
 ## Rules
@@ -229,7 +230,7 @@ All 165 rules cite a source; 63 cite more than one kind, so the "Rules citing it
 Generated from `packages/cli/src/content.ts` by `pnpm sync:skills`. Edit the rules there, not here.
 
 <!-- rules:start -->
-165 rules across 15 modules: 69 Required, 41 Preferred, 55 Contextual; 19 Hard Gates and 14 Quality Locks.
+166 rules across 15 modules: 70 Required, 41 Preferred, 55 Contextual; 19 Hard Gates and 14 Quality Locks.
 
 ### Product thinking (RX-PR) · `knowledge/product.md`
 
@@ -607,6 +608,17 @@ Gate area UX. Covers information architecture, navigation, flows, grouping, disc
 - Why: Raw data describes problems and rarely says what to build; a synthesis that reaches past its data becomes a confident decision nobody can trace, and a design made from it carries the error. (NNGroup thematic analysis (Rosala 2022: gather, read all, code, theme, return, test the themes against the data); NNGroup affinity diagramming (Krause and Pernice 2024: write apart, cluster, prioritise into actions); NNGroup, Can AI Generate Good Designs from Raw User Data? (Chan and Banawa 2026: designs from synthesized findings scored 77.9% against 69.5% from raw comments, with a researcher deciding the findings); owner request 2026-11-25 (co-creation, feedback, in-depth interviews, usability tests); written for RYUX)
 - Trade-off: a checked synthesis takes longer than a summary; the check counts, it does not judge what a theme means
 - Check: `ryux synthesize check synthesis.md`: every quote word for word in that participant's file, every n of N counted right, no one outside the Data table, every theme with a support line
+
+#### RX-UX-22 [Required] Discovery frames the problem before any solution
+
+- When: asked to find or frame a problem (discovery, why people drop off, what is wrong), or a brief names a solution without the problem it solves
+- Do: Follow capabilities/analyze-discovery.md: a problem statement first (one problem, no solution), questions, assumptions, and facts kept apart, the job map (RX-PR-01), a map only for what is still unknown, with its trigger, and pain points ranked by level on job steps.
+  - No data means research questions, not findings.
+  - End with the problem statement rewritten with its evidence and one to three How Might We that name no solution, or a reason not to go on.
+- Do not: Start from the solution in the brief; run every map by habit; write an assumption as a finding.
+- Why: A team that starts from a solution often solves a problem that does not matter; a stated problem with evidence lets design aim at the cause, not the symptom. (NNGroup: Discovery (Double Diamond: discover, define), Problem Statements, Tracking Questions, Assumptions and Facts, Why Map in Discovery (ecosystem, chronological, process maps; using them all could be overkill), Three Levels of Pain Points, How Might We Questions, Task Analysis; owner request 2026-12-15 (RYUX Discovery: map the problem and pick the framework it needs); written for RYUX)
+- Trade-off: a framed problem takes a step before any screen; a clear, evidenced brief skips it
+- Check: discovery.md: a problem statement with no solution in it; every assumption with a source or a next research step; every map with its trigger; every pain point with a level, a job step, and an evidence label; one to three How Might We with no named feature, or a reason not to go on
 
 ---
 
