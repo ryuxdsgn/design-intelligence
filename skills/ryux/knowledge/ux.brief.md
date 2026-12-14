@@ -68,8 +68,6 @@ Structures screens and flows so people find their way: information architecture,
 - Do not: Quote from memory or tidy a quote into what they should have said; count a theme by impression; turn one participant into users want X; drop the small cluster or the outlier because it does not fit; write findings or a designer's note the person did not review as if they were decided.
 
 ### RX-UX-22 [Required] Discovery frames the problem before any solution
-- Do: Follow capabilities/analyze-discovery.md: a problem statement first (one problem, no solution), questions, assumptions, and facts kept apart, the job map (RX-PR-01), a map only for what is still unknown, with its trigger, and pain points ranked by level on job steps.
-  - No data means research questions, not findings.
-  - End with the problem statement rewritten with its evidence and one to three How Might We that name no solution, or a reason not to go on.
+- Do: Follow capabilities/analyze-discovery.md: a problem statement first (one problem, no solution), the job map (RX-PR-01), only the maps the unknowns need; end with the statement rewritten with its evidence and one to three How Might We that name no solution, or a reason not to go on.
 - Do not: Start from the solution in the brief; run every map by habit; write an assumption as a finding.
 

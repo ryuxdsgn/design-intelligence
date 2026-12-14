@@ -52,7 +52,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "report.md": 5950,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.md": 29650,
-  "knowledge/ux.md": 52300,
+  "knowledge/ux.md": 52100,
   "knowledge/interaction.md": 22800,
   "knowledge/forms.md": 12100,
   "knowledge/edge-cases.md": 9550,
@@ -71,7 +71,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/unslop.md": 31800,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.brief.md": 10950,
-  "knowledge/ux.brief.md": 13900,
+  "knowledge/ux.brief.md": 13750,
   "knowledge/interaction.brief.md": 8250,
   "knowledge/content.brief.md": 8700,
   "knowledge/ui.brief.md": 6900,

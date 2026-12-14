@@ -612,9 +612,7 @@ Gate area UX. Covers information architecture, navigation, flows, grouping, disc
 #### RX-UX-22 [Required] Discovery frames the problem before any solution
 
 - When: asked to find or frame a problem (discovery, why people drop off, what is wrong), or a brief names a solution without the problem it solves
-- Do: Follow capabilities/analyze-discovery.md: a problem statement first (one problem, no solution), questions, assumptions, and facts kept apart, the job map (RX-PR-01), a map only for what is still unknown, with its trigger, and pain points ranked by level on job steps.
-  - No data means research questions, not findings.
-  - End with the problem statement rewritten with its evidence and one to three How Might We that name no solution, or a reason not to go on.
+- Do: Follow capabilities/analyze-discovery.md: a problem statement first (one problem, no solution), the job map (RX-PR-01), only the maps the unknowns need; end with the statement rewritten with its evidence and one to three How Might We that name no solution, or a reason not to go on.
 - Do not: Start from the solution in the brief; run every map by habit; write an assumption as a finding.
 - Why: A team that starts from a solution often solves a problem that does not matter; a stated problem with evidence lets design aim at the cause, not the symptom. (NNGroup: Discovery (Double Diamond: discover, define), Problem Statements, Tracking Questions, Assumptions and Facts, Why Map in Discovery (ecosystem, chronological, process maps; using them all could be overkill), Three Levels of Pain Points, How Might We Questions, Task Analysis; owner request 2026-12-15 (RYUX Discovery: map the problem and pick the framework it needs); written for RYUX)
 - Trade-off: a framed problem takes a step before any screen; a clear, evidenced brief skips it
