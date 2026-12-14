@@ -119,7 +119,8 @@ How local apps handle the same action and its states, and local payment patterns
 - When: the flow takes a QRIS payment
 - Do: Show the amount and the merchant name before the user scans or confirms, and the paid status afterwards. A payment called QRIS shows the QR code; "approve it in your banking app" with no code is a push or virtual-account flow, not QRIS.
   - When the user pays on the same phone that shows the code, the QR stays on screen with a way to save or share it, and the apps that can pay it are named; a deep link to one app is an addition, not the payment.
-- Do not: Show a QR code without the amount or the merchant, or send a same-phone QRIS payment to "open your banking app" with no QR to scan or save.
+  - Dynamic QRIS waits on its own page: amount, merchant, QR, timer, auto status; expiry offers a new QR.
+- Do not: Show a QR code without the amount or the merchant, send a same-phone QRIS payment to "open your banking app" with no QR to scan or save, or wait in a sheet.
 - Why: Users check who they are paying and how much before they pay. (QRIS standard (Bank Indonesia); ryux reference screens; owner review 2026-11-16 of a secondhand-book flow (Rak, RYUX with #78, OpenCode with DeepSeek, one run): the paying screen said "Open banking app" and showed no QR; owner blind review 2026-11-18 of three Rak flows (secondhand books, Yogyakarta): one flow chose QRIS and then asked the user to approve in a banking app, with no QR shown)
 - Not when: a static QRIS printed for any amount, where the user types the amount; show the merchant name
 - Trade-off: an extra confirmation step before the code

@@ -71,6 +71,7 @@ How reference apps show empty, error, offline, and loading states for this flow:
 - When: the screen depends on network data
 - Do: Keep user input, show cached data with its age, offer retry, and say plainly when the server failed versus the connection.
   - A screen whose figure changes while the person waits (a queue position, a status, a balance) draws the stale state on that screen: a banner above the figure it qualifies, saying since when the data stands ("Sinyal terputus. Data terakhir 09.15"), with retry as a button, not a small text link. A line under the send button, or a banner on the home screen only, does not cover the screen people watch.
+  - A stale figure shrinks and shows its time.
 - Do not: Show an endless spinner, an empty screen, or lose input when the request fails. Put the stale-data notice below the figure it qualifies, or size it as a caption on a screen read outdoors.
 - Why: Connection quality varies a lot between places and moments. (ryux review practice)
 - Check: review

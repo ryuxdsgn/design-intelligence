@@ -180,7 +180,7 @@ UI, UX, copy, and frontend work ends with this report:
 ```
 PATH           quick | standard | deep · the sign in the request
 PRODUCT        PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · evidence Strong | Thin | None · rationale <n> lines, annotations <n> | none · modules read <list>, required not read <list> | none
-UX             PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · pricing: plans <n>, with their own action <n>, free start in the row yes | no | none | no pricing
+UX             PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · job map: steps <n>, groups <n>, off-step <n> (RX-UX-01) | n/a · pricing: plans <n>, with their own action <n>, free start in the row yes | no | none | no pricing
 CONTENT        PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · open rules on screen <tagged>/<shown> | none
 UI             PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · point of view: <concept> | task UI, signature: <signature> · directions shown <n> | skipped: <reason> (RX-UI-26), draw seed <seed>, surface kept | replaced: <reason> | none: <reason> · concept sections <n>/<total>, devices <n>, focal subjects <n>/<sections>, carrier <kind>, made assets <n>/<planned>, content art <n>/<items> generated | stand-in | none (anything not generated is stand-in: drawn, vector, typographic; stand-in fails UI when an image tool was available or never searched for), product proof photo | render | drawn (fails UI when the product makes images) | none · illustration style: <where written> | none
 DESIGN SYSTEM  PASS | FAIL | NOT VERIFIED | N/A  · one-line reason · icon strokes <n>, icon colours <n> (<unbound> unbound), uneven sets <n>, missing variants <n> (<n> not written off), sets without a smallest-width example <n> · library instances <n>, new local <n> (marked <n>), redrawn <n> | not drawn
@@ -215,13 +215,13 @@ line below for its exact source.
 <!-- provenance:start -->
 | Source cited | Rules citing it | Rules citing only this |
 | --- | --- | --- |
-| Public standard or research | 108 | 66 |
+| Public standard or research | 108 | 65 |
 | Industry practice | 28 | 6 |
 | Observed in a RYUX run | 18 | 7 |
 | Pattern also in another MIT ruleset (text written for RYUX) | 4 | 2 |
-| RYUX principle, taxonomy, or review | 76 | 22 |
+| RYUX principle, taxonomy, or review | 77 | 22 |
 
-All 165 rules cite a source; 62 cite more than one kind, so the "Rules citing it" column adds up to more than 165.
+All 165 rules cite a source; 63 cite more than one kind, so the "Rules citing it" column adds up to more than 165.
 <!-- provenance:end -->
 
 ## Rules
@@ -237,7 +237,8 @@ Gate area PRODUCT. Covers user, task, goal, primary action, constraints, assumpt
 
 #### RX-PR-01 [Required] State the context first
 
-- Do: Before designing, write down the user, their task, the business goal, the design intent (what the user must understand, feel, and do), the information that matters, the primary action, the constraints, and what success looks like.
+- Do: Before designing, write down the job map, then the business goal, the design intent (what the user must understand, feel, and do), the primary action, and the constraints. The job map: the job (who, in what situation, the outcome they hire the product for, its functional and emotional success); the steps in their order, ending with done; the content (objects, what people read and do on each, labels in their words, the form other apps taught them).
+  - Each step is a group with one topic, in that order; a field sits where it is decided (delivery time with the order, not with payment); common option first, smart defaults; done drops stale instructions and offers the next step and a problem report.
   - Take what the prompt and DESIGN.md already give.
   - Ask only when a missing answer materially affects the user flow, what the product can do, or whether the content is correct, or when neither the prompt nor DESIGN.md sets the UI or motion direction: at most three questions in one message, most consequential first, none when the context is complete. Count as material any number the screen shows or depends on: a minimum or maximum amount, a credit limit, a balance cap, a deadline or expiry, a processing or verification time, a fee. One that does not fit in the three questions keeps its place on screen as a labelled sample value (RX-AS-03) and goes in the assumptions as open: never drop it from the screen, and never show it as a decided fact. A new product or a new look runs Product Discovery first (RX-PR-13).
   - Otherwise make the smallest reasonable assumption, write it down, and continue.
@@ -389,9 +390,9 @@ Gate area UX. Covers information architecture, navigation, flows, grouping, disc
 
 #### RX-UX-01 [Required] Structure from the user's goal
 
-- Do: Choose the information architecture and pattern from what users come to do and how they look for it. Keep together what the user checks together, and show each fact once.
+- Do: Choose the information architecture and pattern from what users come to do and how they look for it: job map first (knowledge/product.md), a group per step. Keep together what the user checks together, and show each fact once.
 - Do not: Apply a stock SaaS layout (sidebar, KPI cards, table) because it is familiar, or show the same fact twice on one screen (the merchant or the amount in the summary and again in a row, the balance in the header and in a card).
-- Why: The right structure depends on the task; a template answers a different question. A repeated fact costs reading time and leaves the user to wonder which one is right. (NNGroup information architecture research; Gestalt proximity and common region (Palmer 1992): items close together or in one container read as one group; ryux four-problems blind rating, rater 1 (product designer), 2026-10-16: repeated facts were a reason not to ship; Pareto principle (Juran, after Pareto): a few tasks carry most of the use, so they get the structure first; uniform connectedness (Palmer and Rock 1994): elements joined by a line or a shared fill read as related)
+- Why: The right structure depends on the task; a template answers a different question. A repeated fact costs reading time and leaves the user to wonder which one is right. (NNGroup IA research (IA vs. Navigation, Mental Models, JTBD, forms); owner review 2026-12-15 (Galonku); Gestalt proximity and common region (Palmer 1992): items close together or in one container read as one group; ryux four-problems blind rating, rater 1 (product designer), 2026-10-16: repeated facts were a reason not to ship; Pareto principle (Juran, after Pareto): a few tasks carry most of the use, so they get the structure first; uniform connectedness (Palmer and Rock 1994): elements joined by a line or a shared fill read as related)
 - Not when: the product already has an established structure users rely on; change it only with evidence
 - Trade-off: a less familiar layout can cost users a moment of learning
 - Check: review
@@ -675,7 +676,8 @@ Gate area UX. Covers before, during, result, recovery; feedback, confirmation, n
 - When: the flow takes a QRIS payment
 - Do: Show the amount and the merchant name before the user scans or confirms, and the paid status afterwards. A payment called QRIS shows the QR code; "approve it in your banking app" with no code is a push or virtual-account flow, not QRIS.
   - When the user pays on the same phone that shows the code, the QR stays on screen with a way to save or share it, and the apps that can pay it are named; a deep link to one app is an addition, not the payment.
-- Do not: Show a QR code without the amount or the merchant, or send a same-phone QRIS payment to "open your banking app" with no QR to scan or save.
+  - Dynamic QRIS waits on its own page: amount, merchant, QR, timer, auto status; expiry offers a new QR.
+- Do not: Show a QR code without the amount or the merchant, send a same-phone QRIS payment to "open your banking app" with no QR to scan or save, or wait in a sheet.
 - Why: Users check who they are paying and how much before they pay. (QRIS standard (Bank Indonesia); ryux reference screens; owner review 2026-11-16 of a secondhand-book flow (Rak, RYUX with #78, OpenCode with DeepSeek, one run): the paying screen said "Open banking app" and showed no QR; owner blind review 2026-11-18 of three Rak flows (secondhand books, Yogyakarta): one flow chose QRIS and then asked the user to approve in a banking app, with no QR shown)
 - Not when: a static QRIS printed for any amount, where the user types the amount; show the merchant name
 - Trade-off: an extra confirmation step before the code
@@ -888,6 +890,7 @@ Gate area EDGE CASES. Covers data, form, network, permission, and system states 
 - When: the screen depends on network data
 - Do: Keep user input, show cached data with its age, offer retry, and say plainly when the server failed versus the connection.
   - A screen whose figure changes while the person waits (a queue position, a status, a balance) draws the stale state on that screen: a banner above the figure it qualifies, saying since when the data stands ("Sinyal terputus. Data terakhir 09.15"), with retry as a button, not a small text link. A line under the send button, or a banner on the home screen only, does not cover the screen people watch.
+  - A stale figure shrinks and shows its time.
 - Do not: Show an endless spinner, an empty screen, or lose input when the request fails. Put the stale-data notice below the figure it qualifies, or size it as a caption on a screen read outdoors.
 - Why: Connection quality varies a lot between places and moments. (ryux review practice)
 - Check: review

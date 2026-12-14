@@ -924,8 +924,8 @@ const CROSS_REFERENCES = {
   "capabilities/design-direction.md": ["RX-UI-26", "RX-UI-31"],
   "capabilities/design-deliver.md": ["RX-AS-03", "RX-UI-15"],
   "capabilities/design-md.md": ["RX-AS-03", "RX-DS-13", "RX-DS-14", "RX-IX-05", "RX-PR-02", "RX-PR-12", "RX-PR-14", "RX-UI-17"],
-  "capabilities/build.md": ["RX-A11Y-08", "RX-AS-10", "RX-AS-11", "RX-PR-02", "RX-PR-14", "RX-UX-12", "RX-UX-20"],
-  "capabilities/gate.md": ["RX-EC-01", "RX-UI-26"],
+  "capabilities/build.md": ["RX-A11Y-08", "RX-AS-10", "RX-AS-11", "RX-UX-12", "RX-UX-20"],
+  "capabilities/gate.md": ["RX-EC-01", "RX-UI-26", "RX-UX-01"],
   "capabilities/qa.md": ["RX-A11Y-08", "RX-IX-15", "RX-PR-02", "RX-RD-01", "RX-UI-11"],
 };
 

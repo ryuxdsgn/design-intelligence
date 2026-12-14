@@ -63,8 +63,7 @@ The six stages of the core workflow (SKILL.md), as Design runs them.
    with a visual direction, ui and unslop as well. The rules shape the first idea, not only the
    review of it. capabilities/design-deliver.md is not one of them: open it at stage 6, once the screens are
    built (read now, it rides along in every later call and is gone from mind by the gate).
-2. **Frame.** Name the primary task, the flow, the one thing that must be seen first, and the
-   primary action. On a page read top to bottom (a landing page, onboarding), write the visitor's
+2. **Frame.** Job map first (knowledge/product.md), then the primary task, the flow, what must be seen first, and the primary action. On a page read top to bottom (a landing page, onboarding), write the visitor's
    questions in order first: they are the sections and their order (RX-UX-13). When the answer that
    decides is a number nobody confirmed (the minimum buy, a price), the page answers without a number
    and the handoff asks for it first. A quantity in a unit the visitor does not count in (grams of
