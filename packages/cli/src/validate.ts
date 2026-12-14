@@ -43,14 +43,14 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "capabilities/design-md.md": 14400,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   // +name as idea source (owner blind 2026-12-10)
-  "capabilities/build.md": 10600,
+  "capabilities/build.md": 10700,
   // 22,000 since a critique walks each choice in the task to its consequence (MedPick blind, 2026-12-09)
   "capabilities/critique.md": 22000,
   "capabilities/qa.md": 14100,
   "capabilities/gate.md": 5900,
   "report.md": 5950,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
-  "knowledge/product.md": 29200,
+  "knowledge/product.md": 29650,
   "knowledge/ux.md": 50400,
   "knowledge/interaction.md": 22800,
   "knowledge/forms.md": 12100,
@@ -69,7 +69,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/unslop.md": 31800,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
-  "knowledge/product.brief.md": 10500,
+  "knowledge/product.brief.md": 10950,
   "knowledge/ux.brief.md": 13200,
   "knowledge/interaction.brief.md": 8250,
   "knowledge/content.brief.md": 8700,

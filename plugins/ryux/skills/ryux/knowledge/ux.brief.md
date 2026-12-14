@@ -5,7 +5,7 @@ Structures screens and flows so people find their way: information architecture,
 > Brief of `knowledge/ux.md` for the Quick and Standard paths: Required rules with their Do and Do not in full; every other rule as one line. For the reason, the exceptions, or the full text of a rule, open `knowledge/ux.md` and search its ID.
 
 ### RX-UX-01 [Required] Structure from the user's goal
-- Do: Choose the information architecture and pattern from what users come to do and how they look for it. Keep together what the user checks together, and show each fact once.
+- Do: Choose the information architecture and pattern from what users come to do and how they look for it: job map first (knowledge/product.md), a group per step. Keep together what the user checks together, and show each fact once.
 - Do not: Apply a stock SaaS layout (sidebar, KPI cards, table) because it is familiar, or show the same fact twice on one screen (the merchant or the amount in the summary and again in a row, the balance in the header and in a card).
 
 ### RX-UX-02 [Preferred] Where am I, what's left, how do I leave: Give each screen a clear title and keep a back or cancel path visible;
