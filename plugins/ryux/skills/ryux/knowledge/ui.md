@@ -265,17 +265,18 @@ A design direction from comparable screens: `extract_design_direction` (patterns
 
 ### RX-UI-20 [Preferred] An icon means one thing, and says it
 
-- When: the design uses icons for actions, navigation, or status
+- When: the design uses icons for actions, navigation, or status, or shows a list people pick from by kind
 - Do: Pick each icon for the action or concept it stands for, not for its look.
   - One icon, one meaning across the product: no icon for two actions, no two icons for one action.
   - Pair the icon with a text label unless it is one of the few users know without one in this context (search, close, back, menu, home). Keep the label in a tab bar, on uncommon actions, and on destructive ones.
   - Tell look-alikes apart by what they do: back leaves the screen, close dismisses a sheet or modal; delete removes, cancel stops.
   - Use the platform's icon for platform actions (share differs on iOS and Android).
+  - A list people pick from by kind (services, problems, categories) gives each item one icon or small drawing from one set, beside its label, so the eye finds the item without reading every line; the label stays.
 - Do not: Choose an icon because it looks good, reuse one icon for two meanings, or ship an icon-only control whose meaning users have to guess.
-- Why: Few icons are recognised without a label; an ambiguous icon costs more than a word, and an icon whose meaning changes breaks what users learned. (NNGroup icon usability; Nielsen heuristic 4 (consistency and standards); Apple HIG and Material iconography; Prägnanz (Gestalt; Wertheimer 1923): people read the simplest shape a figure allows, so a simple silhouette is recognised first)
+- Why: Few icons are recognised without a label; an ambiguous icon costs more than a word, and an icon whose meaning changes breaks what users learned. (NNGroup icon usability; Nielsen heuristic 4 (consistency and standards); Apple HIG and Material iconography; Prägnanz (Gestalt; Wertheimer 1923); owner blind rating 2026-12-15 (AC home service, 4 versions): the service list with an icon per service read fastest (heuristic 6, recognition rather than recall): people read the simplest shape a figure allows, so a simple silhouette is recognised first)
 - Not when: a dense expert tool whose users learn the set; then a tooltip plus an accessible name
 - Trade-off: labels take space, especially in toolbars and tab bars
-- Check: review: list each icon with its meaning and flag duplicates; heuristic_eval H-04
+- Check: review: a pick-by-kind list has one icon per item from one set; list each icon with its meaning and flag duplicates; heuristic_eval H-04
 
 ### RX-UI-35 [Contextual] Translucent surfaces stay readable
 
@@ -296,11 +297,12 @@ A design direction from comparable screens: `extract_design_direction` (patterns
 - Do: Mark the selected option as a state: a check or radio mark, a stroke, and a tint of the action colour, with the label still dark on it; keep the solid action fill for buttons only. The tint is the action colour lightened, or a palette role; never a hue the palette does not have.
   - Selected, unselected, and unavailable read apart in greyscale, and unavailable says why in words (RX-A11Y-06: not colour alone).
   - Name the state once in the component (selected: true or false) so every option set on every screen marks it the same way (RX-DS-02).
+  - Only the checked option carries the selected look: draw it from the control state (input:checked, aria-checked, aria-selected), never from a class set by hand, so a second option cannot look chosen while it is not.
 - Do not: Fill the selected chip or slot with the primary button's solid colour and white text, so it reads as a second button next to the real one; or mark a done list item with a strike-through alone, which reads as cancelled: a done item shows a check and a word (sudah dibeli).
-- Why: A shape filled like the primary button signals an action; when a choice looks the same, people hesitate over which control commits and the screen seems to have two primary actions. (NNGroup signifiers; Nielsen heuristic 4 (consistency and standards); Gestalt similarity: what looks alike is read as alike; Material filter and choice chips (selected shown with a check and a tonal fill); RX-PR-03; written for RYUX; owner blind review 2026-11-18 of three Rak flows (secondhand books, Yogyakarta): a selected chip in a lavender the palette did not have)
+- Why: A shape filled like the primary button signals an action; when a choice looks the same, people hesitate over which control commits and the screen seems to have two primary actions. (NNGroup signifiers; Nielsen heuristic 4 (consistency and standards); Gestalt similarity: what looks alike is read as alike; Material filter and choice chips (selected shown with a check and a tonal fill); RX-PR-03; written for RYUX; owner blind review 2026-11-18 of three Rak flows (secondhand books, Yogyakarta): a selected chip in a lavender the palette did not have; owner blind rating 2026-12-15 (AC home service): two payment cards looked selected while a third was the checked one)
 - Not when: a segmented control or tab bar, whose filled segment is the platform's own selected state
 - Trade-off: a tinted selection is quieter than a solid fill; the mark and the stroke must carry it
-- Check: render the option set with one selected next to the primary button, in greyscale: the selected option and the button do not share fill, text colour, and shape; a row that looks like options with one chosen is a real control, or plain text: `ryux scan <url>` warns on one with no control in it (owner H3 notes, 2026-11-25: day rows on two of five pages read as pickers)
+- Check: render the option set and count the options that look selected: exactly the checked ones; render it with one selected next to the primary button, in greyscale: the selected option and the button do not share fill, text colour, and shape; a row that looks like options with one chosen is a real control, or plain text: `ryux scan <url>` warns on one with no control in it (owner H3 notes, 2026-11-25: day rows on two of five pages read as pickers)
 - Measured: `ryux scan <url>` flags a row that looks like a picker and is not one: three or more boxes side by side, one filled as if chosen, and no control in any of them (warn)
 
 ### RX-UI-37 [Preferred] The step indicator stays quiet
