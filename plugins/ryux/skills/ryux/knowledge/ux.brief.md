@@ -67,3 +67,7 @@ Structures screens and flows so people find their way: information architecture,
   - Run `ryux synthesize check` before handing it over; a person decides which findings and recommendations stand.
 - Do not: Quote from memory or tidy a quote into what they should have said; count a theme by impression; turn one participant into users want X; drop the small cluster or the outlier because it does not fit; write findings or a designer's note the person did not review as if they were decided.
 
+### RX-UX-22 [Required] Discovery frames the problem before any solution
+- Do: Follow capabilities/analyze-discovery.md: a problem statement first (one problem, no solution), the job map (RX-PR-01), only the maps the unknowns need; end with the statement rewritten with its evidence and one to three How Might We that name no solution, or a reason not to go on.
+- Do not: Start from the solution in the brief; run every map by habit; write an assumption as a finding.
+

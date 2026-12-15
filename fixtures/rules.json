@@ -145,6 +145,11 @@
   "title": "A synthesis stands on its raw data"
  },
  {
+  "id": "RX-UX-22",
+  "level": "required",
+  "title": "Discovery frames the problem before any solution"
+ },
+ {
   "id": "RX-IX-01",
   "level": "required",
   "title": "Before, during, result, recovery"

@@ -508,6 +508,18 @@ export const RULES: Rule[] = [
       tradeoff: "a checked synthesis takes longer than a summary; the check counts, it does not judge what a theme means",
       check: "`ryux synthesize check synthesis.md`: every quote word for word in that participant's file, every n of N counted right, no one outside the Data table, every theme with a support line",
     },
+    {
+      num: 22,
+      title: "Discovery frames the problem before any solution",
+      level: "required",
+      when: "asked to find or frame a problem (discovery, why people drop off, what is wrong), or a brief names a solution without the problem it solves",
+      do: "Follow capabilities/analyze-discovery.md: a problem statement first (one problem, no solution), the job map (RX-PR-01), only the maps the unknowns need; end with the statement rewritten with its evidence and one to three How Might We that name no solution, or a reason not to go on.",
+      dont: "Start from the solution in the brief; run every map by habit; write an assumption as a finding.",
+      why: "A team that starts from a solution often solves a problem that does not matter; a stated problem with evidence lets design aim at the cause, not the symptom.",
+      basis: "NNGroup: Discovery (Double Diamond: discover, define), Problem Statements, Tracking Questions, Assumptions and Facts, Why Map in Discovery (ecosystem, chronological, process maps; using them all could be overkill), Three Levels of Pain Points, How Might We Questions, Task Analysis; owner request 2026-12-15 (RYUX Discovery: map the problem and pick the framework it needs); written for RYUX",
+      tradeoff: "a framed problem takes a step before any screen; a clear, evidenced brief skips it",
+      check: "discovery.md: a problem statement with no solution in it; every assumption with a source or a next research step; every map with its trigger; every pain point with a level, a job step, and an evidence label; one to three How Might We with no named feature, or a reason not to go on",
+    },
   ]),
 
   ...skill("interaction", [

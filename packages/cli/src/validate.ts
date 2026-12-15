@@ -15,7 +15,7 @@ export interface BundleReport {
 export function expectedFiles(): string[] {
   return [
     "SKILL.md",
-    ...["analyze", "analyze-research", "design", "design-direction", "design-deliver", "design-md", "build", "critique", "qa", "gate"].map((c) => `capabilities/${c}.md`),
+    ...["analyze", "analyze-research", "analyze-discovery", "design", "design-direction", "design-deliver", "design-md", "build", "critique", "qa", "gate"].map((c) => `capabilities/${c}.md`),
     ...SKILLS.filter((s) => s.id !== "visual-qa").map((s) => `knowledge/${s.id}.md`),
     ...BRIEFED.map((id) => `knowledge/${id}.brief.md`),
     ...COMPONENT_CATALOG.map((c) => `knowledge/design-system/${c.id}.md`),
@@ -36,6 +36,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "SKILL.md": 19700,
   "capabilities/analyze.md": 9400,
   "capabilities/analyze-research.md": 5300,
+  "capabilities/analyze-discovery.md": 4400,
   // +RYUX frame for options pages (owner 2026-12-10); the test ceiling stays 29,000
   "capabilities/design.md": 28990,
   "capabilities/design-direction.md": 6400,
@@ -51,7 +52,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "report.md": 5950,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.md": 29650,
-  "knowledge/ux.md": 50400,
+  "knowledge/ux.md": 52100,
   "knowledge/interaction.md": 22800,
   "knowledge/forms.md": 12100,
   "knowledge/edge-cases.md": 9550,
@@ -70,7 +71,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/unslop.md": 31800,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.brief.md": 10950,
-  "knowledge/ux.brief.md": 13200,
+  "knowledge/ux.brief.md": 13750,
   "knowledge/interaction.brief.md": 8250,
   "knowledge/content.brief.md": 8700,
   "knowledge/ui.brief.md": 6900,

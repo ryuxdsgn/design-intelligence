@@ -919,6 +919,7 @@ test("validation: a module path in prose must exist, and a retired rule ID warns
 // without its module fails, and so does an entry that is no longer needed.
 const CROSS_REFERENCES = {
   "capabilities/analyze.md": ["RX-CD-11", "RX-PR-12"],
+  "capabilities/analyze-discovery.md": ["RX-UX-22"],
   "capabilities/analyze-research.md": ["RX-UX-12", "RX-UX-21"],
   "capabilities/design.md": ["RX-AS-03", "RX-AS-05", "RX-AS-09", "RX-AS-10", "RX-UI-10", "RX-UI-26"],
   "capabilities/design-direction.md": ["RX-UI-26", "RX-UI-31"],
