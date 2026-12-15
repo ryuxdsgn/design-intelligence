@@ -2005,10 +2005,11 @@ Gate area CODE QUALITY. Covers the repo's own stack, semantic elements, one home
 
 - Do: Put logic in the layer the repo already uses: components render, hooks or stores hold state, pure modules hold calculations, formatting, and validation, and one data-access layer talks to the API. Before writing a function, search for an existing one and reuse or extend it.
   - a value that can be computed from props or state is computed while rendering, not copied into state by an effect; state that resets when a prop changes gets a key on the component
-  - make an abstraction when the same logic is needed a second or third time, not for one use; when a shared helper grows a flag or a branch for each caller, inline it back and extract again
+  - abstract when the same logic is needed a second or third time; when a shared helper grows a flag or a branch for each caller, inline it back and extract again
   - a new value list (statuses, options) is the one source; delete the old copies (a badge's if-chain)
-- Do not: Copy logic between components, add a near-duplicate helper, mix API calls or business logic into render code, copy a value into state with an effect, or add a layer, pattern, or retry the repo or task does not need.
-- Why: Logic with one home is changed once and tested once; copies drift apart and ship different behavior. A value copied into state by an effect renders twice and is stale for one frame; an abstraction made for one caller bends with flags for the next. (Clean-code practice; owner review 2026-10-06; react.dev, You Might Not Need an Effect; Sandi Metz, The Wrong Abstraction (2016); messy-repo bench 2026-12-15; GitClear 2025 (vendor study): duplicated blocks rose eightfold in 2024)
+  - handle the errors the code can meet, one message each; add no retry, reload, or recovery action the task did not ask for
+- Do not: Copy logic between components, add a near-duplicate helper, mix API calls or business logic into render code, or add a layer, abstraction, or pattern the repo does not use.
+- Why: Logic with one home is changed once and tested once; copies drift apart and ship different behavior. An effect-copied value is stale for a frame; a one-caller abstraction bends with flags. (Clean-code practice; owner review 2026-10-06; react.dev, You Might Not Need an Effect; Sandi Metz, The Wrong Abstraction (2016); messy-repo bench 2026-12-15; GitClear 2025 (vendor study): duplicated blocks rose eightfold in 2024)
 - Check: scan: an effect whose only work is setting state from a value; review for the rest
 - Machine check: `ryux scan` flags in scripts and components: a useEffect with dependencies whose only work is calling a state setter with a value (setTotal(a + b)), with no fetch, timer, storage, window, document, await, or function in it (warn)
 
