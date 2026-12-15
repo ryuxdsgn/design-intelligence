@@ -693,7 +693,7 @@ export async function figmaAudit(figma, pageName) {
     for (const f of screens) for (const n of [f, ...("findAll" in f ? f.findAll(() => true) : [])]) {
       for (const a of n.annotations || []) { const k = cats.get(a.categoryId) || "uncategorised"; annotations[k] = (annotations[k] || 0) + 1; }
     }
-  } catch (err) { annotations.unreadable = 1; }
+  } catch (err) { annotations.unreadable = 1; void err; }
 
   const fails = findings.filter((f) => f.level === "fail").length;
   const gate = `figma audit (${page.name}): screens ${c.screens} · images ${c.distinctImages} distinct, ${c.imageFills} fills, ${c.reusedImages} reused across screens · contrast fails ${c.contrastFails} (${c.contrastUnknown} over images, not measured) · text cut ${c.cutText}, clipped ${c.clippedText} · targets under 24 ${c.targetsUnder24}, under 44 ${c.targetsUnder44} · overlays with no lift ${c.flatOverlays} · busy buttons with idle label ${c.idleBusyButtons} · unstyled text ${c.unstyledText}, unbound fills ${c.unboundFills}, unbound spacing ${c.unboundSpacing} · built in auto layout ${c.layoutScreens}/${c.screens} screens, loose layers ${c.looseLayers}, layers outside the screens ${c.strayLayers}, effects without a style ${c.rawEffects} · empty bands ${c.emptyBands}, small uppercase labels ${c.capsLabels}, section cards ${c.cards}, text under 12 px ${c.smallText}/${c.texts}, screens with text sizes off a scale ${c.closeSizes}, uneven button rows ${c.unevenRows}, list counts that disagree ${c.listCounts} · breaks across screens ${c.flowBreaks} · annotations ${Object.entries(annotations).map(([k, v]) => `${k} ${v}`).join(", ") || "none"} · ${fails} fail, ${findings.length - fails} warn`;

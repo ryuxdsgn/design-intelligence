@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -38,6 +38,12 @@ test("install copies the CLI into the skill folder, so it runs with node in a fo
   const r = spawnSync("node", [join(bin, "dist/cli/index.js"), "scan", dir, "--json"], { cwd: tmpdir(), encoding: "utf8", env: { ...process.env, RYUX_NO_UPDATE_CHECK: "1" } });
   assert.equal(r.status, 0, r.stderr);
   assert.equal(JSON.parse(r.stdout).files, 1);
+  // A project's own linter reads the skill folder (ESLint 9 does not skip dot folders): the copy must not add findings.
+  const own = ["dist", "wasm"].flatMap((d) => readdirSync(join(bin, d), { recursive: true }).map((f) => join(bin, d, f)));
+  assert.deepEqual(own.filter((f) => f.endsWith(".d.ts")), []);
+  const js = own.filter((f) => f.endsWith(".js")).map((f) => [f, readFileSync(f, "utf8")]);
+  assert.deepEqual(js.filter(([, t]) => /^\s*(\/\/|\/\*)\s*(@ts-nocheck|eslint-disable)/m.test(t)).map(([f]) => f), []);
+  assert.deepEqual(js.filter(([, t]) => /(?<![.\w])require\(/.test(t)).map(([f]) => f), []);
   rmSync(dir, { recursive: true, force: true });
 });
 

@@ -51,7 +51,7 @@ const OVERLAY = /\b(sheet|dialog|modal|toast|snackbar|popover|alert|popup|pop-up
 const FLOATING = /\b(sheet|dialog|modal|toast|snackbar|popover|popup|pop-up|tooltip|menu)\b/i;
 const BAR = /\b(bar|footer|toolbar|tabbar|header|sticky)\b/i;
 const TARGET = /\b(button|btn|cta|chip|tab|toggle|switch|checkbox|radio|seat|link|stepper|icon ?button|back|close)\b/i;
-const STATUS = /\b(status|badge|tag|label|count|state|level|indicator)\b/i; // a chip that shows a state is read, not tapped
+const STATUS = /\b(status|badge|tag|label|count|state|level|indicator)\b/i;
 for (const frame of screens) {
 const nodes = [];
 const walk = (n, alpha, inInstance, ancestors) => {
@@ -66,7 +66,7 @@ walk(ch, a, inInstance || n.type === "INSTANCE", [...ancestors, n]);
 walk(frame, 1, false, []);
 const order = new Map(nodes.map((e, i) => [e.n, i]));
 const names = new Map();
-const variants = new Map(); // an instance's own variant, "State=Disabled", for the contrast exemption
+const variants = new Map();
 for (const e of nodes) {
 if (e.n.type !== "INSTANCE" || typeof e.n.getMainComponentAsync !== "function")
 continue;
@@ -78,7 +78,7 @@ variants.set(e.n, mc.name);
 }
 const nm = (n) => names.get(n) || n.name;
 const PINNED = /\b(bar|footer|toolbar|tabbar|header|sticky|sheet|dialog|modal|toast|snackbar|popover|scrim|backdrop|dim|keyboard|status ?bar|home ?indicator|background|bg)\b/i;
-const CHROME = /\b(keyboard|status ?bar|home ?indicator)\b/i; // system chrome: its insides are not checked
+const CHROME = /\b(keyboard|status ?bar|home ?indicator)\b/i;
 const fbox = box(frame);
 const kids = new Map();
 for (const e of nodes) {
@@ -99,7 +99,7 @@ const free = parent && (parent.type === "GROUP" || (("layoutMode" in parent) && 
 if (!free || PINNED.test(nm(e.n)) || e.ancestors.some((a) => a !== frame && CHROME.test(nm(a))))
 return false;
 if (e.n.layoutMode && e.n.layoutMode !== "NONE")
-return false; // an auto layout section placed on the screen
+return false;
 if (byScale(parent))
 return false;
 if (parent !== frame && isTick(e.n) && nodes.filter((o) => o.ancestors[o.ancestors.length - 1] === parent && isTick(o.n)).length >= 2)
@@ -258,7 +258,7 @@ add("RX-UI-15", "warn", frame, n, `overlay "${n.name}" has no shadow or border t
 }
 }
 const ROW = /\b(row|item|option|cell|card|method|list ?item)\b/i;
-const isTarget = (m) => TARGET.test(nm(m)) && !ROW.test(nm(m)) && !STATUS.test(nm(m)); // "Seat row" is a row of targets, not one
+const isTarget = (m) => TARGET.test(nm(m)) && !ROW.test(nm(m)) && !STATUS.test(nm(m));
 const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.width <= b.x + b.width && a.y + a.height <= b.y + b.height;
 const candidates = nodes.filter((e) => e.n !== frame && e.n.type !== "TEXT" && isTarget(e.n));
 const group = (n) => candidates.filter((k) => k.ancestors.includes(n)).length >= 2;
@@ -277,7 +277,7 @@ const small = new Map();
 for (const e of [...targets.filter((t) => !heldByRow(t)), ...links]) {
 const b = box(e.n), m = Math.min(b.width, b.height);
 if (m >= (fbox.width >= 1024 ? 24 : 44))
-continue; // 44 is for a finger; a desktop-width frame is held to 24
+continue;
 if (m < 24)
 c.targetsUnder24++;
 else
@@ -790,6 +790,7 @@ annotations[k] = (annotations[k] || 0) + 1;
 }
 catch (err) {
 annotations.unreadable = 1;
+void err;
 }
 const fails = findings.filter((f) => f.level === "fail").length;
 const gate = `figma audit (${page.name}): screens ${c.screens} · images ${c.distinctImages} distinct, ${c.imageFills} fills, ${c.reusedImages} reused across screens · contrast fails ${c.contrastFails} (${c.contrastUnknown} over images, not measured) · text cut ${c.cutText}, clipped ${c.clippedText} · targets under 24 ${c.targetsUnder24}, under 44 ${c.targetsUnder44} · overlays with no lift ${c.flatOverlays} · busy buttons with idle label ${c.idleBusyButtons} · unstyled text ${c.unstyledText}, unbound fills ${c.unboundFills}, unbound spacing ${c.unboundSpacing} · built in auto layout ${c.layoutScreens}/${c.screens} screens, loose layers ${c.looseLayers}, layers outside the screens ${c.strayLayers}, effects without a style ${c.rawEffects} · empty bands ${c.emptyBands}, small uppercase labels ${c.capsLabels}, section cards ${c.cards}, text under 12 px ${c.smallText}/${c.texts}, screens with text sizes off a scale ${c.closeSizes}, uneven button rows ${c.unevenRows}, list counts that disagree ${c.listCounts} · breaks across screens ${c.flowBreaks} · annotations ${Object.entries(annotations).map(([k, v]) => `${k} ${v}`).join(", ") || "none"} · ${fails} fail, ${findings.length - fails} warn`;
