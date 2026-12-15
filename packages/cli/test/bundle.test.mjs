@@ -1084,7 +1084,7 @@ test("without a local CLI the agent offers the npx scan once, and a fix round re
   assert.match(gate, /without it, offer once to run `npx @ryuxdsgn\/design-intelligence@<this skill's version> scan/);
   assert.match(gate, /"no copy" only when the person declines or no one can answer/);
   const build = files["capabilities/build.md"].replace(/\s+/g, " ");
-  assert.match(build, /After a fix round, the confirming scan and the tests cover what the fixes touched; open a modal or state they do not reach, in each theme the product has, before reporting done/);
+  assert.match(build, /After a fix round, open each modal or state the scan and tests do not reach, in each theme the product has, before reporting done/);
   // messy-repo bench 2026-12-15: a hand-written screenshot rig per state was a third of a build's calls.
   assert.match(build, /render once: `scan <url> --sheet` shows every width in one image/);
 });
