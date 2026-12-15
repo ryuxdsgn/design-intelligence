@@ -99,7 +99,8 @@ async function copyRuntime(skillDir: string): Promise<string> {
   const pkgRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
   const bin = join(skillDir, BIN_DIR);
   try {
-    for (const part of ["package.json", "dist", "wasm"]) await cp(join(pkgRoot, part), join(bin, part), { recursive: true });
+    // Type declarations are not needed to run, and a project's linter reads them (the skill folder is not ignored by default).
+    for (const part of ["package.json", "dist", "wasm"]) await cp(join(pkgRoot, part), join(bin, part), { recursive: true, filter: (f) => !f.endsWith(".d.ts") });
     const from = (name: string, via: string): string => {
       const base = via ? dirname(createRequire(join(pkgRoot, "package.json")).resolve(`${via}/package.json`)) : pkgRoot;
       return dirname(createRequire(join(base, "package.json")).resolve(`${name}/package.json`));
