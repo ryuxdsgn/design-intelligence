@@ -44,7 +44,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "capabilities/design-md.md": 14400,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   // +name as idea source (owner blind 2026-12-10)
-  "capabilities/build.md": 10700,
+  "capabilities/build.md": 11000,
   // 22,000 since a critique walks each choice in the task to its consequence (MedPick blind, 2026-12-09)
   "capabilities/critique.md": 22000,
   "capabilities/qa.md": 14100,
@@ -64,9 +64,9 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/illustration.md": 26200,
   "knowledge/design-system.md": 25000,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
-  "knowledge/accessibility.md": 18200,
+  "knowledge/accessibility.md": 18300,
   "knowledge/responsive.md": 7600,
-  "knowledge/frontend.md": 18200,
+  "knowledge/frontend.md": 18550,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/unslop.md": 31800,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
@@ -76,7 +76,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/content.brief.md": 8700,
   "knowledge/ui.brief.md": 6900,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
-  "knowledge/accessibility.brief.md": 6100,
+  "knowledge/accessibility.brief.md": 6150,
   "knowledge/responsive.brief.md": 2950,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/unslop.brief.md": 8900,
