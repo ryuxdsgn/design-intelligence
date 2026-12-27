@@ -24,4 +24,4 @@ sheet). A destructive item sits last, apart (RX-IX-04).
 `listbox` with `option`s for a picker; one item in the tab order, the rest by arrows (RX-A11Y-03).
 
 **Common mistakes**: each picker writing its own panel and row; rows that are divs with no keyboard way; focus left
-in the panel after it closes; a menu cut off at the screen's edge.
+in the panel after it closes; a menu cut off at the screen's edge; trigger chevron flush against the right edge.

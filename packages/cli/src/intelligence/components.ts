@@ -43,7 +43,9 @@ touch (RX-A11Y-02); a focus ring that shows against both the fill and the page (
 hint, and error travel together.
 
 **Anatomy**: visible label tied to the control (RX-FM-01), the control, optional hint, error message, optional
-prefix or suffix (Rp, a unit, a show-password toggle).
+prefix or suffix (Rp, a unit, a show-password toggle). A styled \`<select>\` sets \`appearance: none\` with a chevron
+inset from the right edge (at least 12 px) and clearing right padding; a prefix or suffix icon in a text field
+keeps the same edge inset and text clearance.
 
 **Variants**: text, email, tel, number-like (amounts, codes), password, select, multi-line. Sizes as variants.
 
@@ -57,7 +59,8 @@ was typed (RX-FM-03); amounts show Rp and dot thousands while typing (RX-CD-02, 
 \`aria-describedby\` and \`aria-invalid\` and announced (RX-A11Y-07); invalid is not shown by colour alone (RX-A11Y-06).
 
 **Common mistakes**: each form styles its own inputs; \`type\` lost when copies are merged (check with
-\`ryux components --verify\`); no focus style; error text in red only.`,
+\`ryux components --verify\`); no focus style; error text in red only; native \`<select>\` caret flush at the right
+edge; trailing or leading icon flush against the border or overlapping text.`,
   },
   {
     id: "card",
@@ -197,7 +200,7 @@ sheet). A destructive item sits last, apart (RX-IX-04).
 \`listbox\` with \`option\`s for a picker; one item in the tab order, the rest by arrows (RX-A11Y-03).
 
 **Common mistakes**: each picker writing its own panel and row; rows that are divs with no keyboard way; focus left
-in the panel after it closes; a menu cut off at the screen's edge.`,
+in the panel after it closes; a menu cut off at the screen's edge; trigger chevron flush against the right edge.`,
   },
   {
     id: "empty-state",

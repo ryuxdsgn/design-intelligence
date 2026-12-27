@@ -13,7 +13,7 @@ use std::collections::{HashMap, HashSet};
 
 /// What the rendered checks look for, one row per line of RENDER_CHECKS in packages/cli/src/checks.ts (which also
 /// lists RX-QA-08, script errors, reported by the CLI itself). `cargo test` and the CLI tests hold them equal.
-pub const CATALOGUE: [(&str, &str); 24] = [
+pub const CATALOGUE: [(&str, &str); 25] = [
     ("RX-RD-01", "fail"),
     ("RX-RD-02", "warn"),
     ("RX-A11Y-01", "fail"),
@@ -38,6 +38,7 @@ pub const CATALOGUE: [(&str, &str); 24] = [
     ("RX-UI-29", "warn"),
     ("RX-UI-04", "warn"),
     ("RX-A11Y-01", "warn"),
+    ("RX-UI-15", "warn"),
 ];
 
 /// The catalogue as JSON: `[{rule, level}]`.
@@ -140,6 +141,8 @@ struct Res {
     device: regex::Regex,
     shown_content: regex::Regex,
     scaffold: regex::Regex,
+    bg_calc: regex::Regex,
+    arrow_glyph: regex::Regex,
 }
 
 impl Res {
@@ -171,6 +174,8 @@ impl Res {
             device: regex::Regex::new(r"(?i)phone|device|mockup|handset").unwrap(),
             shown_content: regex::Regex::new(r"(?i)phone|device|mock|handset|screenshot|app-?(?:ui|screen|preview)|avatar").unwrap(),
             scaffold: regex::Regex::new(r"(?i)sample|demo|scaffold|placeholder|dev-?(?:note|banner|tag)").unwrap(),
+            bg_calc: regex::Regex::new(r"(?i)^calc\(\s*100%\s*-\s*([0-9]+(?:\.[0-9]+)?)px\s*\)$").unwrap(),
+            arrow_glyph: regex::Regex::new(r"^[▾▼▿▽⌄⌃›‹▸▹◄►↓↑⇅↕]$").unwrap(),
             number: regex::Regex::new(r"^[+-]?(?:[0-9]+\.?[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?$").unwrap(),
         }
     }
@@ -1941,8 +1946,271 @@ impl<'a> Page<'a> {
             }
         }
 
+        out.extend(self.field_icon_findings());
+
         let ignored: Vec<Value> = (2..n).filter(|&i| self.flag(i, "ig") && self.parent(i).map_or(true, |p| self.outside[p])).map(|i| Value::from(self.selector(i))).collect();
         json!({ "findings": out, "ignored": ignored })
+    }
+
+    /// Flush native `<select>` carets, cramped CSS arrow backgrounds, and trailing or leading icons inside
+    /// fields or custom dropdown triggers that hug the border or collide with text padding (RX-UI-15).
+    fn field_icon_findings(&self) -> Vec<Value> {
+        let n = self.els.len();
+        let mut out = Vec::new();
+        let mut seen_icons: HashSet<(usize, usize)> = HashSet::new();
+        let judged = |i: usize| self.shown[i] && self.outside[i] && !self.disabled[i] && !self.overlay(i) && !self.in_proto[i];
+        let has_ring = |x: usize| {
+            self.shadow_parts(self.s(x, "boxShadow"))
+                .into_iter()
+                .any(|(c, _, [sx, sy, blur, spread])| c[3] > 0.0 && blur == 0.0 && (spread >= 1.0 || sx.abs() >= 1.0 || sy.abs() >= 1.0))
+        };
+        let fill_diff = |x: usize| match (self.background(x), self.parent(x).and_then(|p| self.background(p))) {
+            (Some(f), Some(o)) => contrast(lum(f), lum(o)),
+            _ => 1.0,
+        };
+        let top_border_w = |x: usize| {
+            let st = self.s(x, "borderTopStyle");
+            if st.is_empty() || st == "none" || st == "hidden" { 0.0 } else { self.n(x, "borderTopWidth") }
+        };
+
+        for i in 2..n {
+            if !judged(i) {
+                continue;
+            }
+            let is_select = self.els[i].tag == "SELECT";
+            let is_input = self.els[i].tag == "INPUT" && self.els[i].v.get("fb").is_some();
+            let is_dd = self.flag(i, "dd") && !self.flag(i, "ico");
+            if !is_select && !is_input && !is_dd {
+                continue;
+            }
+            let label = quote(self.control_name(i));
+            let fp = self.els[i].v.get("fp").and_then(Value::as_array).filter(|a| a.len() == 2).map(|a| (num(a.get(0)), num(a.get(1))));
+
+            // Case A: styled <select> keeping the browser's native flush caret.
+            if is_select {
+                let ap = self.text_of(i, "ap");
+                if !ap.is_empty() && ap != "none" && ap != "base-select" {
+                    let styled = self.els[i].r.h >= 28.0 || self.n(i, "borderTopLeftRadius") >= 2.0 || fp.is_some_and(|(l, r)| l >= 6.0 || r >= 6.0);
+                    if styled {
+                        out.push(finding(
+                            "RX-UI-15",
+                            "warn",
+                            self.selector(i),
+                            format!("{label} select: uses the browser's native caret, which sits flush against the right edge on styled selects; set appearance: none, add a chevron inset at least 12px from the right edge, and reserve right padding so the label clears it"),
+                        ));
+                        continue;
+                    }
+                }
+                // Case B: <select> with appearance: none and CSS background-image arrow.
+                if ap == "none" {
+                    let bgx = self.text_of(i, "bgx");
+                    if !bgx.is_empty() {
+                        let bgo = self.text_of(i, "bgo");
+                        let inset = if bgo != "content-box" {
+                            let t = bgx.trim();
+                            if t == "100%" {
+                                Some(0.0)
+                            } else {
+                                self.re.bg_calc.captures(t).and_then(|c| c[1].parse::<f64>().ok())
+                            }
+                        } else {
+                            None
+                        };
+                        if let Some(d) = inset.filter(|&d| d < 7.5) {
+                            out.push(finding(
+                                "RX-UI-15",
+                                "warn",
+                                self.selector(i),
+                                format!("{label} select: dropdown arrow sits {}px from the right edge; inset it at least 12px from the border", num_str(round(d))),
+                            ));
+                            continue;
+                        }
+                        if let Some((_, pad_r)) = fp.filter(|&(_, r)| r < 24.0) {
+                            out.push(finding(
+                                "RX-UI-15",
+                                "warn",
+                                self.selector(i),
+                                format!("{label} select: right padding ({}px) leaves too little room for its dropdown arrow; increase padding-right so selected text clears the icon", num_str(round(pad_r))),
+                            ));
+                            continue;
+                        }
+                    }
+                }
+            }
+
+            // Case C: trailing or leading icon/arrow inside a field box or custom dropdown trigger.
+            let fb_opt = self.els[i].v.get("fb").and_then(Value::as_array).filter(|a| a.len() == 8);
+            let (fb_l, fb_r) = fb_opt.map_or((0.0, 0.0), |fb| (num(fb.get(3)), num(fb.get(1))));
+            let (box_i, bw_l, bw_r, boxed_sides) = if is_select || is_input {
+                let any_border = fb_opt.is_some_and(|fb| {
+                    (0..4).any(|k| num(fb.get(k)) >= 1.0 && fb[k + 4].as_str().and_then(|c| self.rgba(c)).is_some_and(|c| c[3] > 0.0))
+                });
+                let own_ring = has_ring(i);
+                let own_fill = fill_diff(i) >= 1.1;
+                if any_border || own_ring || own_fill {
+                    (i, fb_l, fb_r, fb_l >= 1.0 || fb_r >= 1.0 || own_ring || own_fill)
+                } else {
+                    let h = self.els[i].r.h;
+                    let mut found = None;
+                    for a in self.ancestors(i).into_iter().take(2) {
+                        if a <= BODY || self.els[a].r.h > h * 2.0 + 24.0 {
+                            break;
+                        }
+                        let bw = top_border_w(a);
+                        if bw >= 1.0 || has_ring(a) || fill_diff(a) >= 1.1 {
+                            found = Some((a, bw, bw, true));
+                            break;
+                        }
+                    }
+                    found.unwrap_or((i, 0.0, 0.0, false))
+                }
+            } else {
+                let bw = top_border_w(i);
+                (i, bw, bw, bw >= 1.0 || has_ring(i) || fill_diff(i) >= 1.1)
+            };
+
+            let br = self.els[box_i].r;
+            if br.w < 64.0 {
+                continue;
+            }
+            let scope = if box_i != i || is_dd {
+                box_i
+            } else {
+                match self.parent(i).filter(|&p| p > BODY) {
+                    Some(p) => p,
+                    None => continue,
+                }
+            };
+
+            for g in scope + 1..n {
+                if !self.contains(scope, g) {
+                    break;
+                }
+                if g == i || !self.shown[g] {
+                    continue;
+                }
+                let gr = if self.els[g].tag.eq_ignore_ascii_case("svg") {
+                    let r = self.els[g].r;
+                    if (6.0..=32.0).contains(&r.w) && (6.0..=32.0).contains(&r.h) { r } else { continue }
+                } else if self.kids[g].is_empty() {
+                    let own: Vec<&Text> = self.texts.iter().filter(|t| t.e == g && !t.x.trim().is_empty()).collect();
+                    let joined = own.iter().map(|t| t.x.trim()).collect::<Vec<_>>().join("");
+                    if own.is_empty() || !self.re.arrow_glyph.is_match(&joined) {
+                        continue;
+                    }
+                    let r = own[0].r;
+                    if r.w > 0.0 && r.w <= 28.0 && r.h > 0.0 && r.h <= 32.0 { r } else { continue }
+                } else {
+                    continue;
+                };
+
+                // Skip icons belonging to a nested field or an attached distinct button.
+                let mut skip = false;
+                let mut k = Some(g);
+                while let Some(cur) = k {
+                    if cur == scope {
+                        break;
+                    }
+                    if cur != i {
+                        if cur != g && matches!(self.els[cur].tag, "SELECT" | "INPUT" | "TEXTAREA") {
+                            skip = true;
+                            break;
+                        }
+                        if cur != box_i && matches!(self.els[cur].tag, "BUTTON" | "A") {
+                            let non_arrow_text = self.texts.iter().any(|t| {
+                                if !(t.e == cur || self.contains(cur, t.e)) {
+                                    return false;
+                                }
+                                let tr = t.x.trim();
+                                !tr.is_empty() && !self.re.arrow_glyph.is_match(tr)
+                            });
+                            let own_border = top_border_w(cur) >= 1.0 && self.rgba(self.or_color(cur, "borderTopColor")).is_some_and(|c| c[3] > 0.0);
+                            let own_fill = match (self.background(cur), self.background(box_i)) {
+                                (Some(bf), Some(pf)) => contrast(lum(bf), lum(pf)) >= 1.15,
+                                _ => false,
+                            };
+                            if non_arrow_text || own_border || own_fill {
+                                skip = true;
+                                break;
+                            }
+                        }
+                    }
+                    k = self.parent(cur);
+                }
+                if skip {
+                    continue;
+                }
+
+                if gr.x < br.x - 2.0 || gr.right() > br.right() + 2.0 || gr.y < br.y - 2.0 || gr.bottom() > br.bottom() + 2.0 {
+                    continue;
+                }
+                if !seen_icons.insert((box_i, g)) {
+                    continue;
+                }
+
+                let cx = gr.x + gr.w * 0.5;
+                let mid = br.x + br.w * 0.5;
+                let trailing = cx > mid && gr.x > br.x + br.w * 0.4;
+                let leading = cx < mid && gr.right() < br.x + br.w * 0.6;
+                if !trailing && !leading {
+                    continue;
+                }
+
+                if boxed_sides {
+                    if trailing {
+                        let inset = (br.right() - bw_r) - gr.right();
+                        if inset < 7.5 {
+                            out.push(finding(
+                                "RX-UI-15",
+                                "warn",
+                                self.selector(i),
+                                format!("{label}: trailing icon sits {}px from the right edge; inset it at least 8-12px from the border so it does not sit flush", num_str(round(inset.max(0.0)))),
+                            ));
+                        }
+                    } else if leading {
+                        let inset = gr.x - (br.x + bw_l);
+                        if inset < 7.5 {
+                            out.push(finding(
+                                "RX-UI-15",
+                                "warn",
+                                self.selector(i),
+                                format!("{label}: leading icon sits {}px from the left edge; inset it at least 8-12px from the border so it does not sit flush", num_str(round(inset.max(0.0)))),
+                            ));
+                        }
+                    }
+                }
+
+                if (is_select || is_input) && gr.right() > self.els[i].r.x + 1.0 && gr.x < self.els[i].r.right() - 1.0 {
+                    if let Some((pad_l, pad_r)) = fp {
+                        let fr = self.els[i].r;
+                        if trailing {
+                            let text_end = fr.right() - fb_r - pad_r;
+                            if text_end > gr.x - 2.0 {
+                                let need = ((fr.right() - fb_r) - gr.x + 8.0).ceil();
+                                out.push(finding(
+                                    "RX-UI-15",
+                                    "warn",
+                                    self.selector(i),
+                                    format!("{label}: right padding ({}px) does not clear its trailing icon; increase padding-right to at least {}px so text does not collide with it", num_str(round(pad_r)), num_str(need)),
+                                ));
+                            }
+                        } else if leading {
+                            let text_start = fr.x + fb_l + pad_l;
+                            if text_start < gr.right() + 2.0 {
+                                let need = (gr.right() - (fr.x + fb_l) + 8.0).ceil();
+                                out.push(finding(
+                                    "RX-UI-15",
+                                    "warn",
+                                    self.selector(i),
+                                    format!("{label}: left padding ({}px) does not clear its leading icon; increase padding-left to at least {}px so text does not overlap it", num_str(round(pad_l)), num_str(need)),
+                                ));
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        out
     }
 
     fn prev_sibling(&self, i: usize) -> Option<usize> {
@@ -2651,5 +2919,181 @@ mod tests {
         for c in [[255.0, 255.0, 255.0, 1.0], [255.0, 249.0, 196.0, 1.0], [240.0, 244.0, 250.0, 1.0], [30.0, 30.0, 30.0, 1.0]] {
             assert!(!super::cream(c), "{c:?}");
         }
+    }
+
+    #[test]
+    fn selects_and_fields_with_flush_carets_or_overlapping_icons_warn() {
+        let box_style = serde_json::json!({"borderTopStyle": "solid", "borderTopWidth": 1, "borderTopColor": "rgb(100, 100, 100)", "borderTopLeftRadius": 8, "backgroundColor": "rgb(255, 255, 255)"});
+        let filled_btn = serde_json::json!({"backgroundColor": "rgb(31, 41, 55)", "color": "rgb(255, 255, 255)"});
+        let run = |styles: Value, els: Value, texts: Value| {
+            rules_of(&page(serde_json::json!({}), styles, els, texts), "RX-UI-15")
+        };
+        let fb = serde_json::json!([1, 1, 1, 1, "rgb(100, 100, 100)", "rgb(100, 100, 100)", "rgb(100, 100, 100)", "rgb(100, 100, 100)"]);
+        let fb_under = serde_json::json!([0, 0, 2, 0, "rgb(0, 0, 0)", "rgb(0, 0, 0)", "rgb(17, 17, 17)", "rgb(0, 0, 0)"]);
+        let fb_none = serde_json::json!([0, 0, 0, 0, "rgb(0, 0, 0)", "rgb(0, 0, 0)", "rgb(0, 0, 0)", "rgb(0, 0, 0)"]);
+
+        // Case A: styled native <select> warns; unstyled short <select> stays quiet.
+        let native = run(
+            serde_json::json!([box_style]),
+            serde_json::json!([{"t": "SELECT", "p": 1, "s": 2, "ctl": 1, "fl": "Kota", "ap": "menulist-button", "fb": fb, "fp": [12, 12], "r": [16, 40, 240, 40]}]),
+            serde_json::json!([]),
+        );
+        assert_eq!(native.len(), 1);
+        assert!(native[0].contains("native caret"), "{native:?}");
+        assert!(run(
+            serde_json::json!([{}]),
+            serde_json::json!([{"t": "SELECT", "p": 1, "s": 2, "ctl": 1, "fl": "Kota", "ap": "auto", "fb": fb, "fp": [0, 0], "r": [16, 40, 120, 20]}]),
+            serde_json::json!([]),
+        ).is_empty());
+
+        // Case B: <select> with appearance: none + CSS background-image arrow.
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([{"t": "SELECT", "p": 1, "s": 2, "ctl": 1, "fl": "Kota", "ap": "none", "bgx": "100%", "fb": fb, "fp": [12, 36], "r": [16, 40, 240, 40]}]),
+            serde_json::json!([]),
+        )[0].contains("sits 0px from the right edge"));
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([{"t": "SELECT", "p": 1, "s": 2, "ctl": 1, "fl": "Kota", "ap": "none", "bgx": "calc(100% - 4px)", "fb": fb, "fp": [12, 36], "r": [16, 40, 240, 40]}]),
+            serde_json::json!([]),
+        )[0].contains("sits 4px from the right edge"));
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([{"t": "SELECT", "p": 1, "s": 2, "ctl": 1, "fl": "Kota", "ap": "none", "bgx": "calc(100% - 12px)", "fb": fb, "fp": [12, 12], "r": [16, 40, 240, 40]}]),
+            serde_json::json!([]),
+        )[0].contains("right padding (12px)"));
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([{"t": "SELECT", "p": 1, "s": 2, "ctl": 1, "fl": "Kota", "ap": "none", "bgx": "calc(100% - 12px)", "fb": fb, "fp": [12, 36], "r": [16, 40, 240, 40]}]),
+            serde_json::json!([]),
+        ).is_empty());
+
+        // Case C: overlay trailing <svg> on <select> (flush vs inset+cramped vs inset+clearing).
+        let flush_tr = run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 0, "r": [16, 40, 240, 40]},
+                {"t": "SELECT", "p": 2, "s": 2, "ctl": 1, "fl": "Kota", "ap": "none", "fb": fb, "fp": [12, 36], "r": [16, 40, 240, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [239, 52, 16, 16]}
+            ]),
+            serde_json::json!([]),
+        );
+        assert!(flush_tr.iter().any(|m| m.contains("trailing icon sits 0px")), "{flush_tr:?}");
+
+        let overlap_tr = run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 0, "r": [16, 40, 240, 40]},
+                {"t": "SELECT", "p": 2, "s": 2, "ctl": 1, "fl": "Kota", "ap": "none", "fb": fb, "fp": [12, 12], "r": [16, 40, 240, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [227, 52, 16, 16]}
+            ]),
+            serde_json::json!([]),
+        );
+        assert_eq!(overlap_tr.len(), 1);
+        assert!(overlap_tr[0].contains("right padding (12px) does not clear its trailing icon"), "{overlap_tr:?}");
+
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 0, "r": [16, 40, 240, 40]},
+                {"t": "SELECT", "p": 2, "s": 2, "ctl": 1, "fl": "Kota", "ap": "none", "fb": fb, "fp": [12, 40], "r": [16, 40, 240, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [227, 52, 16, 16]}
+            ]),
+            serde_json::json!([]),
+        ).is_empty());
+
+        // Leading <svg> inside a bare-input wrapper (flush vs 8px inset), and overlay leading <svg>.
+        let flush_lead = run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 2, "r": [16, 40, 240, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [17, 50, 20, 20]},
+                {"t": "INPUT", "p": 2, "s": 0, "ctl": 1, "fl": "Cari", "fb": fb_none, "fp": [0, 0], "r": [45, 42, 200, 36]}
+            ]),
+            serde_json::json!([]),
+        );
+        assert_eq!(flush_lead.len(), 1);
+        assert!(flush_lead[0].contains("leading icon sits 0px"), "{flush_lead:?}");
+
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 2, "r": [16, 40, 240, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [25, 50, 20, 20]},
+                {"t": "INPUT", "p": 2, "s": 0, "ctl": 1, "fl": "Cari", "fb": fb_none, "fp": [0, 0], "r": [53, 42, 192, 36]}
+            ]),
+            serde_json::json!([]),
+        ).is_empty());
+
+        let overlap_lead = run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 0, "r": [16, 40, 240, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [29, 52, 16, 16]},
+                {"t": "INPUT", "p": 2, "s": 2, "ctl": 1, "fl": "Email", "fb": fb, "fp": [12, 12], "r": [16, 40, 240, 40]}
+            ]),
+            serde_json::json!([]),
+        );
+        assert_eq!(overlap_lead.len(), 1);
+        assert!(overlap_lead[0].contains("left padding (12px) does not clear its leading icon"), "{overlap_lead:?}");
+
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 0, "r": [16, 40, 240, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [29, 52, 16, 16]},
+                {"t": "INPUT", "p": 2, "s": 2, "ctl": 1, "fl": "Email", "fb": fb, "fp": [40, 12], "r": [16, 40, 240, 40]}
+            ]),
+            serde_json::json!([]),
+        ).is_empty());
+
+        // Custom dropdown trigger (button[aria-haspopup=listbox] / role=combobox); icon-only stays quiet.
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "BUTTON", "p": 1, "s": 2, "ctl": 1, "dd": 1, "nm": "Pilih kota", "fp": [12, 0], "r": [16, 40, 220, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [219, 52, 16, 16]}
+            ]),
+            serde_json::json!([]),
+        )[0].contains("trailing icon sits 0px"));
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "BUTTON", "p": 1, "s": 2, "ctl": 1, "dd": 1, "nm": "Pilih kota", "fp": [12, 12], "r": [16, 40, 220, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [207, 52, 16, 16]}
+            ]),
+            serde_json::json!([]),
+        ).is_empty());
+        assert!(run(
+            serde_json::json!([box_style]),
+            serde_json::json!([
+                {"t": "BUTTON", "p": 1, "s": 2, "ctl": 1, "dd": 1, "ico": 1, "nm": "Menu", "fp": [4, 4], "r": [16, 40, 68, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [67, 52, 16, 16]}
+            ]),
+            serde_json::json!([]),
+        ).is_empty());
+
+        // Attached distinct filled button beside an input is skipped.
+        assert!(run(
+            serde_json::json!([box_style, filled_btn]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 2, "r": [16, 40, 260, 40]},
+                {"t": "INPUT", "p": 2, "s": 0, "ctl": 1, "fl": "Cari", "fb": fb_none, "fp": [12, 12], "r": [17, 41, 200, 38]},
+                {"t": "BUTTON", "p": 2, "s": 3, "ctl": 1, "nm": "Go", "r": [217, 41, 58, 38]},
+                {"t": "svg", "p": 4, "s": 0, "r": [258, 52, 16, 16]}
+            ]),
+            serde_json::json!([{"e": 4, "x": "Go"}]),
+        ).is_empty());
+
+        // Underline-only input skips the border-inset warning when icon clears the text padding.
+        assert!(run(
+            serde_json::json!([{}]),
+            serde_json::json!([
+                {"t": "DIV", "p": 1, "s": 0, "r": [16, 40, 240, 40]},
+                {"t": "INPUT", "p": 2, "s": 0, "ctl": 1, "fl": "Kota", "fb": fb_under, "fp": [0, 32], "r": [16, 40, 240, 40]},
+                {"t": "svg", "p": 2, "s": 0, "r": [238, 52, 16, 16]}
+            ]),
+            serde_json::json!([]),
+        ).is_empty());
     }
 }

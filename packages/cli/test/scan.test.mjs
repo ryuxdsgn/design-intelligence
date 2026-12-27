@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { SOURCE_CHECKS, SYNTAX_CHECKS } from "../dist/checks.js";
-import { readDirection as directionIn, scan as scanEngine, scanShared } from "../dist/engine.js";
+import { readDirection as directionIn, probe, scan as scanEngine, scanShared } from "../dist/engine.js";
 import { FIXTURES, chromium, probePage, recordDirection, recordScan, recording, toSource } from "./golden.mjs";
 import { BASICS, BEHIND, COUNTS, DARK_CANVAS, EDGES, MARKS, FADED, PAGES, QUIET, SLOP, STORE_QUIET, STORE_SLOP, bar, choice, choiceSplit } from "./pages.mjs";
 import { RULES } from "../dist/intelligence/content.js";
@@ -1163,4 +1163,47 @@ test("scan --hook ends with exit 0 when a folder in the app cannot be read (Pony
     chmodSync(join(dir, "locked"), 0o755);
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("RX-UI-15: styled selects without appearance-none and rendered flush carets or icons warn", () => {
+  const bad = scanShared([toSource("src/form.tsx", '<label>Kota <select className="rounded border px-3 py-2"><option>A</option></select></label>')], { folder: true });
+  assert.deepEqual(rules(bad), ["warn RX-UI-15"]);
+  const ok = scanShared([
+    toSource("src/form.tsx", '<label>Kota <select className="appearance-none rounded border px-3 pr-10 py-2"><option>A</option></select></label>'),
+  ], { folder: true });
+  assert.deepEqual(ok, []);
+  const reset = scanShared([
+    toSource("src/form.tsx", '<label>Kota <select className="rounded border px-3 py-2"><option>A</option></select></label>'),
+    toSource("src/globals.css", "select { appearance: none; }"),
+  ], { folder: true });
+  assert.deepEqual(reset, []);
+
+  const fb = [1, 1, 1, 1, "rgb(100, 100, 100)", "rgb(100, 100, 100)", "rgb(100, 100, 100)", "rgb(100, 100, 100)"];
+  const baseStyles = [
+    {},
+    { backgroundColor: "rgb(255, 255, 255)", color: "rgb(17, 17, 17)" },
+    { borderTopStyle: "solid", borderTopWidth: 1, borderTopColor: "rgb(100, 100, 100)", borderTopLeftRadius: 8, backgroundColor: "rgb(255, 255, 255)" },
+  ];
+  const extract = (els) => ({
+    vw: 390,
+    vh: 844,
+    scrollWidth: 390,
+    styles: baseStyles,
+    els: [{ p: null, t: "HTML", s: 0, r: [0, 0, 390, 844] }, { p: 0, t: "BODY", s: 1, r: [0, 0, 390, 844] }, ...els],
+    texts: [],
+    answers: { under: {}, grow: {}, behind: {}, focus: {} },
+  });
+  const ui15 = (els) => probe(extract(els)).findings.filter((f) => f.rule === "RX-UI-15");
+
+  assert.match(ui15([{ p: 1, t: "SELECT", s: 2, ctl: 1, fl: "Kota", ap: "menulist-button", fb, fp: [12, 12], r: [16, 40, 240, 40] }])[0].message, /native caret/);
+  assert.match(ui15([
+    { p: 1, t: "DIV", s: 0, r: [16, 40, 240, 40] },
+    { p: 2, t: "SELECT", s: 2, ctl: 1, fl: "Kota", ap: "none", fb, fp: [12, 36], r: [16, 40, 240, 40] },
+    { p: 2, t: "svg", s: 0, r: [239, 52, 16, 16] },
+  ])[0].message, /trailing icon sits 0px/);
+  assert.deepEqual(ui15([
+    { p: 1, t: "DIV", s: 0, r: [16, 40, 240, 40] },
+    { p: 2, t: "SELECT", s: 2, ctl: 1, fl: "Kota", ap: "none", fb, fp: [12, 40], r: [16, 40, 240, 40] },
+    { p: 2, t: "svg", s: 0, r: [227, 52, 16, 16] },
+  ]), []);
 });

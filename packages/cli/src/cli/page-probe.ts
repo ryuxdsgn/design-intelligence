@@ -192,6 +192,26 @@ export async function probeExtract() {
     if (i > 1 && /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName)) {
       o.fl = cap((e.labels?.[0]?.innerText || e.getAttribute("aria-label") || e.getAttribute("placeholder") || e.getAttribute("name") || e.tagName.toLowerCase()).trim().replace(/\s+/g, " "));
     }
+    // Single-line selects, text-like inputs, and custom dropdown triggers: horizontal padding and select caret
+    // geometry, so ryux-core can warn on flush native carets and icons that hug the border or overlap text.
+    if (i > 1) {
+      const singleSelect = e.tagName === "SELECT" && !e.multiple && !(e.size > 1);
+      const textInput = e.tagName === "INPUT" && e.matches(FIELD) && e.type !== "checkbox" && e.type !== "radio";
+      const dd = e.matches("[role=combobox],button[aria-haspopup=listbox]") && e.tagName !== "INPUT" && e.tagName !== "SELECT";
+      if (singleSelect || textInput || dd) {
+        const cs = getComputedStyle(e);
+        o.fp = [Number.parseFloat(cs.paddingLeft) || 0, Number.parseFloat(cs.paddingRight) || 0];
+        if (dd) o.dd = 1;
+        if (singleSelect) {
+          const ap = cs.appearance || cs.webkitAppearance || "";
+          o.ap = ap;
+          if (ap === "none" && cs.backgroundImage.includes("url(")) {
+            o.bgx = cs.backgroundPositionX;
+            if (cs.backgroundOrigin && cs.backgroundOrigin !== "padding-box") o.bgo = cs.backgroundOrigin;
+          }
+        }
+      }
+    }
     // A region named as a prototype panel (class, id, aria-label, the text it is labelled by, or a data attribute):
     // reviewer controls the page adds around the product, not the product. "Demo" alone is not enough: a "book a
     // demo" section is product.

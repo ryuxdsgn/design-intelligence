@@ -50,6 +50,7 @@ pub struct Ctx<'a> {
     pub indonesian: Option<bool>,
     pub reduced_transparency: Option<bool>,
     pub growing_textarea: Option<bool>,
+    pub select_appearance_reset: Option<bool>,
     pub design: Option<Direction>,
     /// What the user chose for controls written again: Some("extract" | "storybook" | "later"), None when undecided.
     components: Option<&'static str>,
@@ -1379,6 +1380,17 @@ fn rule_fm05(s: &Source, c: &Ctx) -> Vec<Hit> {
     first(s, r"<(?:textarea|Textarea|TextArea)\b", |_| "a textarea, and nothing in the scanned folder makes one grow with its text: a fixed box hides what the person wrote past its edge; use field-sizing: content, with a script that sets the height from scrollHeight where it is not supported".into())
 }
 
+const SELECT_RESET: &str = r"@tailwindcss/forms|\bselect\b[^{]*\{[^}]*(?:-webkit-)?appearance\s*:\s*(?:none|base-select)";
+
+fn rule_ui15_select(s: &Source, c: &Ctx) -> Vec<Hit> {
+    if c.select_appearance_reset != Some(false) {
+        return Vec::new();
+    }
+    structure(s)
+        .and_then(|m| m.native_select)
+        .map_or(Vec::new(), |at| vec![hit(at, "a styled <select> with no appearance: none leaves the browser's native caret flush against the right edge; set appearance: none, add a chevron inset at least 12px from the right edge, and reserve right padding (e.g. pr-9/pr-10 or >= 32px) so text clears it")])
+}
+
 fn rule_a11y08_motion(s: &Source, c: &Ctx) -> Vec<Hit> {
     if c.reduced_motion != Some(false) {
         return Vec::new();
@@ -1751,6 +1763,7 @@ fn detectors() -> &'static [Detector] {
         Detector { rule: "RX-A11Y-04", level: "warn", exts: markup, folder: false, find: rule_a11y04_untyped },
         Detector { rule: "RX-IX-02", level: "warn", exts: markup, folder: false, find: rule_ix02_loading },
         Detector { rule: "RX-FM-05", level: "warn", exts: markup_script, folder: true, find: rule_fm05 },
+        Detector { rule: "RX-UI-15", level: "warn", exts: markup, folder: true, find: rule_ui15_select },
         Detector { rule: "RX-A11Y-08", level: "warn", exts: visual, folder: true, find: rule_a11y08_motion },
         Detector { rule: "RX-A11Y-08", level: "warn", exts: visual, folder: false, find: rule_a11y08_loop },
         Detector { rule: "RX-UI-11", level: "warn", exts: visual, folder: false, find: rule_ui11_props },
@@ -1985,6 +1998,7 @@ fn run(sources: &[Source], opts: ScanOptions, detectors: &[Detector]) -> Vec<Val
             indonesian: Some(sources.iter().any(|s| !re(TEST_FILE, "").test(&s.path) && re(INDONESIAN, "").test(&s.text))),
             reduced_transparency: Some(sources.iter().any(|s| re(r"prefers-reduced-transparency|prefers-contrast|contrast-more:|useReducedTransparency", "").test(&s.text))),
             growing_textarea: Some(sources.iter().any(|s| re(GROWS, "").test(&s.text))),
+            select_appearance_reset: Some(sources.iter().any(|s| re(SELECT_RESET, "i").test(&s.text))),
             design: None,
             components: None,
             files: HashMap::new(),
@@ -3100,5 +3114,36 @@ export { Input };"#;
         assert_eq!(lost["ok"], false);
         let props: Vec<&str> = lost["groups"][0]["lost"].as_array().unwrap().iter().map(|l| l["prop"].as_str().unwrap()).collect();
         assert_eq!(props, vec!["type", "type=\"submit\""]);
+    }
+
+    #[test]
+    fn styled_select_without_appearance_none_warns_when_folder_has_no_reset() {
+        let ui15 = |sources: &[(&str, &str)], folder: bool| -> Vec<Value> {
+            let srcs: Vec<Source> = sources.iter().map(|(p, r)| to_source(p, r)).collect();
+            let o = ScanOptions { folder, skip: HashSet::new(), design: None, components: None, context: Vec::new() };
+            scan_sources(&srcs, o).into_iter().filter(|f| f["rule"] == "RX-UI-15").collect()
+        };
+        let tsx_bad = r#"export const F = () => <label>Kota <select className="border rounded px-3 py-2"><option>A</option></select></label>;"#;
+        let html_bad = r#"<label for="c">Kota</label><select id="c" class="rounded border px-3 py-2"><option>A</option></select>"#;
+        let style_bad = r#"<label for="c">Kota</label><select id="c" style="border: 1px solid #ccc; padding: 8px 12px"><option>A</option></select>"#;
+        assert_eq!(ui15(&[("src/f.tsx", tsx_bad)], true).len(), 1);
+        assert_eq!(ui15(&[("index.html", html_bad)], true).len(), 1);
+        assert_eq!(ui15(&[("index.html", style_bad)], true).len(), 1);
+
+        // Single-file scan stays quiet (global CSS may reset appearance).
+        assert!(ui15(&[("src/f.tsx", tsx_bad)], false).is_empty());
+
+        // Suppressed appearance, listbox, and unstyled selects stay quiet.
+        assert!(ui15(&[("src/f.tsx", r#"<label>Kota <select className="appearance-none border rounded px-3 pr-10"><option>A</option></select></label>"#)], true).is_empty());
+        assert!(ui15(&[("src/f.tsx", r#"<label>Kota <select style={{ appearance: "none", border: "1px solid #ccc" }}><option>A</option></select></label>"#)], true).is_empty());
+        assert!(ui15(&[("src/f.tsx", r#"<label>Kota <select multiple className="border rounded px-3"><option>A</option></select></label>"#)], true).is_empty());
+        assert!(ui15(&[("src/f.tsx", r#"<label>Kota <select size="4" className="border rounded px-3"><option>A</option></select></label>"#)], true).is_empty());
+        assert!(ui15(&[("src/f.tsx", r#"<label>Kota <select><option>A</option></select></label>"#)], true).is_empty());
+        assert!(ui15(&[("index.html", r#"<label for="c">Kota</label><select id="c" style="appearance: none; border: 1px solid #ccc"><option>A</option></select>"#)], true).is_empty());
+
+        // Global reset in CSS or @tailwindcss/forms silences the folder check.
+        assert!(ui15(&[("src/f.tsx", tsx_bad), ("src/globals.css", "select { appearance: none; }")], true).is_empty());
+        assert!(ui15(&[("src/f.tsx", tsx_bad), ("src/globals.css", "select { -webkit-appearance: base-select; }")], true).is_empty());
+        assert!(ui15(&[("src/f.tsx", tsx_bad), ("src/globals.css", "@plugin '@tailwindcss/forms';")], true).is_empty());
     }
 }

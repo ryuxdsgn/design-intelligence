@@ -1250,6 +1250,16 @@ test("choosing a direction lives in its own file, opened only when no direction 
   assert.ok(expectedFiles().includes("capabilities/design-direction.md"));
 });
 
+test("RX-UI-15 and field catalog warn against flush select carets and field icons without clearance", () => {
+  const files = renderFiles();
+  const ui = files["knowledge/ui.md"].replace(/\s+/g, " ");
+  const field = files["knowledge/design-system/field.md"].replace(/\s+/g, " ");
+  const menu = files["knowledge/design-system/dropdown-menu.md"].replace(/\s+/g, " ");
+  assert.match(ui, /styled <select> appearance: none with a chevron from the icon set inset from the right edge/);
+  assert.match(field, /styled `<select>` sets `appearance: none` with a chevron inset from the right edge/);
+  assert.match(menu, /trigger chevron flush against the right edge/);
+});
+
 test("the Delivery Gate block and its rules live in capabilities/gate.md, read when the work is done", () => {
   // Two reviews of the reading layer, 2026-12-02: about 4,300 characters of gate fields and filling rules rode in the
   // router through every call of every task, and were used once, at the end.

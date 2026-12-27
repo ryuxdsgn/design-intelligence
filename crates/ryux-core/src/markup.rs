@@ -70,6 +70,9 @@ pub struct Markup {
     /// The first field for the person's own data (email, phone, name, address, by its name, id, or type) with
     /// autocomplete="off".
     pub autofill_off: Option<usize>,
+    /// The first styled single-line `<select>` on screen that does not suppress native appearance, leaving the
+    /// browser's caret flush against the right edge.
+    pub native_select: Option<usize>,
     /// Visible copy: per block (p, li, h1, td, a component with children...), its text with inline children (b, a,
     /// span, br) joined, as a reader sees it; a block inside it starts a new piece. An expression stands in as one
     /// word ({total}). Offset of the block's "<".
@@ -174,10 +177,42 @@ fn number_name(v: &str) -> bool {
         || words(v).iter().any(|w| matches!(w.as_str(), "phone" | "tel" | "telepon" | "hp" | "handphone" | "whatsapp" | "otp" | "nominal" | "amount"))
 }
 
+/// A style stripped of whitespace and quotes and lowercased, for checking CSS and JSX style attributes alike.
+fn style_compact(style: &str) -> String {
+    style.chars().filter(|c| !c.is_whitespace() && *c != '"' && *c != '\'').collect::<String>().to_ascii_lowercase()
+}
+
 /// A style that sets display to none: `display: none` in CSS, or `display: "none"` in a style object.
 fn no_display(style: &str) -> bool {
-    let s: String = style.chars().filter(|c| !c.is_whitespace() && *c != '"' && *c != '\'').collect::<String>().to_ascii_lowercase();
-    s.contains("display:none")
+    style_compact(style).contains("display:none")
+}
+
+/// Whether a `<select>` suppresses the browser's native dropdown caret via class or inline style.
+fn select_appearance_none(classes: &[&str], styles: &[&str]) -> bool {
+    classes.iter().any(|c| c.split_whitespace().any(|t| {
+        let base = t.rsplit_once(':').map_or(t, |(_, v)| v).trim_start_matches('!');
+        base == "appearance-none"
+    })) || styles.iter().any(|s| {
+        let c = style_compact(s);
+        c.contains("appearance:none") || c.contains("appearance:base-select")
+    })
+}
+
+/// Whether a `<select>` carries field-level visual styling (border, radius, padding, background, ring, or height).
+fn select_is_styled(classes: &[&str], styles: &[&str]) -> bool {
+    classes.iter().any(|c| c.split_whitespace().any(|t| {
+        let base = t.rsplit_once(':').map_or(t, |(_, v)| v).trim_start_matches('!');
+        matches!(base, "border" | "rounded" | "ring")
+            || ["border-", "rounded-", "p-", "px-", "py-", "pl-", "pr-", "bg-", "ring-", "h-"].iter().any(|p| base.starts_with(p))
+    })) || styles.iter().any(|s| {
+        let c = style_compact(s);
+        c.contains("border") || c.contains("padding") || c.contains("background")
+    })
+}
+
+/// A `<select>` shown as a list box (`multiple` or `size > 1`), which has no dropdown caret.
+fn select_is_listbox(multiple: bool, size: Option<i64>) -> bool {
+    multiple || size.is_some_and(|n| n > 1)
 }
 
 /// A name, id, or type that names the person's own data the browser can fill: email, phone, name, or address.
@@ -866,6 +901,25 @@ mod jsx {
                 if self.out.invalid.is_none() && invalid && !a.has("aria-describedby") && !a.has("aria-errormessage") {
                     self.out.invalid = Some(at);
                 }
+                if self.out.native_select.is_none() && name == "select" {
+                    let multiple = matches!(a.get("multiple"), Some(v) if !matches!(v, Value::Bool(false)));
+                    let size = match a.get("size") {
+                        Some(Value::Num(n)) => Some(*n as i64),
+                        Some(Value::Str(v)) => v.trim().parse::<i64>().ok(),
+                        _ => None,
+                    };
+                    if !select_is_listbox(multiple, size) {
+                        let classes: Vec<String> = class_strings(self.src, &el.opening_element, &["className", "class"]);
+                        let class_refs: Vec<&str> = classes.iter().map(String::as_str).collect();
+                        let style_refs: Vec<&str> = el.opening_element.attributes.iter().filter_map(|i| match i {
+                            JSXAttributeItem::Attribute(at) if text(self.src, at.name.span()) == "style" => Some(text(self.src, at.span)),
+                            _ => None,
+                        }).collect();
+                        if select_is_styled(&class_refs, &style_refs) && !select_appearance_none(&class_refs, &style_refs) {
+                            self.out.native_select = Some(at);
+                        }
+                    }
+                }
             }
             if self.out.dead.is_some() {
                 return;
@@ -1505,6 +1559,16 @@ mod html {
                 }
                 if out.invalid.is_none() && el.attr("aria-invalid").is_some_and(|v| !matches!(v.trim(), "false" | "")) && el.attr("aria-describedby").is_none() && el.attr("aria-errormessage").is_none() {
                     out.invalid = Some(at(t));
+                }
+                if out.native_select.is_none() && el.name() == "select" {
+                    let size = el.attr("size").and_then(|v| v.trim().parse::<i64>().ok());
+                    if !select_is_listbox(el.attr("multiple").is_some(), size) {
+                        let classes: Vec<&str> = el.attr("class").into_iter().collect();
+                        let styles: Vec<&str> = el.attr("style").into_iter().collect();
+                        if select_is_styled(&classes, &styles) && !select_appearance_none(&classes, &styles) {
+                            out.native_select = Some(at(t));
+                        }
+                    }
                 }
             }
             let kind = el.attr("type").map(|t| t.trim().to_ascii_lowercase());
