@@ -66,7 +66,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/design-system.md": 25000,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   // +the same-rule contrast check of ryux scan (owner 2026-12-28)
-  "knowledge/accessibility.md": 18350,
+  "knowledge/accessibility.md": 18400,
   "knowledge/responsive.md": 7600,
   "knowledge/frontend.md": 18200,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help

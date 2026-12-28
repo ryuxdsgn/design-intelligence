@@ -58,6 +58,7 @@ pub struct Ctx<'a> {
     files: HashMap<String, &'a Source>,
     /// The styled controls and Button fills across the folder (RX-DS-01), read once.
     copies: std::cell::OnceCell<Copies>,
+    palette: std::cell::OnceCell<HashSet<String>>,
 }
 
 /// Styled native controls by file, the groups written the same way in several files, and each Button
@@ -1081,6 +1082,84 @@ fn rule_as02(s: &Source, _: &Ctx) -> Vec<Hit> {
     hits
 }
 
+/// Tailwind 4's default palette, shades 50 to 950. Tailwind 3's hex values differ a little, but land on the other side
+/// of 4.5:1 in 3 of the 2,904 pairs of a shade with white or with its own hue.
+const TAILWIND: [(&str, &str); 22] = [
+    ("slate", "f8fafc f1f5f9 e2e8f0 cad5e2 90a1b9 62748e 45556c 314158 1d293d 0f172b 020618"),
+    ("gray", "f9fafb f3f4f6 e5e7eb d1d5dc 99a1af 6a7282 4a5565 364153 1e2939 101828 030712"),
+    ("zinc", "fafafa f4f4f5 e4e4e7 d4d4d8 9f9fa9 71717b 52525c 3f3f46 27272a 18181b 09090b"),
+    ("neutral", "fafafa f5f5f5 e5e5e5 d4d4d4 a1a1a1 737373 525252 404040 262626 171717 0a0a0a"),
+    ("stone", "fafaf9 f5f5f4 e7e5e4 d6d3d1 a6a09b 79716b 57534d 44403b 292524 1c1917 0c0a09"),
+    ("red", "fef2f2 ffe2e2 ffc9c9 ffa2a2 ff6467 fb2c36 e7000b c10007 9f0712 82181a 460809"),
+    ("orange", "fff7ed ffedd4 ffd6a7 ffb86a ff8904 ff6900 f54900 ca3500 9f2d00 7e2a0c 441306"),
+    ("amber", "fffbeb fef3c6 fee685 ffd230 ffb900 fe9a00 e17100 bb4d00 973c00 7b3306 461901"),
+    ("yellow", "fefce8 fef9c2 fff085 ffdf20 fdc700 f0b100 d08700 a65f00 894b00 733e0a 432004"),
+    ("lime", "f7fee7 ecfcca d8f999 bbf451 9ae600 7ccf00 5ea500 497d00 3c6300 35530e 192e03"),
+    ("green", "f0fdf4 dcfce7 b9f8cf 7bf1a8 05df72 00c950 00a63e 008236 016630 0d542b 032e15"),
+    ("emerald", "ecfdf5 d0fae5 a4f4cf 5ee9b5 00d492 00bc7d 009966 007a55 006045 004f3b 002c22"),
+    ("teal", "f0fdfa cbfbf1 96f7e4 46ecd5 00d5be 00bba7 009689 00786f 005f5a 0b4f4a 022f2e"),
+    ("cyan", "ecfeff cefafe a2f4fd 53eafd 00d3f2 00b8db 0092b8 007595 005f78 104e64 053345"),
+    ("sky", "f0f9ff dff2fe b8e6fe 74d4ff 00bcff 00a6f4 0084d1 0069a8 00598a 024a70 052f4a"),
+    ("blue", "eff6ff dbeafe bedbff 8ec5ff 51a2ff 2b7fff 155dfc 1447e6 193cb8 1c398e 162456"),
+    ("indigo", "eef2ff e0e7ff c6d2ff a3b3ff 7c86ff 615fff 4f39f6 432dd7 372aac 312c85 1e1a4d"),
+    ("violet", "f5f3ff ede9fe ddd6ff c4b4ff a684ff 8e51ff 7f22fe 7008e7 5d0ec0 4d179a 2f0d68"),
+    ("purple", "faf5ff f3e8ff e9d4ff dab2ff c27aff ad46ff 9810fa 8200db 6e11b0 59168b 3c0366"),
+    ("fuchsia", "fdf4ff fae8ff f6cfff f4a8ff ed6aff e12afb c800de a800b7 8a0194 721378 4b004f"),
+    ("pink", "fdf2f8 fce7f3 fccee8 fda5d5 fb64b6 f6339a e60076 c6005c a3004c 861043 510424"),
+    ("rose", "fff1f2 ffe4e6 ffccd3 ffa1ad ff637e ff2056 ec003f c70036 a50036 8b0836 4d0218"),
+];
+const SHADES: [&str; 11] = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+
+/// The colour names a project sets itself, in a theme (`--color-green-500:`) or a tailwind.config: their default
+/// value is not what the page shows.
+fn own_palette<'c>(c: &'c Ctx) -> &'c HashSet<String> {
+    c.palette.get_or_init(|| {
+        let mut out = HashSet::new();
+        for (path, s) in &c.files {
+            for m in re(r"--color-([a-z]+)-\d+\s*:", "g").match_all(&s.text) {
+                out.insert(m.g(1).to_string());
+            }
+            if path.contains("tailwind.config") {
+                for m in re(r#"\b([a-z]+)["']?\s*:"#, "g").match_all(&s.text) {
+                    out.insert(m.g(1).to_string());
+                }
+            }
+        }
+        out
+    })
+}
+
+/// The pieces of `body` between separators that sit outside quotes and brackets, each with its byte offset.
+fn pieces(body: &str, separator: char) -> Vec<(usize, &str)> {
+    let mut out = Vec::new();
+    let (mut from, mut depth, mut quote) = (0, 0usize, None);
+    for (i, c) in body.char_indices() {
+        match (quote, c) {
+            (Some(q), _) if c == q => quote = None,
+            (Some(_), _) => {}
+            (None, '"' | '\'' | '`') => quote = Some(c),
+            (None, '(' | '[') => depth += 1,
+            (None, ')' | ']') => depth = depth.saturating_sub(1),
+            (None, _) if c == separator && depth == 0 => {
+                out.push((from, &body[from..i]));
+                from = i + 1;
+            }
+            _ => {}
+        }
+    }
+    out.push((from, &body[from..]));
+    out
+}
+
+/// The tag an inline style at byte `at` sits in, from its "<".
+fn tag_before(text: &str, at: usize) -> &str {
+    let mut from = at.saturating_sub(400);
+    while !text.is_char_boundary(from) {
+        from += 1;
+    }
+    text[from..at].rfind('<').map_or("", |i| &text[from + i..at])
+}
+
 /// The declarations of each innermost `{ }` block and each style attribute, as (byte offset of the body, selector, body).
 fn style_blocks(text: &str) -> Vec<(usize, &str, &str)> {
     let mut out = Vec::new();
@@ -1093,7 +1172,8 @@ fn style_blocks(text: &str) -> Vec<(usize, &str, &str)> {
             }
             '}' => {
                 if let Some((from, at)) = open.take() {
-                    out.push((at + 1, text[from..at].trim(), &text[at + 1..i]));
+                    let selector = text[from..at].trim();
+                    out.push((at + 1, if selector.is_empty() { tag_before(text, at) } else { selector }, &text[at + 1..i]));
                 }
                 edge = i + 1;
             }
@@ -1104,13 +1184,14 @@ fn style_blocks(text: &str) -> Vec<(usize, &str, &str)> {
     for m in re(r#"\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')"#, "g").match_all(text) {
         let body = if m.has(1) { m.g(1) } else { m.g(2) };
         let at = m.start + m.g(0).len() - body.len() - 1;
-        out.push((at, "", &text[at..at + body.len()]));
+        out.push((at, tag_before(text, at), &text[at..at + body.len()]));
     }
     out
 }
 
-/// A solid colour as channels from 0 to 1: hex, white, black, or a custom property the file sets exactly once (one set
-/// twice may be a theme, so its value is not known here). None for anything else, an alpha hex included.
+/// A solid colour as hex and as channels from 0 to 1: hex, white, black, rgb(), hsl(), oklch(), or a custom property the
+/// file sets exactly once (one set twice may be a theme, so its value is not known here). None for anything else, a
+/// see-through colour included.
 fn solid(value: &str, vars: &HashMap<String, Vec<String>>) -> Option<(String, crate::audit::Rgb)> {
     let mut v = value.trim().to_lowercase();
     for _ in 0..4 {
@@ -1120,72 +1201,180 @@ fn solid(value: &str, vars: &HashMap<String, Vec<String>>) -> Option<(String, cr
             _ => return None,
         }
     }
-    let v = match v.as_str() { "white" => "#ffffff", "black" => "#000000", other => other };
-    if !re(r"^#(?:[0-9a-f]{3}|[0-9a-f]{6})$", "").test(v) {
-        return None;
-    }
-    let hex = crate::drift::norm_hex(v);
+    let hex = if let Some(m) = re(r"^(rgba?|hsla?|oklch)\(([^()]*)\)$", "").exec(&v) {
+        let args = m.g(2).replace("none", "0");
+        let parts: Vec<&str> = args.split(|c: char| c == ',' || c == '/' || c.is_whitespace()).filter(|p| !p.is_empty()).collect();
+        if parts.len() > 3 && !matches!(parts[3], "1" | "1.0" | "100%") {
+            return None;
+        }
+        crate::drift::colour_fn(m.g(1), &args)?
+    } else {
+        let v = match v.as_str() { "white" => "#ffffff", "black" => "#000000", other => other };
+        if !re(r"^#(?:[0-9a-f]{3}|[0-9a-f]{6})$", "").test(v) {
+            return None;
+        }
+        crate::drift::norm_hex(v)
+    };
     let c = |i: usize| f64::from(u8::from_str_radix(&hex[i..i + 2], 16).unwrap_or(0)) / 255.0;
     let rgb = crate::audit::Rgb { r: c(1), g: c(3), b: c(5) };
     Some((hex, rgb))
 }
 
-/// Text and background colours set in the same rule. A warn, not a fail: the cascade can still change either one; the
-/// rendered scan is the check that decides.
-fn rule_a11y01_pair(s: &Source, _: &Ctx) -> Vec<Hit> {
+/// A text and a background colour set together, and what decides how much contrast they need.
+#[derive(Default)]
+struct Pair<'a> {
+    ink: Option<(usize, &'a str)>,
+    fill: Option<&'a str>,
+    px: Option<f64>,
+    bold: bool,
+    /// An icon or another mark, not words.
+    mark: bool,
+    /// Something else changes the colours seen (an opacity, a gradient, a second colour).
+    unsure: bool,
+}
+
+/// The pair in a block of CSS declarations, or in a style object ({ backgroundColor: "#fff" }) outside a stylesheet.
+fn declared<'a>(at: usize, body: &'a str, stylesheet: bool) -> Pair<'a> {
+    let object = !stylesheet && !body.contains(';') && re(r#":\s*["'`]"#, "").test(body);
+    let mut p = Pair::default();
+    for (offset, d) in pieces(body, if object { ',' } else { ';' }) {
+        if object && d.trim_start().starts_with("...") {
+            p.unsure = true;
+        }
+        let Some((name, value)) = d.split_once(':') else { continue };
+        let mut name = name.trim().trim_matches(['"', '\'']).to_string();
+        let mut value = value.trim().trim_end_matches("!important").trim();
+        if object {
+            name = name.chars().flat_map(|c| if c.is_ascii_uppercase() { vec!['-', c.to_ascii_lowercase()] } else { vec![c] }).collect();
+            value = ['"', '\'', '`'].iter().find_map(|q| value.strip_prefix(*q)?.strip_suffix(*q)).unwrap_or(value);
+        }
+        match name.to_lowercase().as_str() {
+            "color" => p.ink = Some((at + offset + d.len() - d.trim_start().len(), value)),
+            "background" | "background-color" => p.fill = Some(value),
+            "font-size" => {
+                let bare = if object { value } else { "" };
+                p.px = value.strip_suffix("px").map(parse_float).or(value.strip_suffix("rem").map(|v| parse_float(v) * 16.0)).or(bare.parse().ok());
+            }
+            "font-weight" => p.bold = value == "bold" || parse_float(value) >= 700.0,
+            "background-image" | "background-clip" | "-webkit-background-clip" | "-webkit-text-fill-color" | "opacity" | "filter" | "mix-blend-mode" => p.unsure = true,
+            _ => {}
+        }
+    }
+    p
+}
+
+/// The pair in one string of Tailwind classes. Only classes with no variant: hover: and dark: are other states.
+fn classed(at: usize, classes: &str) -> Pair<'_> {
+    let mut p = Pair::default();
+    let (mut w, mut h) = (None, None);
+    let mut offset = at;
+    for token in classes.split(char::is_whitespace) {
+        let start = offset;
+        offset += token.len() + classes[offset - at + token.len()..].chars().next().map_or(0, char::len_utf8);
+        let class = token.trim_end_matches(';').trim_matches('!');
+        if class.split('[').next().is_some_and(|c| c.contains(':')) || class.starts_with("[") {
+            continue;
+        }
+        if let Some(name) = class.strip_prefix("bg-") {
+            p.unsure |= p.fill.is_some_and(|f| f != name);
+            p.fill = Some(name);
+        } else if let Some(name) = class.strip_prefix("text-") {
+            let size = name.split('/').next().unwrap_or(name);
+            let px = match size {
+                "xs" | "sm" | "base" | "lg" => Some(16.0),
+                "xl" => Some(20.0),
+                "2xl" | "3xl" | "4xl" | "5xl" | "6xl" | "7xl" | "8xl" | "9xl" => Some(24.0),
+                _ => size.strip_prefix('[').and_then(|v| v.strip_suffix("px]").map(parse_float).or(v.strip_suffix("rem]").map(|v| parse_float(v) * 16.0))),
+            };
+            if px.is_some() {
+                p.px = px;
+            } else if !matches!(name, "left" | "center" | "right" | "justify" | "start" | "end" | "wrap" | "nowrap" | "balance" | "pretty" | "ellipsis" | "clip") {
+                p.unsure |= p.ink.is_some_and(|(_, i)| i != name);
+                p.ink = Some((start, name));
+            }
+        } else if matches!(class, "font-bold" | "font-extrabold" | "font-black") {
+            p.bold = true;
+        } else if class == "sr-only" || class.starts_with("mix-blend-") || (class.starts_with("opacity-") && class != "opacity-100") {
+            p.unsure = true;
+        } else if let Some(n) = class.strip_prefix("size-") {
+            (w, h) = (Some(n), Some(n));
+        } else if let Some(n) = class.strip_prefix("w-") {
+            w = Some(n);
+        } else if let Some(n) = class.strip_prefix("h-") {
+            h = Some(n);
+        }
+    }
+    // a small fixed square holds an icon or initials
+    p.mark = w == h && w.and_then(|n| n.parse::<f64>().ok()).is_some_and(|n| n <= 12.0);
+    p
+}
+
+/// A Tailwind colour by the name after bg- or text-: white, black, a shade of the default palette the project does not
+/// set itself, or a value in brackets.
+fn tailwind(name: &str, own: &HashSet<String>) -> Option<(String, crate::audit::Rgb)> {
+    let value = if let Some(v) = name.strip_prefix('[').and_then(|v| v.strip_suffix(']')) {
+        v.replace('_', " ")
+    } else if let Some((hue, shade)) = name.rsplit_once('-') {
+        let at = SHADES.iter().position(|s| *s == shade)?;
+        let (_, shades) = TAILWIND.iter().find(|(n, _)| *n == hue && !own.contains(hue))?;
+        format!("#{}", shades.split(' ').nth(at)?)
+    } else {
+        name.to_string()
+    };
+    solid(&value, &HashMap::new())
+}
+
+/// Text and background colours set together: in one CSS rule, a style attribute or object, or one string of Tailwind
+/// classes. A warn, not a fail: the cascade can still change either one; the rendered scan is the check that decides.
+fn rule_a11y01_pair(s: &Source, c: &Ctx) -> Vec<Hit> {
     let text = &s.text;
     let mut vars: HashMap<String, Vec<String>> = HashMap::new();
     for m in re(r"(--[\w-]+)\s*:\s*([^;{}]+)", "g").match_all(text) {
         vars.entry(m.g(1).to_lowercase()).or_default().push(m.g(2).trim().to_lowercase());
     }
-    let mut found: Vec<(String, String, usize, f64, f64, usize)> = Vec::new();
-    for (at, selector, body) in style_blocks(text) {
-        // WCAG exempts a disabled control
-        if re(r"disabled", "i").test(selector) {
-            continue;
+    let mut found: Vec<(String, usize, f64, f64, usize)> = Vec::new();
+    let mut judge = |p: Pair, selector: &str, classes: bool| {
+        let (Some((index, ink)), Some(fill), false) = (p.ink, p.fill, p.unsure) else { return };
+        let read = |v: &str| if classes { tailwind(v, own_palette(c)) } else { solid(v, &vars) };
+        let (Some((a, a_rgb)), Some((b, b_rgb))) = (read(ink), read(fill)) else { return };
+        // one colour on itself hides the text on purpose; WCAG exempts a disabled control
+        if a == b || re(r"disabled", "i").test(selector) {
+            return;
         }
-        let (mut ink, mut fill, mut size, mut bold, mut unsure) = (None, None, None, false, false);
-        let mut offset = at;
-        for d in body.split(';') {
-            if let Some((name, value)) = d.split_once(':') {
-                let value = value.trim().trim_end_matches("!important").trim();
-                match name.trim().to_lowercase().as_str() {
-                    "color" => ink = Some((offset + d.len() - d.trim_start().len(), value)),
-                    "background" | "background-color" => fill = Some(value),
-                    "font-size" => size = value.strip_suffix("px").map(parse_float).or(value.strip_suffix("rem").map(|v| parse_float(v) * 16.0)),
-                    "font-weight" => bold = value == "bold" || parse_float(value) >= 700.0,
-                    // the colours seen are not the colours written
-                    "background-image" | "background-clip" | "-webkit-background-clip" | "-webkit-text-fill-color" | "opacity" | "filter" | "mix-blend-mode" => unsure = true,
-                    _ => {}
-                }
-            }
-            offset += d.len() + 1;
-        }
-        let (Some((index, ink)), Some(fill), false) = (ink, fill, unsure) else { continue };
-        let (Some((ink, a)), Some((fill, b))) = (solid(ink, &vars), solid(fill, &vars)) else { continue };
-        // one colour on itself hides the text on purpose
-        if ink == fill {
-            continue;
+        let r = crate::audit::contrast(crate::audit::luminance(a_rgb, 0.04045), crate::audit::luminance(b_rgb, 0.04045));
+        // a page nobody could read: the colours on body are a canvas and a default its sections replace
+        if r < 1.5 && re(r"(?:^|,)\s*(?:body|html|:root)\s*(?:,|$)", "").test(selector) {
+            return;
         }
         // 3:1 for large text, and for a rule that paints a mark rather than words
-        let mark = re(r"::?(?:before|after)\b|(?:icon|\bico|dot|logo|avatar|mark|badge-num|chevron|arrow|check|step|\bnum)\b", "i").test(selector);
-        let large = size.is_some_and(|v| v >= 24.0 || (bold && v >= 18.66));
+        let mark = p.mark || re(r"::?(?:before|after)\b|(?:icon|\bico|dot|logo|avatar|mark|badge-num|chevron|arrow|check|step|\bnum)\b", "i").test(selector);
+        let large = p.px.is_some_and(|v| v >= 24.0 || (p.bold && v >= 18.66));
         let need = if mark || large { 3.0 } else { 4.5 };
-        let r = crate::audit::contrast(crate::audit::luminance(a, 0.04045), crate::audit::luminance(b, 0.04045));
         if r >= need {
-            continue;
+            return;
         }
-        match found.iter_mut().find(|f| f.0 == ink && f.1 == fill) {
-            Some(f) => f.5 += 1,
-            None => found.push((ink, fill, index, r, need, 0)),
+        let pair = if classes { format!("text-{ink} on bg-{fill} ({a} on {b})") } else { format!("{a} on {b}") };
+        match found.iter_mut().find(|f| f.0 == pair) {
+            Some(f) => f.4 += 1,
+            None => found.push((pair, index, r, need, 0)),
         }
+    };
+    for (at, selector, body) in style_blocks(text) {
+        judge(declared(at, body, STYLE.contains(&s.ext.as_str())), selector, false);
+    }
+    let mut at = 0;
+    for run in text.split(['"', '\'', '`', '{', '}', '<']) {
+        if run.contains("bg-") && run.contains("text-") {
+            judge(classed(at, run), "", true);
+        }
+        at += run.len() + 1;
     }
     found
         .into_iter()
-        .map(|(ink, fill, index, r, need, more)| {
+        .map(|(pair, index, r, need, more)| {
             let large = if need == 4.5 { " (3:1 from 24px, or 18.66px bold)" } else { "" };
             let more = if more > 0 { format!("; {more} more with the same colors") } else { String::new() };
-            hit(len16(&text[..index]), format!("{ink} on {fill}, set in one rule: contrast {}:1, needs {}:1{large}{more}: darken one or lighten the other", crate::audit::ratio_text(r, need), num_str(need)))
+            hit(len16(&text[..index]), format!("{pair}, set together: contrast {}:1, needs {}:1{large}{more}: darken one or lighten the other", crate::audit::ratio_text(r, need), num_str(need)))
         })
         .collect()
 }
@@ -1848,7 +2037,7 @@ fn detectors() -> &'static [Detector] {
         Detector { rule: "RX-AS-04", level: "warn", exts: code, folder: false, find: rule_as04 },
         Detector { rule: "RX-AS-01", level: "warn", exts: code, folder: false, find: rule_as01 },
         Detector { rule: "RX-AS-02", level: "warn", exts: code, folder: false, find: rule_as02 },
-        Detector { rule: "RX-A11Y-01", level: "warn", exts: markup_style, folder: false, find: rule_a11y01_pair },
+        Detector { rule: "RX-A11Y-01", level: "warn", exts: visual, folder: false, find: rule_a11y01_pair },
         Detector { rule: "RX-A11Y-02", level: "fail", exts: code, folder: false, find: rule_a11y02_zoom },
         Detector { rule: "RX-A11Y-02", level: "warn", exts: visual, folder: false, find: rule_a11y02_small },
         Detector { rule: "RX-A11Y-03", level: "fail", exts: markup, folder: false, find: rule_a11y03_tabindex },
@@ -2113,6 +2302,7 @@ fn run(sources: &[Source], opts: ScanOptions, detectors: &[Detector]) -> Vec<Val
             components: None,
             files: HashMap::new(),
             copies: Default::default(),
+            palette: Default::default(),
         }
     } else {
         Ctx::default()
@@ -2193,10 +2383,57 @@ mod tests {
             ".h{color:#fff;background:#3b82f6;font-size:32px}",
             ".icon{color:#fff;background:#3b82f6}",
             "}}{.b{",
+            ".b{color:rgb(255 255 255 / .5);background:#0b5}",
+            // the sections set their own; a readable-but-weak body still warns
+            "body{color:#eef2ec;background:#fbf6ec}",
         ] {
             assert!(weak("a.css", quiet).is_empty(), "{quiet}");
         }
         assert_eq!(weak("a.css", ".h{color:#fff;background:#3b82f6;font-size:16px}").len(), 1);
+        assert_eq!(weak("a.css", "body{color:#bbb;background:#fff}").len(), 1);
+        for raw in ["rgb(0, 187, 85)", "rgb(0 187 85 / 100%)", "oklch(72.3% 0.219 149.579)", "hsl(147 100% 37%)"] {
+            assert_eq!(weak("a.css", &format!(".b{{background:{raw};color:#fff}}")).len(), 1, "{raw}");
+        }
+    }
+
+    #[test]
+    fn weak_colours_in_a_style_object_or_tailwind_classes_warn() {
+        let weak = |path: &str, raw: &str| found(path, raw, "RX-A11Y-01", "contrast");
+        for bad in [
+            r##"<b style={{ backgroundColor: "#0b5", color: "#fff" }}>x</b>"##,
+            r##"const s = { btn: { background: "rgb(0, 187, 85)", color: 'white', fontSize: 16 } };"##,
+            r#"<b className="bg-green-500 px-4 text-sm text-white">x</b>"#,
+            r#"<b className={cn("bg-[#0b5] text-white", on && "x")}>x</b>"#,
+            r#"<b className="bg-[oklch(0.72_0.22_149)] text-white hover:bg-green-900">x</b>"#,
+            r#"const v = { ok: "bg-green-100 text-green-500 font-bold" };"#,
+        ] {
+            assert_eq!(weak("a.tsx", bad).len(), 1, "{bad}");
+        }
+        assert_eq!(weak("a.html", "<b class=\"é bg-green-500 text-white\">x</b>"), ["1:26"]);
+        assert_eq!(weak("a.css", ".b { @apply bg-green-500 text-white; }").len(), 1);
+        for quiet in [
+            r##"<b style={{ background: "#0b5", color: "#fff", ...over }}>x</b>"##,
+            r##"<b style={{ background: on ? "#0b5" : "#030", color: "#fff" }}>x</b>"##,
+            r##"<b style={{ background: "#3b82f6", color: "#fff", fontSize: 32 }}>x</b>"##,
+            r##"<button disabled style={{ background: "#0b5", color: "#fff" }}>x</button>"##,
+            r#"<b className="bg-green-800 text-white">x</b>"#,
+            r#"<b className="text-white hover:bg-green-500">x</b>"#,
+            r#"<b className="bg-green-500/20 text-white">x</b>"#,
+            r#"<b className="bg-primary text-white">x</b>"#,
+            r#"<b className="bg-green-500 text-white opacity-50">x</b>"#,
+            r#"<b className="bg-blue-500 text-white text-2xl">x</b>"#,
+            r#"<b className="size-8 bg-blue-500 text-white"><Check /></b>"#,
+            r#"<b className="bg-white text-center">x</b>"#,
+        ] {
+            assert!(weak("a.tsx", quiet).is_empty(), "{quiet}");
+        }
+        // a project's own green is not Tailwind's
+        let own = |css: &str| {
+            let o = ScanOptions { folder: true, skip: HashSet::new(), design: None, components: None, context: Vec::new() };
+            let page = r#"<b className="bg-green-500 text-white">x</b>"#;
+            scan_sources(&[to_source("a.tsx", page), to_source("t.css", css)], o).iter().filter(|f| f["rule"] == "RX-A11Y-01").count()
+        };
+        assert_eq!((own(""), own("@theme { --color-green-500: #030; }")), (1, 0));
     }
 
     #[test]

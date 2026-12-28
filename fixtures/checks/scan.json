@@ -3983,6 +3983,14 @@
    },
    {
     "level": "warn",
+    "rule": "RX-A11Y-01",
+    "file": "x.tsx",
+    "line": 1,
+    "column": 30,
+    "message": "text-[#123456] on bg-[#9E3B22] (#123456 on #9e3b22), set together: contrast 1.88:1, needs 4.5:1 (3:1 from 24px, or 18.66px bold): darken one or lighten the other"
+   },
+   {
+    "level": "warn",
     "rule": "RX-DS-03",
     "file": "x.tsx",
     "line": 1,

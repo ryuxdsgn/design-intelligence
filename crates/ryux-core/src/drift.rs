@@ -128,7 +128,7 @@ const NEUTRAL: [&str; 2] = ["#ffffff", "#000000"];
 const STYLE_EXTS: [&str; 4] = ["css", "scss", "sass", "less"];
 
 /// rgb(), hsl(), or oklch() as hex (alpha dropped), or None when the arguments do not read.
-fn colour_fn(name: &str, args: &str) -> Option<String> {
+pub(crate) fn colour_fn(name: &str, args: &str) -> Option<String> {
     let parts: Vec<&str> = args.split(|c: char| c == ',' || c == '/' || c.is_whitespace()).filter(|p| !p.is_empty()).collect();
     let val = |i: usize, scale: f64| -> Option<f64> {
         let p = parts.get(i)?;

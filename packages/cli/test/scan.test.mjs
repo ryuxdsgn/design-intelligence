@@ -454,6 +454,9 @@ test("scan leaves out what git ignores, unless that folder is named, and says wh
   const named = run(dir, ["scan", join("src", "big.html"), "--json"]);
   assert.equal(named.code, 2, "a named file that was not read is not a pass");
   assert.deepEqual([JSON.parse(named.out).ok, JSON.parse(named.out).notScanned], [false, [join("src", "big.html")]]);
+  const hook = run(dir, ["scan", "--hook"], JSON.stringify({ tool_input: { file_path: join(dir, "src", "big.html") } }));
+  assert.equal(hook.code, 2, "the hook says it did not read the edited file");
+  assert.match(hook.out, /^Not scanned, over 512 KB: .*big\.html\.\n$/);
   rmSync(dir, { recursive: true, force: true });
 });
 

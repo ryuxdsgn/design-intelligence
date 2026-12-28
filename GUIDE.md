@@ -98,6 +98,13 @@ images with no alt text, zoom turned off, focus outlines removed from controls, 
 more. A fail exits 1; a warn is worth a look. `--list-rules` shows every check and the RX rule
 behind it.
 
+Contrast is checked in source too, where a text and a background colour are set together: one CSS rule, a style
+attribute or object, or one string of Tailwind classes. That is a warn, because another rule can still change either
+colour; the measurement on a URL decides.
+
+In a git repository, a folder scan leaves out what git ignores; name an ignored folder to scan it. A file over 512 KB is
+not read: the scan names it, and exits 2 when you asked for that file.
+
 Give it a URL and it renders the page at 320, 390, and 1280 px and measures it: sideways scroll,
 text contrast, target size, and text that collides. Text over an image or a gradient is skipped
 rather than guessed. This needs Playwright in your project (`npm i -D playwright && npx playwright
@@ -126,7 +133,7 @@ the CLI of that version.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: ryuxdsgn/design-intelligence@v2.25.11
+- uses: ryuxdsgn/design-intelligence@v2.26.1
   with:
     paths: src            # files or folders, separated by spaces (default: the repository)
     args: --design        # any other scan options

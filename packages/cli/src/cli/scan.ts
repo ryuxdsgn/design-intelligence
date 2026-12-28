@@ -196,6 +196,13 @@ function report(findings: ScanFinding[], files: number, pages = 0): string {
   return lines.join("\n");
 }
 
+/** The files left out for their size, so a scan that skipped one does not read as a pass. */
+function tooBigLine(files: string[]): string {
+  if (!files.length) return "";
+  const names = files.slice(0, 3).map((f) => relative(process.cwd(), f) || f).join(", ");
+  return `Not scanned, over ${MAX_BYTES / 1024} KB: ${names}${files.length > 3 ? `, and ${files.length - 3} more (--json lists all)` : ""}.`;
+}
+
 export async function runScan(argv: string[]): Promise<void> {
   const paths: string[] = [];
   const skip = new Set<string>();
@@ -248,16 +255,20 @@ export async function runScan(argv: string[]): Promise<void> {
     // A hook must never block an edit by crashing: anything unexpected ends quietly with exit 0.
     // the real path, so a file named through a symlink (/var for /private/var) is the same file its app holds
     let files: string[];
-    let findings: Awaited<ReturnType<typeof scanPaths>>["findings"];
+    let findings: ScanFinding[];
+    let tooBig: string[];
     try {
       files = (await hookFiles()).filter((f) => existsSync(f) && scannable(f)).map((f) => realpathSync(f));
       if (!files.length) return;
-      findings = (await scanPaths(files, skip, design, await peersOf(files))).findings.filter((f) => f.level !== "note");
+      const scanned = await scanPaths(files, skip, design, await peersOf(files));
+      findings = scanned.findings.filter((f) => f.level !== "note");
+      tooBig = scanned.tooBig;
     } catch {
       return; // a folder it cannot read, a file gone mid-edit: the edit goes on unscanned
     }
-    if (!findings.length) return;
-    const message = `RYUX scan found ${findings.length} issue${findings.length === 1 ? "" : "s"} in the file${files.length === 1 ? "" : "s"} you just edited. Fix each fail; for each warn, fix it or add a ryux-ignore comment with the reason.\n${report(findings, files.length)}`;
+    if (!findings.length && !tooBig.length) return;
+    const found = `RYUX scan found ${findings.length} issue${findings.length === 1 ? "" : "s"} in the file${files.length === 1 ? "" : "s"} you just edited. Fix each fail; for each warn, fix it or add a ryux-ignore comment with the reason.\n${report(findings, files.length - tooBig.length)}`;
+    const message = [findings.length ? found : "", tooBigLine(tooBig)].filter(Boolean).join("\n");
     // Claude Code shows stderr to the agent on exit 2. Codex and Cursor read context from JSON on stdout
     // and keep the edit's own result.
     if (hookFormat === "codex") console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: message } }));
@@ -307,10 +318,7 @@ export async function runScan(argv: string[]): Promise<void> {
     return;
   }
   console.log(report(findings, files, urls.length));
-  if (tooBig.length) {
-    const names = tooBig.slice(0, 3).map((f) => relative(process.cwd(), f) || f).join(", ");
-    console.log(`Not scanned, over ${MAX_BYTES / 1024} KB: ${names}${tooBig.length > 3 ? `, and ${tooBig.length - 3} more (--json lists all)` : ""}.`);
-  }
+  if (tooBig.length) console.log(tooBigLine(tooBig));
   if (sheet && urls.length) console.log(`Contact sheet: ${sheet} (every width in one image, default state). Inspect it instead of one screenshot per width.`);
   else if (urls.length) console.log("Add --sheet to get every width in one image to inspect.");
   const moves = motionReport(motion);
