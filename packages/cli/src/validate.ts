@@ -35,7 +35,8 @@ export function expectedFiles(): string[] {
 export const SIZE_BUDGETS: Record<string, number> = {
   "SKILL.md": 19700,
   "capabilities/analyze.md": 9400,
-  "capabilities/analyze-research.md": 5300,
+  // +the full untrusted-content rule: this guide reads text outsiders write (Snyk W011, 2026-12-29)
+  "capabilities/analyze-research.md": 6200,
   "capabilities/analyze-discovery.md": 4400,
   // +RYUX frame for options pages (owner 2026-12-10); the test ceiling stays 29,000
   "capabilities/design.md": 28990,
