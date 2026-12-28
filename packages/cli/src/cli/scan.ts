@@ -1,6 +1,7 @@
 // `ryux scan`: run the deterministic detectors (ryux-core, through ../engine.ts) over files and folders, measure rendered
 // pages given as URLs (./page-scan.ts), or check the file an agent just edited (--hook, fed by a
 // Claude Code PostToolUse hook on stdin).
+import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync, realpathSync, statSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
 import { join, relative, resolve } from "node:path";
@@ -27,11 +28,19 @@ function readOne(path: string): RawSource | undefined {
 const scannable = (path: string): boolean =>
   SCAN_EXTS.includes(path.slice(path.lastIndexOf(".") + 1).toLowerCase()) && !/\.(?:min\.\w+|d\.ts)$/.test(path);
 
-async function walk(dir: string, out: string[]): Promise<void> {
+/** The files and folders under a folder that git ignores; none outside a repository or without git. A folder that is
+ *  itself ignored lists only itself, so naming it still scans it. */
+function ignoredByGit(dir: string): Set<string> {
+  const r = spawnSync("git", ["ls-files", "-z", "--others", "--ignored", "--exclude-standard", "--directory"], { cwd: dir, encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  return new Set(r.status === 0 ? r.stdout.split("\0").filter(Boolean).map((p) => join(dir, p.replace(/\/$/, ""))) : []);
+}
+
+async function walk(dir: string, out: string[], ignored = ignoredByGit(dir)): Promise<void> {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     if (entry.name.startsWith(".") || SKIP_DIRS.has(entry.name)) continue;
     const full = join(dir, entry.name);
-    if (entry.isDirectory()) await walk(full, out);
+    if (ignored.has(full)) continue;
+    if (entry.isDirectory()) await walk(full, out, ignored);
     else if (entry.isFile() && scannable(full)) out.push(full);
   }
 }
@@ -83,7 +92,7 @@ export function componentsChoice(near?: string): string | undefined {
   return undefined;
 }
 
-async function scanPaths(paths: string[], skip: Set<string>, design?: Direction, peers?: RawSource[], components = componentsChoice(paths[0])): Promise<{ files: number; findings: ScanFinding[]; sources: RawSource[] }> {
+async function scanPaths(paths: string[], skip: Set<string>, design?: Direction, peers?: RawSource[], components = componentsChoice(paths[0])): Promise<{ files: number; findings: ScanFinding[]; sources: RawSource[]; tooBig: string[] }> {
   const files: string[] = [];
   let folder = false;
   for (const p of paths) {
@@ -93,7 +102,8 @@ async function scanPaths(paths: string[], skip: Set<string>, design?: Direction,
     } else if (scannable(p)) files.push(p);
   }
   const sources = await readSources(files);
-  return { files: sources.length, findings: scanReading(sources, { folder, skip, design, peers, components }, readOne), sources };
+  const tooBig = files.filter((f) => statSync(f).size > MAX_BYTES);
+  return { files: sources.length, findings: scanReading(sources, { folder, skip, design, peers, components }, readOne), sources, tooBig };
 }
 
 /** Every file a folder scan reads, as sources (the inventory and its verify read the same tree). */
@@ -186,6 +196,13 @@ function report(findings: ScanFinding[], files: number, pages = 0): string {
   return lines.join("\n");
 }
 
+/** The files left out for their size, so a scan that skipped one does not read as a pass. */
+function tooBigLine(files: string[]): string {
+  if (!files.length) return "";
+  const names = files.slice(0, 3).map((f) => relative(process.cwd(), f) || f).join(", ");
+  return `Not scanned, over ${MAX_BYTES / 1024} KB: ${names}${files.length > 3 ? `, and ${files.length - 3} more (--json lists all)` : ""}.`;
+}
+
 export async function runScan(argv: string[]): Promise<void> {
   const paths: string[] = [];
   const skip = new Set<string>();
@@ -238,16 +255,20 @@ export async function runScan(argv: string[]): Promise<void> {
     // A hook must never block an edit by crashing: anything unexpected ends quietly with exit 0.
     // the real path, so a file named through a symlink (/var for /private/var) is the same file its app holds
     let files: string[];
-    let findings: Awaited<ReturnType<typeof scanPaths>>["findings"];
+    let findings: ScanFinding[];
+    let tooBig: string[];
     try {
       files = (await hookFiles()).filter((f) => existsSync(f) && scannable(f)).map((f) => realpathSync(f));
       if (!files.length) return;
-      findings = (await scanPaths(files, skip, design, await peersOf(files))).findings.filter((f) => f.level !== "note");
+      const scanned = await scanPaths(files, skip, design, await peersOf(files));
+      findings = scanned.findings.filter((f) => f.level !== "note");
+      tooBig = scanned.tooBig;
     } catch {
       return; // a folder it cannot read, a file gone mid-edit: the edit goes on unscanned
     }
-    if (!findings.length) return;
-    const message = `RYUX scan found ${findings.length} issue${findings.length === 1 ? "" : "s"} in the file${files.length === 1 ? "" : "s"} you just edited. Fix each fail; for each warn, fix it or add a ryux-ignore comment with the reason.\n${report(findings, files.length)}`;
+    if (!findings.length && !tooBig.length) return;
+    const found = `RYUX scan found ${findings.length} issue${findings.length === 1 ? "" : "s"} in the file${files.length === 1 ? "" : "s"} you just edited. Fix each fail; for each warn, fix it or add a ryux-ignore comment with the reason.\n${report(findings, files.length - tooBig.length)}`;
+    const message = [findings.length ? found : "", tooBigLine(tooBig)].filter(Boolean).join("\n");
     // Claude Code shows stderr to the agent on exit 2. Codex and Cursor read context from JSON on stdout
     // and keep the edit's own result.
     if (hookFormat === "codex") console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse", additionalContext: message } }));
@@ -270,8 +291,8 @@ export async function runScan(argv: string[]): Promise<void> {
     process.exitCode = 2;
     return;
   }
-  const scanned = targets.length ? await scanPaths(targets, skip, design) : { files: 0, findings: [] as ScanFinding[], sources: [] as RawSource[] };
-  const { files, sources } = scanned;
+  const scanned = targets.length ? await scanPaths(targets, skip, design) : { files: 0, findings: [] as ScanFinding[], sources: [] as RawSource[], tooBig: [] as string[] };
+  const { files, sources, tooBig } = scanned;
   const findings = scanned.findings.filter((f) => f.level !== "note");
   const motion = scanned.findings.filter((f) => f.level === "note");
   const drift = design && designFile ? { file: designFile, read: { colours: design.colours.length, fonts: design.fonts, radius: design.radius, durations: design.durations }, notRead: design.unread, unused: unused(sources, design) } : undefined;
@@ -287,13 +308,17 @@ export async function runScan(argv: string[]): Promise<void> {
       return;
     }
   }
-  const ok = !findings.some((f) => f.level === "fail");
-  if (!ok) process.exitCode = 1;
+  const failed = findings.some((f) => f.level === "fail");
+  // a file named on the command line and not read is not a pass
+  const unread = tooBig.some((f) => targets.includes(f));
+  const ok = !failed && !unread;
+  if (!ok) process.exitCode = failed ? 1 : 2;
   if (opts.json) {
-    console.log(JSON.stringify({ ok, cli: VERSION, files, pages: urls.length, widths: urls.length ? widths : [], ...(sheet && urls.length ? { sheet } : {}), ...(drift ? { design: drift } : {}), ...(ignored.length ? { ignored } : {}), findings, motion }, null, 2));
+    console.log(JSON.stringify({ ok, cli: VERSION, files, pages: urls.length, widths: urls.length ? widths : [], ...(sheet && urls.length ? { sheet } : {}), ...(drift ? { design: drift } : {}), ...(ignored.length ? { ignored } : {}), ...(tooBig.length ? { notScanned: tooBig.map((f) => relative(process.cwd(), f) || f) } : {}), findings, motion }, null, 2));
     return;
   }
   console.log(report(findings, files, urls.length));
+  if (tooBig.length) console.log(tooBigLine(tooBig));
   if (sheet && urls.length) console.log(`Contact sheet: ${sheet} (every width in one image, default state). Inspect it instead of one screenshot per width.`);
   else if (urls.length) console.log("Add --sheet to get every width in one image to inspect.");
   const moves = motionReport(motion);

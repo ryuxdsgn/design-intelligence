@@ -98,7 +98,8 @@ that writes DESIGN.md, your project's direction (`npx @ryuxdsgn/design-intellige
 <summary><b>Scan your code</b></summary>
 
 `scan` checks what a machine can see, with no LLM and no API key. The checks are written in Rust and run as
-WebAssembly inside the CLI, so `npx` needs no Rust install. A fail exits 1, so it works in CI.
+WebAssembly inside the CLI, so `npx` needs no Rust install. A fail exits 1, so it works in CI. Files git ignores are left
+out, and a file too big to read (over 512 KB) is named instead of counted as clean.
 
 ```text
 $ npx @ryuxdsgn/design-intelligence scan src

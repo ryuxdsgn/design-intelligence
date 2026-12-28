@@ -432,6 +432,34 @@ test("scan CLI: exit 1 on a fail, 0 on warnings only, 2 on a missing path; --jso
   rmSync(dir, { recursive: true, force: true });
 });
 
+test("scan leaves out what git ignores, unless that folder is named, and says which files were too big to read", () => {
+  const dir = mkdtempSync(join(tmpdir(), "ryux-scan-"));
+  mkdirSync(join(dir, "src", "gen"), { recursive: true });
+  const bad = "<p>Rp 50.000</p>";
+  writeFileSync(join(dir, "src", "a.html"), bad);
+  writeFileSync(join(dir, "src", "gen", "b.html"), bad);
+  writeFileSync(join(dir, ".gitignore"), "gen/\n");
+  const files = (args) => JSON.parse(run(dir, ["scan", ...args, "--json"]).out).files;
+  assert.equal(files([]), 2, "not a repository: nothing is ignored");
+  assert.equal(spawnSync("git", ["init", "-q"], { cwd: dir }).status, 0);
+  assert.equal(files([]), 1);
+  assert.equal(files(["src"]), 1);
+  assert.equal(files([join("src", "gen")]), 1, "an ignored folder named directly is scanned");
+
+  writeFileSync(join(dir, "src", "a.html"), "<p>Halo</p>");
+  writeFileSync(join(dir, "src", "big.html"), `<p>${"halo ".repeat(120_000)}</p>`);
+  const folder = run(dir, ["scan"]);
+  assert.equal(folder.code, 0);
+  assert.match(folder.out, /Not scanned, over 512 KB: src.big\.html\./);
+  const named = run(dir, ["scan", join("src", "big.html"), "--json"]);
+  assert.equal(named.code, 2, "a named file that was not read is not a pass");
+  assert.deepEqual([JSON.parse(named.out).ok, JSON.parse(named.out).notScanned], [false, [join("src", "big.html")]]);
+  const hook = run(dir, ["scan", "--hook"], JSON.stringify({ tool_input: { file_path: join(dir, "src", "big.html") } }));
+  assert.equal(hook.code, 2, "the hook says it did not read the edited file");
+  assert.match(hook.out, /^Not scanned, over 512 KB: .*big\.html\.\n$/);
+  rmSync(dir, { recursive: true, force: true });
+});
+
 test("scan reads the scripts a page loads and the module a loading component comes from, and reports only the file asked", () => {
   const dir = mkdtempSync(join(tmpdir(), "ryux-scan-"));
   mkdirSync(join(dir, "js"));
