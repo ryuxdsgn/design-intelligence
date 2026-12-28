@@ -1081,6 +1081,115 @@ fn rule_as02(s: &Source, _: &Ctx) -> Vec<Hit> {
     hits
 }
 
+/// The declarations of each innermost `{ }` block and each style attribute, as (byte offset of the body, selector, body).
+fn style_blocks(text: &str) -> Vec<(usize, &str, &str)> {
+    let mut out = Vec::new();
+    let (mut edge, mut open) = (0, None);
+    for (i, c) in text.char_indices() {
+        match c {
+            '{' => {
+                open = Some((edge, i));
+                edge = i + 1;
+            }
+            '}' => {
+                if let Some((from, at)) = open.take() {
+                    out.push((at + 1, text[from..at].trim(), &text[at + 1..i]));
+                }
+                edge = i + 1;
+            }
+            ';' if open.is_none() => edge = i + 1,
+            _ => {}
+        }
+    }
+    for m in re(r#"\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)')"#, "g").match_all(text) {
+        let body = if m.has(1) { m.g(1) } else { m.g(2) };
+        let at = m.start + m.g(0).len() - body.len() - 1;
+        out.push((at, "", &text[at..at + body.len()]));
+    }
+    out
+}
+
+/// A solid colour as channels from 0 to 1: hex, white, black, or a custom property the file sets exactly once (one set
+/// twice may be a theme, so its value is not known here). None for anything else, an alpha hex included.
+fn solid(value: &str, vars: &HashMap<String, Vec<String>>) -> Option<(String, crate::audit::Rgb)> {
+    let mut v = value.trim().to_lowercase();
+    for _ in 0..4 {
+        let Some(name) = v.strip_prefix("var(").and_then(|r| r.strip_suffix(')')) else { break };
+        match vars.get(name.trim()).map(Vec::as_slice) {
+            Some([one]) => v = one.clone(),
+            _ => return None,
+        }
+    }
+    let v = match v.as_str() { "white" => "#ffffff", "black" => "#000000", other => other };
+    if !re(r"^#(?:[0-9a-f]{3}|[0-9a-f]{6})$", "").test(v) {
+        return None;
+    }
+    let hex = crate::drift::norm_hex(v);
+    let c = |i: usize| f64::from(u8::from_str_radix(&hex[i..i + 2], 16).unwrap_or(0)) / 255.0;
+    let rgb = crate::audit::Rgb { r: c(1), g: c(3), b: c(5) };
+    Some((hex, rgb))
+}
+
+/// Text and background colours set in the same rule. A warn, not a fail: the cascade can still change either one; the
+/// rendered scan is the check that decides.
+fn rule_a11y01_pair(s: &Source, _: &Ctx) -> Vec<Hit> {
+    let text = &s.text;
+    let mut vars: HashMap<String, Vec<String>> = HashMap::new();
+    for m in re(r"(--[\w-]+)\s*:\s*([^;{}]+)", "g").match_all(text) {
+        vars.entry(m.g(1).to_lowercase()).or_default().push(m.g(2).trim().to_lowercase());
+    }
+    let mut found: Vec<(String, String, usize, f64, f64, usize)> = Vec::new();
+    for (at, selector, body) in style_blocks(text) {
+        // WCAG exempts a disabled control
+        if re(r"disabled", "i").test(selector) {
+            continue;
+        }
+        let (mut ink, mut fill, mut size, mut bold, mut unsure) = (None, None, None, false, false);
+        let mut offset = at;
+        for d in body.split(';') {
+            if let Some((name, value)) = d.split_once(':') {
+                let value = value.trim().trim_end_matches("!important").trim();
+                match name.trim().to_lowercase().as_str() {
+                    "color" => ink = Some((offset + d.len() - d.trim_start().len(), value)),
+                    "background" | "background-color" => fill = Some(value),
+                    "font-size" => size = value.strip_suffix("px").map(parse_float).or(value.strip_suffix("rem").map(|v| parse_float(v) * 16.0)),
+                    "font-weight" => bold = value == "bold" || parse_float(value) >= 700.0,
+                    // the colours seen are not the colours written
+                    "background-image" | "background-clip" | "-webkit-background-clip" | "-webkit-text-fill-color" | "opacity" | "filter" | "mix-blend-mode" => unsure = true,
+                    _ => {}
+                }
+            }
+            offset += d.len() + 1;
+        }
+        let (Some((index, ink)), Some(fill), false) = (ink, fill, unsure) else { continue };
+        let (Some((ink, a)), Some((fill, b))) = (solid(ink, &vars), solid(fill, &vars)) else { continue };
+        // one colour on itself hides the text on purpose
+        if ink == fill {
+            continue;
+        }
+        // 3:1 for large text, and for a rule that paints a mark rather than words
+        let mark = re(r"::?(?:before|after)\b|(?:icon|\bico|dot|logo|avatar|mark|badge-num|chevron|arrow|check|step|\bnum)\b", "i").test(selector);
+        let large = size.is_some_and(|v| v >= 24.0 || (bold && v >= 18.66));
+        let need = if mark || large { 3.0 } else { 4.5 };
+        let r = crate::audit::contrast(crate::audit::luminance(a, 0.04045), crate::audit::luminance(b, 0.04045));
+        if r >= need {
+            continue;
+        }
+        match found.iter_mut().find(|f| f.0 == ink && f.1 == fill) {
+            Some(f) => f.5 += 1,
+            None => found.push((ink, fill, index, r, need, 0)),
+        }
+    }
+    found
+        .into_iter()
+        .map(|(ink, fill, index, r, need, more)| {
+            let large = if need == 4.5 { " (3:1 from 24px, or 18.66px bold)" } else { "" };
+            let more = if more > 0 { format!("; {more} more with the same colors") } else { String::new() };
+            hit(len16(&text[..index]), format!("{ink} on {fill}, set in one rule: contrast {}:1, needs {}:1{large}{more}: darken one or lighten the other", crate::audit::ratio_text(r, need), num_str(need)))
+        })
+        .collect()
+}
+
 fn rule_a11y02_zoom(s: &Source, _: &Ctx) -> Vec<Hit> {
     matches(&s.text, &[(r#"user-scalable\s*=\s*["']?(?:no|0)\b|maximum-scale\s*=\s*["']?1(?:\.0+)?(?![\d.])|userScalable\s*:\s*false|maximumScale\s*:\s*1(?![\d.])"#, "i", |m| {
         Some(format!("\"{}\": people must be able to zoom; remove it", m.g(0)))
@@ -1739,6 +1848,7 @@ fn detectors() -> &'static [Detector] {
         Detector { rule: "RX-AS-04", level: "warn", exts: code, folder: false, find: rule_as04 },
         Detector { rule: "RX-AS-01", level: "warn", exts: code, folder: false, find: rule_as01 },
         Detector { rule: "RX-AS-02", level: "warn", exts: code, folder: false, find: rule_as02 },
+        Detector { rule: "RX-A11Y-01", level: "warn", exts: markup_style, folder: false, find: rule_a11y01_pair },
         Detector { rule: "RX-A11Y-02", level: "fail", exts: code, folder: false, find: rule_a11y02_zoom },
         Detector { rule: "RX-A11Y-02", level: "warn", exts: visual, folder: false, find: rule_a11y02_small },
         Detector { rule: "RX-A11Y-03", level: "fail", exts: markup, folder: false, find: rule_a11y03_tabindex },
@@ -2056,6 +2166,37 @@ mod tests {
             .filter(|f| f["rule"] == rule && f["message"].as_str().unwrap().contains(says))
             .map(|f| format!("{}:{}", f["line"], f["column"]))
             .collect()
+    }
+
+    #[test]
+    fn weak_text_and_background_in_one_rule_warn() {
+        let weak = |path: &str, raw: &str| found(path, raw, "RX-A11Y-01", "contrast");
+        assert_eq!(weak("a.css", "/* é */\n.b { background: #0b5; color: #fff }"), ["2:24"]);
+        assert_eq!(weak("a.css", ".b{color:white!important;background-color:#FFEE00;}"), ["1:4"]);
+        assert_eq!(weak("a.css", ":root{--a:#0b5;--b:var(--a)}\n.b{background:var(--b);color:#fff}").len(), 1);
+        assert_eq!(weak("a.html", "<style>@media print{.b{color:#bbb;background:#fff}}</style>").len(), 1);
+        assert_eq!(weak("a.html", "<p style=\"color:#bbb;background:#fff\">x</p>"), ["1:11"]);
+        // the same pair is one finding
+        assert_eq!(weak("a.css", ".a{color:#bbb;background:#fff}\n.b{color:#bbb;background:#fff}"), ["1:4"]);
+        for quiet in [
+            ".b{color:#1a1a1a;background:#fff}",
+            // set twice: a theme decides
+            ":root{--a:#0b5}.dark{--a:#030}.b{background:var(--a);color:#fff}",
+            ".b{background:var(--elsewhere);color:#fff}",
+            ".b{color:#bbb}.c{background:#fff}",
+            ".b{color:#fff;background:#0b5 url(a.png)}",
+            ".b{color:#fff;background:#0b5;opacity:.5}",
+            ".b{color:#fff8;background:#0b5}",
+            ".b:disabled{color:#bbb;background:#fff}",
+            ".dot{color:#fff;background:#fff}",
+            // 3.68:1 is enough for large text and for an icon
+            ".h{color:#fff;background:#3b82f6;font-size:32px}",
+            ".icon{color:#fff;background:#3b82f6}",
+            "}}{.b{",
+        ] {
+            assert!(weak("a.css", quiet).is_empty(), "{quiet}");
+        }
+        assert_eq!(weak("a.css", ".h{color:#fff;background:#3b82f6;font-size:16px}").len(), 1);
     }
 
     #[test]
