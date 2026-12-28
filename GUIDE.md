@@ -133,7 +133,7 @@ the CLI of that version.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: ryuxdsgn/design-intelligence@v2.26.1
+- uses: ryuxdsgn/design-intelligence@v2.26.2
   with:
     paths: src            # files or folders, separated by spaces (default: the repository)
     args: --design        # any other scan options
