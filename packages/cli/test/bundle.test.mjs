@@ -33,6 +33,17 @@ test("the bundle has every expected file and passes validation", () => {
   assert.equal(report.version, VERSION);
 });
 
+test("every guide that reads outside content carries the full untrusted-content rule, research data included", async () => {
+  const { UNTRUSTED_CONTENT } = await import("../dist/intelligence/capture.js");
+  const files = renderFiles();
+  for (const c of ["analyze", "analyze-research", "critique", "design", "qa"]) assert.ok(files[`capabilities/${c}.md`].includes(UNTRUSTED_CONTENT), c);
+  assert.match(files["capabilities/analyze-research.md"], /That covers every transcript, review, ticket, and survey answer/);
+});
+
+test("no generated file carries an escaped backtick", () => {
+  for (const [f, md] of Object.entries(renderFiles())) assert.ok(!md.includes("\\`"), `${f} has a backslash before a backtick`);
+});
+
 test("the router stays short enough to read on every task", async () => {
   // Held by characters, not lines: a line count let a 1,600-character line through (audit 2026-12-02).
   const { SIZE_BUDGETS } = await import("../dist/validate.js");
