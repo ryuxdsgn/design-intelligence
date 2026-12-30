@@ -402,3 +402,17 @@ How Indonesian apps sequence and structure this flow: `get_flow` for a reference
 - Why: A team that starts from a solution often solves a problem that does not matter; a stated problem with evidence lets design aim at the cause, not the symptom. (NNGroup: Discovery (Double Diamond: discover, define), Problem Statements, Tracking Questions, Assumptions and Facts, Why Map in Discovery (ecosystem, chronological, process maps; using them all could be overkill), Three Levels of Pain Points, How Might We Questions, Task Analysis; owner request 2026-12-15 (RYUX Discovery: map the problem and pick the framework it needs); written for RYUX)
 - Trade-off: a framed problem takes a step before any screen; a clear, evidenced brief skips it
 - Check: discovery.md: a problem statement with no solution in it; every assumption with a source or a next research step; every map with its trigger; every pain point with a level, a job step, and an evidence label; one to three How Might We with no named feature, or a reason not to go on
+
+### RX-UX-23 [Contextual] One thing to do first, one question at a time
+
+- When: the screen is a list of work to get through (orders, visits, returns, repairs), or a task made of small judgments repeated over many items
+- Do: Make the next step answerable at a glance, on every screen of the task.
+  - The list opens with the one item to do now, larger and holding the screen's only filled button; the rest are compact rows in the order they are due, still tappable.
+  - Inside the task, ask one question at a time and make the bottom buttons its answers ("Semua bagian ada?": "Ada masalah", "Semua ada"). When an answer changes the task, the question changes with it ("Bagian mana yang rusak?"). A button that only moves on is never the loudest before the question is answered.
+  - A long run of items gets a shortcut for the rest ("Tandai 6 sisanya lengkap"): quieter than the answers, undoable, and it skips items already half checked.
+  - The button that moves on names the next item ("Lanjut ke TND-04"), and the finish screen leads to the next piece of work.
+- Do not: Give every item in the list the same card and button, show the checklist, the condition picker, and the next button all at once, or end on a success screen that only goes back to the list.
+- Why: When everything is offered at once the person has to work out the order before they can start; a screen that asks one thing and takes its answer needs no working out. (owner review 2026-12-30 of a hand-made rental-return app: look and motion rated attractive, but "not clear what to do first" while all cards weighed the same and the parts, the conditions, and Next showed together; the reworked flow is not yet rated and the effect of this rule on RYUX's output is untested; RX-PR-03; Hick's law; written for RYUX)
+- Not when: a list people browse or compare; an expert's bulk table; fields that are only understood together, which stay on one screen; high-impact items, which get no shortcut (RX-IX-04)
+- Trade-off: more, smaller steps; people who want another order tap past the first card
+- Check: on each render, name the one thing to do and the control that does it in one sentence; the filled button answers the question on that screen; walk from the list to the finish and into the next item

@@ -331,3 +331,19 @@ A design direction from comparable screens: `extract_design_direction` (patterns
 - Not when: a screen that does not scroll (a dialog, a single-view tool); a paged slideshow with its own position indicator
 - Trade-off: a cut item looks less tidy in a static mockup, and it lines up only at the sizes it was checked at
 - Check: visual QA at 320, 390, and 1280 px wide and at two heights each: something past the first screen shows at its bottom edge, or a cue says there is more; in a scrolling row the next item shows at about a third or more
+
+### RX-UI-41 [Contextual] The thing being worked on is the picture, and its state shows on it
+
+- When: a task screen on which people handle, check, prepare, sort, or book physical or distinct things (gear, rooms, meals, parcels, vehicles, seats)
+- Do: Name the object the user works on and where it goes when the work is done, then draw that, not scenery around it.
+  - The object is the largest picture on the screen, with the parts, count, or label the task needs; the user acts on it or right beside it.
+  - A state changes the object itself as well as its label: a missing part is an empty slot, a broken one tilts and is marked, a finished one settles into its place. Words still say it (RX-A11Y-06).
+  - Depth has one meaning: raised is still to do, sunk is done. What has a problem stands out most, never close to what is fine.
+  - The result screen puts each thing where it goes next (ready, to repair, missing); the title and the picture say the same.
+  - Motion shows the object moving between those states and stops there (RX-UI-11).
+  - Take the object and its place from this product's own work. A rental return: gear going back on its shelf. A clinic: trays on a counter. A workshop: cars in bays. Never carry a shelf over from another product.
+- Do not: Put a landscape, mascot, or pattern above plain white cards and call it the concept; show broken and complete items as the same card with another chip; or line up broken things under a title that says everything is ready.
+- Why: The object is what this product has and others do not, and a state seen on it is read before any label. (owner review 2026-12-30 of three hand-made versions of one rental-return app: the version built on gear returning to its shelf came first; in the others a mountain backdrop was only decoration and broken cards looked like complete ones; three versions, one brief, one reviewer; the effect of this rule on RYUX's output is untested; written for RYUX)
+- Not when: forms, settings, money, and dense tables, where the values are the content; an expressive surface (RX-UI-12)
+- Trade-off: each object needs a drawing per state, and pictures take room: at small sizes keep the object and drop its setting
+- Check: remove the pictures: if what is left could be any app and nothing is lost, the picture was scenery; cover the labels: broken, missing, and done still read apart, in greyscale too; compare the result title with what is drawn

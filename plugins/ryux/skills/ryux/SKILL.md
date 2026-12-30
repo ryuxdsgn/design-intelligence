@@ -44,8 +44,8 @@ One workflow, six stages; each entry point runs the stages it needs.
    docs/product*, README), and name what you read. Separate facts, assumptions, and unknowns
    (RX-PR-02); ask and record direction as in capabilities/design.md, stage 1. DESIGN.md is
    direction, not evidence; context from elsewhere (another project, file pages the task does not name, an earlier run) is not direction at all. Read the entry point's file and only the modules the task table lists, each once, with the file-reading tool and one file per call: several files in one shell command can overflow into a saved file and be read twice. Read once, never skip: a file's size is no reason to leave out a file the task needs.
-2. **Frame**: the user's task, the flow, what must be seen first, the primary action, and three to
-   five success criteria from the brief, written before any alternative exists.
+2. **Frame**: the user's task, its object (RX-UI-41), the flow, what is seen first, the primary action,
+   and 3-5 success criteria from the brief, before any alternative exists.
 3. **Explore**: on a new or complex surface, two or three alternatives that differ in hypothesis and
    structure, not paint; reference screens through the ryux MCP when connected. Quick skips it; Standard runs it only for an open brief.
 4. **Evaluate and select**: rate the alternatives against the Frame criteria with evidence

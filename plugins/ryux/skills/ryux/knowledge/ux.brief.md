@@ -71,3 +71,4 @@ Structures screens and flows so people find their way: information architecture,
 - Do: Follow capabilities/analyze-discovery.md: a problem statement first (one problem, no solution), the job map (RX-PR-01), only the maps the unknowns need; end with the statement rewritten with its evidence and one to three How Might We that name no solution, or a reason not to go on.
 - Do not: Start from the solution in the brief; run every map by habit; write an assumption as a finding.
 
+### RX-UX-23 [Contextual] One thing to do first, one question at a time: Make the next step answerable at a glance, on every screen of the task.

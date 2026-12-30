@@ -150,6 +150,11 @@
   "title": "Discovery frames the problem before any solution"
  },
  {
+  "id": "RX-UX-23",
+  "level": "contextual",
+  "title": "One thing to do first, one question at a time"
+ },
+ {
   "id": "RX-IX-01",
   "level": "required",
   "title": "Before, during, result, recovery"
@@ -453,6 +458,11 @@
   "id": "RX-UI-38",
   "level": "preferred",
   "title": "The first screen shows there is more"
+ },
+ {
+  "id": "RX-UI-41",
+  "level": "contextual",
+  "title": "The thing being worked on is the picture, and its state shows on it"
  },
  {
   "id": "RX-UI-07",
