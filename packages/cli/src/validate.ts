@@ -54,7 +54,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.md": 29650,
   // +one thing to do first (owner 2026-12-30); not yet shown to help
-  "knowledge/ux.md": 54300,
+  "knowledge/ux.md": 54950,
   "knowledge/interaction.md": 22800,
   "knowledge/forms.md": 12100,
   "knowledge/edge-cases.md": 9550,
@@ -62,7 +62,7 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/content.md": 34250,
   // +select caret and field icon inset (owner 2026-12-26)
   // +the thing being worked on is the picture (owner 2026-12-30); not yet shown to help
-  "knowledge/ui.md": 54900,
+  "knowledge/ui.md": 55500,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/imagery.md": 57000,
   "knowledge/illustration.md": 26200,
