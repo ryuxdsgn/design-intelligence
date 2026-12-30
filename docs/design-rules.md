@@ -1376,7 +1376,7 @@ Gate area UI. Covers the visual system of a product: hierarchy, type, layout, de
   - Depth has one meaning: raised is still to do, sunk is done. What has a problem stands out most, never close to what is fine.
   - The result screen puts each thing where it goes next (ready, to repair, missing); the title and the picture say the same.
   - Motion shows the object moving between those states and stops there (RX-UI-11).
-  - Take the object and its place from this product's own work. A rental return: gear going back on its shelf. A clinic: trays on a counter. A workshop: cars in bays. Never carry a shelf over from another product.
+  - Take the object and its place from this product's own work. A rental return: gear going back on its shelf. A clinic: trays on a counter. A bakery: boxes on the pickup counter. Never carry a shelf over from another product.
 - Do not: Put a landscape, mascot, or pattern above plain white cards and call it the concept; show broken and complete items as the same card with another chip; or line up broken things under a title that says everything is ready.
 - Why: The object is what this product has and others do not, and a state seen on it is read before any label. (owner review 2026-12-30 of three hand-made versions of one rental-return app: the version built on gear returning to its shelf came first; in the others a mountain backdrop was only decoration and broken cards looked like complete ones; three versions, one brief, one reviewer; the effect of this rule on RYUX's output is untested; written for RYUX)
 - Not when: forms, settings, money, and dense tables, where the values are the content; an expressive surface (RX-UI-12)
