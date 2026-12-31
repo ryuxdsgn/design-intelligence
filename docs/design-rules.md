@@ -216,13 +216,13 @@ line below for its exact source.
 <!-- provenance:start -->
 | Source cited | Rules citing it | Rules citing only this |
 | --- | --- | --- |
-| Public standard or research | 109 | 66 |
+| Public standard or research | 110 | 66 |
 | Industry practice | 28 | 6 |
 | Observed in a RYUX run | 18 | 7 |
 | Pattern also in another MIT ruleset (text written for RYUX) | 4 | 2 |
-| RYUX principle, taxonomy, or review | 77 | 22 |
+| RYUX principle, taxonomy, or review | 79 | 23 |
 
-All 166 rules cite a source; 63 cite more than one kind, so the "Rules citing it" column adds up to more than 166.
+All 168 rules cite a source; 64 cite more than one kind, so the "Rules citing it" column adds up to more than 168.
 <!-- provenance:end -->
 
 ## Rules
@@ -230,7 +230,7 @@ All 166 rules cite a source; 63 cite more than one kind, so the "Rules citing it
 Generated from `packages/cli/src/content.ts` by `pnpm sync:skills`. Edit the rules there, not here.
 
 <!-- rules:start -->
-166 rules across 15 modules: 70 Required, 41 Preferred, 55 Contextual; 19 Hard Gates and 14 Quality Locks.
+168 rules across 15 modules: 70 Required, 41 Preferred, 57 Contextual; 19 Hard Gates and 14 Quality Locks.
 
 ### Product thinking (RX-PR) · `knowledge/product.md`
 
@@ -617,6 +617,22 @@ Gate area UX. Covers information architecture, navigation, flows, grouping, disc
 - Why: A team that starts from a solution often solves a problem that does not matter; a stated problem with evidence lets design aim at the cause, not the symptom. (NNGroup: Discovery (Double Diamond: discover, define), Problem Statements, Tracking Questions, Assumptions and Facts, Why Map in Discovery (ecosystem, chronological, process maps; using them all could be overkill), Three Levels of Pain Points, How Might We Questions, Task Analysis; owner request 2026-12-15 (RYUX Discovery: map the problem and pick the framework it needs); written for RYUX)
 - Trade-off: a framed problem takes a step before any screen; a clear, evidenced brief skips it
 - Check: discovery.md: a problem statement with no solution in it; every assumption with a source or a next research step; every map with its trigger; every pain point with a level, a job step, and an evidence label; one to three How Might We with no named feature, or a reason not to go on
+
+#### RX-UX-23 [Contextual] One thing to do first, one question at a time
+
+- When: the screen is a list of work to get through (orders, visits, returns, repairs), or a task made of small judgments repeated over many items
+- Do: Make the next step answerable at a glance, on every screen of the task.
+  - The list opens with the one item to do now, larger and holding the screen's only filled button; the rest are compact rows in the order they are due, still tappable. A checked item that still needs work is its own group ("Perlu dikerjakan"), never filed under done.
+  - Inside the task, ask one question at a time and make the bottom buttons its answers ("Semua bagian ada?": "Ada masalah", "Semua ada"). When an answer changes the task, the question changes with it ("Bagian mana yang rusak?"). A button that only moves on is never the loudest before the question is answered.
+  - A follow-up ("Kurang berapa?") opens at the button that raised it, right above its save button, never at the other end of the screen; it offers a stepper or likely reasons, and free text is optional.
+  - What the answer depends on stays on that screen: why the item is here (the customer's complaint) and a deadline that has passed, which is marked wherever its time shows. No docked bar or panel covers it, on the smallest screen too.
+  - A long run of items gets a shortcut for the rest ("Tandai 6 sisanya lengkap"): quieter than the answers, undoable, and it skips items already half checked.
+  - The button that moves on names the next item ("Lanjut ke TND-04"), and the finish screen leads to the next piece of work. Its title claims only what was done ("Selesai diperiksa", not "Servis selesai" while parts still need replacing), and each result on it can be changed there ("Ubah").
+- Do not: Give every item in the list the same card and button, show the checklist, the condition picker, and the next button all at once, or end on a success screen that only goes back to the list.
+- Why: When everything is offered at once the person has to work out the order before they can start; a screen that asks one thing and takes its answer needs no working out. (owner review 2026-12-30 of a hand-made rental-return app: look and motion rated attractive, but "not clear what to do first" while all cards weighed the same and the parts, the conditions, and Next showed together; owner blind rating 2026-12-30 of one pair (see RX-UI-41): what to do first 4 v 3 with the rule, but the complaint was gone from the check screen and a passed deadline was not marked; revised, a second pair 2026-12-31 (catering kitchen): 5 v 3, but the follow-up sat 530 px from its button; a third, with that line (tailor): 5 v 3, follow-up at its button, but a note was covered, results could not be changed on the finish screen, and unfinished work sat under done; those three lines are untested; RX-PR-03; Hick's law; written for RYUX)
+- Not when: a list people browse or compare; an expert's bulk table; fields that are only understood together, which stay on one screen; high-impact items, which get no shortcut (RX-IX-04)
+- Trade-off: more, smaller steps; people who want another order tap past the first card
+- Check: on each render, name the one thing to do and the control that does it in one sentence; the filled button answers the question on that screen; walk from the list to the finish and into the next item
 
 ---
 
@@ -1352,6 +1368,23 @@ Gate area UI. Covers the visual system of a product: hierarchy, type, layout, de
 - Not when: a screen that does not scroll (a dialog, a single-view tool); a paged slideshow with its own position indicator
 - Trade-off: a cut item looks less tidy in a static mockup, and it lines up only at the sizes it was checked at
 - Check: visual QA at 320, 390, and 1280 px wide and at two heights each: something past the first screen shows at its bottom edge, or a cue says there is more; in a scrolling row the next item shows at about a third or more
+
+#### RX-UI-41 [Contextual] The thing being worked on is the picture, and its state shows on it
+
+- When: a task screen on which people handle, check, prepare, sort, or book physical or distinct things (gear, rooms, parcels, vehicles, seats)
+- Do: Name the object the user works on and where it goes when the work is done, then draw that, not scenery around it.
+  - The object is the largest picture on the screen, with the parts, count, or label the task needs; the user acts on it or right beside it.
+  - A state changes the object itself as well as its label: a missing part is an empty slot, a broken one tilts and is marked, a finished one settles into its place. Words still say it (RX-A11Y-06).
+  - A mark sits on the exact part it is about, and parts that fail separately are separate (front and rear brake are two). Draw this item's own kind, not one stand-in for every kind.
+  - Depth has one meaning: raised is still to do, sunk is done. What has a problem stands out most, never close to what is fine.
+  - The result screen puts each thing where it goes next (ready, to repair, missing); the title and the picture say the same.
+  - Motion shows the object moving between those states and stops there (RX-UI-11).
+  - Take the object and its place from this product's own work. A rental return: gear going back on its shelf. A clinic: samples in a rack. A plant nursery: pots on the delivery cart. Never carry a shelf over from another product.
+- Do not: Put a landscape, mascot, or pattern above plain white cards and call it the concept; show broken and complete items as the same card with another chip; or line up broken things under a title that says everything is ready.
+- Why: The object is what this product has and others do not, and a state seen on it is read before any label. (owner review 2026-12-30 of three hand-made versions of one rental-return app: the version built on gear returning to its shelf came first; in the others a mountain backdrop was only decoration and broken cards looked like complete ones; three versions, one brief, one reviewer; owner blind rating 2026-12-30 of one pair (motorcycle workshop, RYUX with and without RX-UI-41 and RX-UX-23): preferred with them, appeal 4 v 3, part state 3 v 4: the rear brake finding was marked on the front wheel and every manual bike had one drawing; revised, a second pair 2026-12-31 (catering): appeal 5 v 3, state 5 v 4; a third (tailor): appeal 5 v 3, state 4 v 4; written for RYUX)
+- Not when: forms, settings, money, and dense tables, where the values are the content; an expressive surface (RX-UI-12)
+- Trade-off: each object needs a drawing per state, and pictures take room: at small sizes keep the object and drop its setting
+- Check: remove the pictures: if what is left could be any app and nothing is lost, the picture was scenery; cover the labels: broken, missing, and done still read apart, in greyscale too; compare the result title with what is drawn; for one finding, read its text and point at its mark: same part, same side
 
 ---
 

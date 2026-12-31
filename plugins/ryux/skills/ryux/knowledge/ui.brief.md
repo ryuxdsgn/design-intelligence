@@ -41,3 +41,4 @@ Gives a product a visual system: hierarchy, type, layout, density, color, icons,
 ### RX-UI-36 [Preferred] A selected option looks chosen, not pressable: Mark the selected option as a state: a check or radio mark, a stroke, and a tint of the action colour, with the label still dark on it;
 ### RX-UI-37 [Preferred] The step indicator stays quiet: Show the current step and how many are left in a plain, small form ("Langkah 2 dari 3", a thin bar, simple dots) that sits above the task and takes less weight than the screen's title and its options (RX-UX-02).
 ### RX-UI-38 [Preferred] The first screen shows there is more: Let the edge of the first screen show that the content goes on.
+### RX-UI-41 [Contextual] The thing being worked on is the picture, and its state shows on it: Name the object the user works on and where it goes when the work is done, then draw that, not scenery around it.
