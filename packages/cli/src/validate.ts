@@ -53,15 +53,15 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "report.md": 5950,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.md": 29650,
-  // +one thing to do first (owner 2026-12-30); not yet shown to help
-  "knowledge/ux.md": 54950,
+  // +one thing to do first (owner blind 2026-12-31: preferred in three pairs of three)
+  "knowledge/ux.md": 55500,
   "knowledge/interaction.md": 22800,
   "knowledge/forms.md": 12100,
   "knowledge/edge-cases.md": 9550,
   // 33,000 since the dot-and-dash join rule and its scan line (owner note 2026-12-04)
   "knowledge/content.md": 34250,
   // +select caret and field icon inset (owner 2026-12-26)
-  // +the thing being worked on is the picture (owner 2026-12-30); not yet shown to help
+  // +the thing being worked on is the picture (owner blind 2026-12-31: preferred in three pairs of three)
   "knowledge/ui.md": 55500,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/imagery.md": 57000,
@@ -76,11 +76,11 @@ export const SIZE_BUDGETS: Record<string, number> = {
   "knowledge/unslop.md": 31800,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/product.brief.md": 10950,
-  // +one thing to do first (owner 2026-12-30); not yet shown to help
+  // +one thing to do first (owner blind 2026-12-31: preferred in three pairs of three)
   "knowledge/ux.brief.md": 13800,
   "knowledge/interaction.brief.md": 8250,
   "knowledge/content.brief.md": 8700,
-  // +the thing being worked on is the picture (owner 2026-12-30); not yet shown to help
+  // +the thing being worked on is the picture (owner blind 2026-12-31: preferred in three pairs of three)
   "knowledge/ui.brief.md": 7050,
   // +play on expressive surfaces (owner 2026-12-09); not yet shown to help
   "knowledge/accessibility.brief.md": 6100,
